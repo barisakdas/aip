@@ -1,0 +1,330 @@
+# Status: template, NOT_RUN against a real hosting service
+#
+# AIP G1 governed change gate - GitHub Actions template (trusted-base pattern).
+# Copy to .github/workflows/aip-gate.yml in the COMPANY repository, together with
+#   templates/g1/github/aip-checks.yml  ->  .github/workflows/aip-checks.yml
+#   templates/g1/ci/make-subject.sh and make-checks.sh  ->  .ai/ci/
+#   templates/g1/ci/make-{platform,github}-actors.mjs and a protected
+#   collect-github-push-actors executable implementing the v2 contract -> .ai/ci/
+# and protect all of them (see docs/governance/g1-enforcement.md): CODEOWNERS, rulesets, and
+# the policy's `protectedPaths` (which covers `.github/` and `.ai/ci/`).
+#
+# Why pull_request_target, and why this job never executes pull-request code:
+#   The workflow definition of a `pull_request_target` run is read from the BASE branch, never
+#   from the pull request, so a PR cannot change how it is judged. The price: the run has
+#   base-repository trust (a token, possibly secrets). So this workflow must NEVER execute
+#   anything that comes from the PR ("pwn request"). There is no job here that checks out PR
+#   code and runs it. Tests that run PR code live in aip-checks.yml (`on: pull_request`, no
+#   secrets, read-only token). Rules used below:
+#     1. The PR head is checked out ONLY AS DATA, into `head/`, with `persist-credentials: false`;
+#        scripts only READ it through git.
+#     2. No script, action, binary, package manager hook or build file from `head/` is executed.
+#        Scripts and the `aip` binary come from the trusted side (`trusted/`, or a pinned release).
+#     3. The policy file is read from `trusted/` (base branch), never from `head/`.
+#     4. Check results are read from the platform API for the exact head SHA and the exact
+#        workflow file (.github/workflows/aip-checks.yml), never from a file in the PR.
+#     5. Every value that comes from the event or the API is passed through `env:`, never
+#        interpolated into a shell line.
+#
+# REQUIRING THE GATE (read this; a name-only required status check is NOT enough):
+#   A workflow added in the PR head can contain a job named `aip-gate` and post a green status of
+#   that name. Require THIS workflow by repository, path and protected ref in the organization
+#   ruleset. The shared GitHub Actions App alone is unsupported.
+#   For personal repositories use the dedicated verifier App profile.
+#   Not verified against a live service: confirm in a test repository that a spoofing workflow
+#   in a PR cannot satisfy the requirement.
+#
+# STALE GREEN: a green gate on an old base can go stale when the base branch moves. Enable
+#   "Require branches to be up to date before merging" or a MERGE QUEUE. The gate re-runs on
+#   every push (`synchronize`) and when the base branch is changed (`edited`).
+#
+# MERGE QUEUE (`merge_group`): a required workflow that does not run for `merge_group` blocks
+#   the queue forever. Add `merge_group: {types: [checks_requested]}` to `on:` below and, for
+#   that event, either re-run this gate on the queued merge commit (use `github.event.merge_group.
+#   base_sha` / `head_sha`, there is no PR payload and no `pull_request.user`, so derive the
+#   change record and actors from the queued PR) or make a minimal job that passes only because
+#   the PR-level gate already passed for the same head SHA. This is a company decision; it is
+#   left out of the template because the PR payload fields used below do not exist there.
+#
+# Subject: make-subject.sh emits the subject document, including `commits` (every PR commit,
+# oldest first, with its changed paths). Per-commit diffs need full history, hence
+# `fetch-depth: 0` on the head checkout below.
+#
+# Require a protected v2 collector for the PR owner, every authenticated pusher
+# and both platform account mappings per commit. Attribution can only add exclusions.
+# A reviewer can sign independently and have an existing contributor deliver the signed bytes.
+#
+# Pin third-party actions by full commit SHA. TODO(company): replace every
+# `<40-hex-sha>` below with the commit SHA of the release you reviewed (the trailing
+# comment names the version it stands for). Tags can be moved; SHAs cannot.
+
+name: aip-gate
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  # `synchronize` = every push, including a signed approval commit. `edited` = title, body or
+  # base branch changed (re-run after a retarget). Add `merge_group` as described above.
+
+# Minimal token rights for every job unless a job narrows them further.
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+
+concurrency:
+  group: aip-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  aip-gate:
+    name: aip-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+      PR_ACTION: ${{ github.event.action }}
+      EVENT_PUSHER: ${{ github.event.action == 'synchronize' && github.event.sender.login || '' }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      CHECKS_WORKFLOW: .github/workflows/aip-checks.yml
+      CHECK_WAIT_SECONDS: '1800'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Trusted side: the protected base branch (workflow helpers + policy).
+      - name: Checkout base branch as trusted/
+        uses: actions/checkout@<40-hex-sha> # v4 - TODO(company): pin
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+
+      # Data side: the PR head, never executed. The ref `refs/pull/N/head` lives in the
+      # BASE repository, so fork code is fetched without adding the fork as a remote, and
+      # full history makes the merge base and the per-commit diffs computable. persist-credentials: false.
+      - name: Checkout PR head as DATA into head/ (never executed)
+        uses: actions/checkout@<40-hex-sha> # v4 - TODO(company): pin
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
+          path: head
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify head/ is the commit this run was triggered for
+        run: |
+          set -eu
+          actual=$(git -C head rev-parse HEAD)
+          [ "$actual" = "$HEAD_SHA" ] || { echo "head moved ($actual != $HEAD_SHA); re-run the gate" >&2; exit 1; }
+
+      # The aip binary comes from the trusted side ONLY. Never build or download it
+      # from head/. No release exists yet, so this step is a placeholder.
+      - name: Obtain the aip binary (placeholder)
+        run: |
+          set -eu
+          # TODO(company): pin. Choose ONE of the two options and delete the other.
+          # Option A: build from a pinned tag of the AIP repository in a separate dir:
+          #   git clone --depth 1 --branch <PINNED_TAG> <AIP_REPOSITORY_URL> "$RUNNER_TEMP/aip-src"
+          #   test "$(git -C "$RUNNER_TEMP/aip-src" rev-parse HEAD)" = "<PINNED_COMMIT_SHA>"
+          #   (cd "$RUNNER_TEMP/aip-src" && go build -mod=vendor -tags aip_verifier_only -o "$RUNNER_TEMP/aip" ./cmd/aip)
+          # Option B: download a release asset pinned by SHA-256:
+          #   curl -fsSL -o "$RUNNER_TEMP/aip" "<RELEASE_ASSET_URL>"
+          #   echo "<PINNED_SHA256>  $RUNNER_TEMP/aip" | sha256sum -c -
+          #   chmod +x "$RUNNER_TEMP/aip"
+          echo "aip binary step is a placeholder: pin it before use" >&2
+          exit 1
+
+      # A protected collector with a persistent authenticated source must cover prior pushes.
+      - name: Collect actors from the platform
+        run: |
+          set -eu
+          collector=trusted/.ai/ci/collect-github-push-actors
+          test -f "$collector" && test -x "$collector" && test ! -L "$collector" || { echo "Protected GitHub collector required" >&2; exit 1; }
+          test "$(git -C trusted rev-parse HEAD)" = "$BASE_SHA"
+          if [ "$PR_ACTION" = synchronize ]; then
+            test -n "$EVENT_PUSHER"
+            test "$EVENT_PUSHER" != '--no-event'
+          fi
+          "$collector" "$REPO" "$PR_NUMBER" "$BASE_SHA" "$HEAD_SHA" > actor-evidence.json
+          node trusted/.ai/ci/make-github-actors.mjs actor-evidence.json "$REPO" "$PR_NUMBER" "$BASE_SHA" "$HEAD_SHA" "$PR_AUTHOR" "$EVENT_PUSHER" head > actors.txt
+          test -s actors.txt
+
+      # Subject: facts about the change, computed by trusted scripts that only READ
+      # head/ through git. Outputs go to the workspace root, outside head/, so the head
+      # tree is not dirty. contentTree = head tree without the signed approval files
+      # (.ai/changes/<id>/approvals/<name>.json), so committing a signed approval does not
+      # invalidate the approvals bound to it; any other file there stays bound.
+      - name: Build subject.json
+        run: |
+          set -eu
+          args=()
+          while IFS= read -r a; do args+=(--actor "$a"); done < actors.txt
+          bash trusted/.ai/ci/make-subject.sh "${args[@]}" "$BASE_SHA" "$HEAD_SHA" head > subject.json
+          cat subject.json
+
+      # Change record: exactly one directory under .ai/changes/ added or modified by
+      # the PR, derived from the subject's changed paths (deleted paths do not count).
+      - name: Locate the change record
+        run: |
+          set -eu
+          jq -r '.changedPaths[]
+                 | select(.status != "D")
+                 | .path
+                 | capture("^\\.ai/changes/(?<id>[^/]+)/")
+                 | .id' subject.json | sort -u > change-ids.txt
+          count=$(grep -c . change-ids.txt || true)
+          if [ "$count" -ne 1 ]; then
+            echo "expected exactly one change record under .ai/changes/ in this PR, found $count" >&2
+            cat change-ids.txt >&2
+            exit 1
+          fi
+          change_id=$(cat change-ids.txt)
+          printf '%s' "$change_id" | grep -Eq '^[a-z0-9][a-z0-9._-]{0,63}$' || { echo "invalid change id" >&2; exit 1; }
+          echo "CHANGE_ID=$change_id" >> "$GITHUB_ENV"
+
+      # Checks: the conclusions of the jobs of ONE workflow file (aip-checks.yml) for the EXACT
+      # head SHA, from the actions API. Not a check name alone: a workflow added in the PR under
+      # another path, or a status posted under the same name, is not read. Job name = check id.
+      # Mapping of a job conclusion: success -> passed, failure -> failed, skipped -> skipped,
+      # cancelled -> not_run, anything else (timed_out, neutral, stale, action_required, still
+      # running after the wait, ...) -> unknown. A check id with no job, or no run of the
+      # workflow for this SHA, gets NO result, which the gate reports as CHK-MISSING.
+      # Only `passed` satisfies a required check.
+      - name: Build checks.json from the checks workflow run for this head SHA
+        run: |
+          set -eu
+          # One CI job per policy check id, same id (see aip-checks.yml). Keep this list equal to the
+          # policy's `checks`, space separated.
+          CHECK_IDS="unit-tests lint sast dependency-scan"
+          deadline=$(( $(date +%s) + CHECK_WAIT_SECONDS ))
+          run_json=""
+          while :; do
+            gh api "repos/$REPO/actions/workflows/$(basename "$CHECKS_WORKFLOW")/runs?head_sha=$HEAD_SHA&event=pull_request&per_page=100" \
+              > runs.json
+            run_json=$(jq -c --arg wf "$CHECKS_WORKFLOW" --arg sha "$HEAD_SHA" '
+              [.workflow_runs[]
+               | select((.path | split("@")[0]) == $wf and .head_sha == $sha and .event == "pull_request")]
+              | sort_by([.run_number, .run_attempt]) | last // empty' runs.json)
+            if [ -n "$run_json" ] && [ "$(jq -r .status <<<"$run_json")" = completed ]; then break; fi
+            if [ "$(date +%s)" -ge "$deadline" ]; then break; fi
+            echo "waiting for $CHECKS_WORKFLOW at $HEAD_SHA ..."
+            sleep 30
+          done
+          map() {
+            case "$1" in
+              success) echo passed ;;
+              failure) echo failed ;;
+              skipped) echo skipped ;;
+              cancelled) echo not_run ;;
+              *) echo unknown ;;
+            esac
+          }
+          pairs=()
+          if [ -n "$run_json" ]; then
+            run_id=$(jq -r .id <<<"$run_json")
+            run_state=$(jq -r .status <<<"$run_json")
+            gh api "repos/$REPO/actions/runs/$run_id/jobs?filter=latest&per_page=100" > jobs.json
+            for id in $CHECK_IDS; do
+              concl=$(jq -r --arg n "$id" '[.jobs[] | select(.name == $n)] | if length == 1 then (.[0].conclusion // "none") else "absent" end' jobs.json)
+              [ "$concl" = absent ] && continue          # no job of that name: no result
+              [ "$run_state" = completed ] || concl=none  # still running after the wait: unknown
+              pairs+=("$id=$(map "$concl")")
+            done
+          fi
+          head_tree=$(jq -r '.headTree' subject.json)
+          bash trusted/.ai/ci/make-checks.sh "$head_tree" "${pairs[@]}" > checks.json
+          cat checks.json
+
+      # OPTIONAL: attestations from GitHub pull-request reviews. Commented-out sketch.
+      # WARNING: a GitHub review carries neither gateId nor subjectDigest by itself.
+      # How a review is mapped to "approve <gateId> at <subjectDigest>" (for example a
+      # structured review comment `aip-approve <gateId> <subjectDigest>` from a user
+      # who is an approver in the policy) is a COMPANY DECISION, and it is weaker than a
+      # signed approval. Signed approvals (approvals/*.json) work without this step.
+      # Durable rejections also come from platform attestations (a signed `reject` file in
+      # the PR can simply be deleted by the author).
+      # - name: Collect review attestations (sketch)
+      #   run: |
+      #     set -eu
+      #     gh api "repos/$REPO/pulls/$PR_NUMBER/reviews" --paginate > reviews.json
+      #     # TODO(company): keep only state == APPROVED reviews whose commit_id == HEAD_SHA
+      #     # and whose body is exactly `aip-approve <gateId> <subjectDigest>`, then write
+      #     # {"schemaVersion":"g1-attestations-1","source":"github-pull-request-reviews",
+      #     #  "entries":[{"platformId":"github:<login>","changeId":"...","gateId":"...",
+      #     #  "decision":"approve","subjectDigest":"...","policyDigest":"...",
+      #     #  "issuedAt":"<submitted_at>","reason":"<required, 1..500 chars, e.g. the rest of
+      #     #  the review body>"}]} to attestations.json
+      #     # and add  "attestations": "attestations.json"  to request.json below.
+
+      # OPTIONAL: organization or domain policy layers (`parentPolicies`, spec 2.6). Uncomment
+      # and adapt. The files must come from a TRUSTED location outside the pull request: here a
+      # pinned checkout of a company policy repository at a protected ref (a SHA or a protected
+      # branch/tag), never from head/. The repository must be readable by the workflow token or
+      # by a read-only deploy credential kept out of PR code (a decision for the company).
+      # Order matters: most general first (organization, then domain, then project). 0 to 8 files.
+      # Also uncomment the `parents` argument and the `parentPolicies` line in "Write request.json".
+      # - name: Checkout company policy repository as policies/ (trusted, pinned)
+      #   uses: actions/checkout@<40-hex-sha> # v4 - TODO(company): pin
+      #   with:
+      #     repository: <company-org>/<policy-repository>   # TODO(company)
+      #     ref: <40-hex-sha-or-protected-ref>               # TODO(company): pinned
+      #     path: policies
+      #     persist-credentials: false
+      #     # token: ${{ secrets.POLICY_REPO_READ_TOKEN }}   # only if the repository is private
+
+      # `now` and the policy path are fixed here by the CI. They must never come from the PR.
+      - name: Write request.json
+        run: |
+          set -eu
+          # With policy layers, add after $change:
+          #   --argjson parents '["policies/org/aip-organization.yaml","policies/domain/aip-payments.yaml"]'
+          # and in the object:  parentPolicies: $parents
+          jq -n --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg change "head/.ai/changes/$CHANGE_ID" '
+            {schemaVersion: "g1-request-1", phase: "merge", now: $now,
+             policy: "trusted/.ai/standards/aip-governance.yaml",
+             policyPath: ".ai/standards/aip-governance.yaml",
+             repoRoot: "head", change: $change,
+             subject: "subject.json", checks: "checks.json"}' > request.json
+          cat request.json
+
+      - name: Run aip gate check
+        id: gate
+        run: |
+          set +e
+          "$RUNNER_TEMP/aip" --json gate check request.json > verdict.json
+          code=$?
+          set -e
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          {
+            echo "## aip-gate"
+            if jq -e '.data.result' verdict.json > /dev/null 2>&1; then
+              echo "- result: $(jq -r .data.result verdict.json)"
+              echo "- risk tier: $(jq -r .data.risk.tier verdict.json)"
+              echo "- coverage: $(jq -r .data.coverage verdict.json), inputs: $(jq -r .data.inputs verdict.json)"
+              echo "- reason codes: $(jq -r '.data.codes | if length == 0 then "none" else join(", ") end' verdict.json)"
+            else
+              echo "- no valid verdict was produced (aip exit code $code)"
+            fi
+            echo "- exit code: $code (0 = pass, 4 = blocked)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+      - name: Upload verdict
+        if: ${{ always() }}
+        uses: actions/upload-artifact@<40-hex-sha> # v4 - TODO(company): pin
+        with:
+          name: aip-verdict
+          path: |
+            verdict.json
+            subject.json
+            checks.json
+            request.json
+          if-no-files-found: ignore

@@ -1,0 +1,34 @@
+aip gate check: blocked
+phase: merge
+change: chg-0042
+policy: 3289d033f5ff376347667c5376c71bf2a906c91bf948b93933799e00ddeb2c51
+layer acme-governance 1 3289d033f5ff376347667c5376c71bf2a906c91bf948b93933799e00ddeb2c51
+risk: medium
+path change-record .ai/changes/chg-0042/change.yaml
+path change-record .ai/changes/chg-0042/design.md
+path change-record .ai/changes/chg-0042/develop.md
+path change-record .ai/changes/chg-0042/qa.md
+path change-record .ai/changes/chg-0042/review.md
+path change-record .ai/changes/chg-0042/scope-and-impact.md
+path change-record .ai/changes/chg-0042/security.md
+path medium src/orders/export.go
+path medium src/orders/service.go
+gate g-analysis human blocked 0/1 GATE-APPROVALS-MISSING
+gate g-design human blocked 0/1 GATE-APPROVALS-MISSING STG-DEPENDENCY-BLOCKED
+gate g-develop auto blocked 0/0 STG-DEPENDENCY-BLOCKED
+gate g-review human blocked 0/1 GATE-APPROVALS-MISSING STG-DEPENDENCY-BLOCKED
+gate g-qa auto blocked 0/0 STG-DEPENDENCY-BLOCKED
+gate g-security auto blocked 0/0 STG-DEPENDENCY-BLOCKED
+gate g-final human blocked 0/1 GATE-APPROVALS-MISSING
+finding GATE-APPROVALS-MISSING gate=g-analysis stage=analysis
+finding GATE-APPROVALS-MISSING gate=g-design stage=design
+finding GATE-APPROVALS-MISSING gate=g-final
+finding GATE-APPROVALS-MISSING gate=g-review stage=review
+finding STG-DEPENDENCY-BLOCKED stage=design ref=analysis
+finding STG-DEPENDENCY-BLOCKED stage=develop ref=design
+finding STG-DEPENDENCY-BLOCKED stage=qa ref=review
+finding STG-DEPENDENCY-BLOCKED stage=review ref=develop
+finding STG-DEPENDENCY-BLOCKED stage=security ref=qa
+coverage: g1-candidate
+inputs: supplied
+authority: a local pass is never authority; a signature proves possession of a key, not who typed

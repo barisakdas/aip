@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:schema:story:1",
+  "$comment": "FC/D1/D7a. status is a declaration only; never a transition or closure evidence.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "aip-story-1"
+    },
+    "id": {
+      "$ref": "urn:aip:schema:common:1#/$defs/storyId"
+    },
+    "intent": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "section"
+        },
+        "heading": {
+          "type": "string",
+          "const": "Goal"
+        }
+      },
+      "required": [
+        "kind",
+        "heading"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "section"
+        },
+        "heading": {
+          "type": "string",
+          "const": "Scope"
+        }
+      },
+      "required": [
+        "kind",
+        "heading"
+      ],
+      "additionalProperties": false
+    },
+    "acceptanceCriteria": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "section-list"
+        },
+        "heading": {
+          "type": "string",
+          "const": "Acceptance criteria"
+        }
+      },
+      "required": [
+        "kind",
+        "heading"
+      ],
+      "additionalProperties": false
+    },
+    "requiredVerification": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "section"
+        },
+        "heading": {
+          "type": "string",
+          "const": "Verification requirements"
+        }
+      },
+      "required": [
+        "kind",
+        "heading"
+      ],
+      "additionalProperties": false
+    },
+    "dependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:aip:schema:common:1#/$defs/storyId"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "active",
+        "blocked",
+        "done",
+        "cancelled"
+      ]
+    },
+    "specifications": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:aip:schema:common:1#/$defs/reference"
+      }
+    },
+    "extensions": {
+      "$ref": "urn:aip:schema:common:1#/$defs/extensions"
+    },
+    "declaredRisk": {
+      "$ref": "urn:aip:schema:common:1#/$defs/risk"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "intent",
+    "scope",
+    "acceptanceCriteria",
+    "requiredVerification",
+    "dependencies",
+    "status",
+    "specifications"
+  ],
+  "additionalProperties": false
+}

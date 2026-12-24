@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "g1-event-request-1",
+  "request": "request.json",
+  "type": "submit",
+  "stage": "design",
+  "actor": {
+    "kind": "agent",
+    "id": "session-41",
+    "tool": "claude-code"
+  },
+  "at": "2026-12-09T10:00:00Z",
+  "deliverable": "../design.md"
+}

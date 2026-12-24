@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "g1-attestations-1",
+  "source": "github-pull-request-reviews",
+  "entries": [
+    {
+      "platformId": "github:ayse",
+      "changeId": "chg-0001",
+      "gateId": "g-final",
+      "decision": "approve",
+      "subjectDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "policyDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "issuedAt": "2026-12-09T12:00:00-05:00",
+      "reason": "Reviewed in the pull request"
+    }
+  ]
+}

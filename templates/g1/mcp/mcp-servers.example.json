@@ -1,0 +1,28 @@
+{
+  "_comment": "Generic example. The file name and location differ per agent tool; check your tool's documentation. Placeholders only: no real endpoints, no tokens. Credentials come from your company secret store and the user's own identity, never from this file. Use read-only scopes.",
+  "mcpServers": {
+    "confluence": {
+      "command": "<company-approved-confluence-mcp-server>",
+      "args": ["--base-url", "https://<your-confluence-host>", "--read-only"],
+      "env": { "AUTH": "<injected-by-secret-store-or-user-oauth>" }
+    },
+    "jira": {
+      "command": "<company-approved-jira-mcp-server>",
+      "args": ["--base-url", "https://<your-jira-host>", "--read-only"],
+      "env": { "AUTH": "<injected-by-secret-store-or-user-oauth>" }
+    },
+    "azure-devops": {
+      "command": "<company-approved-azure-devops-mcp-server>",
+      "args": ["--organization", "<your-organization>", "--read-only"],
+      "env": { "AUTH": "<injected-by-secret-store-or-user-oauth>" }
+    },
+    "gitlab": {
+      "url": "https://<your-gitlab-host>/<mcp-endpoint>",
+      "headers": { "Authorization": "<injected-by-secret-store-or-user-oauth>" }
+    },
+    "github": {
+      "url": "https://<your-github-mcp-endpoint>",
+      "headers": { "Authorization": "<injected-by-secret-store-or-user-oauth>" }
+    }
+  }
+}

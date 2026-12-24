@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:schema:specification-reference:1",
+  "$comment": "FD: minimal standalone document; never dereferenced in v1.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "aip-specification-reference-1"
+    },
+    "binding": {
+      "$ref": "urn:aip:schema:common:1#/$defs/reference"
+    },
+    "extensions": {
+      "$ref": "urn:aip:schema:common:1#/$defs/extensions"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "binding"
+  ],
+  "additionalProperties": false
+}

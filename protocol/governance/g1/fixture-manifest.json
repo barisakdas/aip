@@ -1,0 +1,1080 @@
+{
+  "status": "Proposed G1 candidate; structural fixture data only",
+  "semanticExecution": "not_run",
+  "fixtures": [
+    {
+      "file": "fixtures/policy.positive.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "valid",
+      "reason": "Realistic reference policy: five personas, six stages, three tiers, two approvers, Confluence and Jira MCP sources."
+    },
+    {
+      "file": "fixtures/policy.negative-unknown-field.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject an unknown top-level field."
+    },
+    {
+      "file": "fixtures/policy.negative-missing-field.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a missing required field."
+    },
+    {
+      "file": "fixtures/policy.negative-version.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a schemaVersion that is not the exact token."
+    },
+    {
+      "file": "fixtures/policy.negative-type.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a wrongly typed field."
+    },
+    {
+      "file": "fixtures/policy.negative-nested-unknown-field.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject an unknown field inside a nested object."
+    },
+    {
+      "file": "fixtures/policy.negative-bad-id.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject an id with uppercase letters."
+    },
+    {
+      "file": "fixtures/policy.negative-risk-default-low.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "risk.default may only be medium or high."
+    },
+    {
+      "file": "fixtures/policy.negative-empty-fills.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "A persona must declare who may fill it."
+    },
+    {
+      "file": "fixtures/policy.negative-bad-fills-value.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "fills admits only human and agent."
+    },
+    {
+      "file": "fixtures/policy.negative-source-write-access.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "access is read-only in g1."
+    },
+    {
+      "file": "fixtures/policy.negative-source-transport.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "transport must be mcp, adapter or manual."
+    },
+    {
+      "file": "fixtures/policy.negative-authority-class.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "authorityClass must be one of the four classes."
+    },
+    {
+      "file": "fixtures/policy.negative-gate-mode.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "Gate mode admits only auto and human."
+    },
+    {
+      "file": "fixtures/policy.negative-stage-subject.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "Stage subject admits only deliverable and tree."
+    },
+    {
+      "file": "fixtures/policy.negative-tier-missing.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "minApprovals needs all three tiers."
+    },
+    {
+      "file": "fixtures/policy.negative-algorithm.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "Only ed25519 keys are admitted."
+    },
+    {
+      "file": "fixtures/policy.negative-public-key.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "publicKey must be base64 of 32 raw bytes."
+    },
+    {
+      "file": "fixtures/policy.negative-path-pattern-leading-slash.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "A path pattern may not start with a slash."
+    },
+    {
+      "file": "fixtures/policy.negative-path-pattern-backslash.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "A path pattern may not contain a backslash."
+    },
+    {
+      "file": "fixtures/policy.negative-adapter-dotdot.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "An adapter path may not contain a .. segment."
+    },
+    {
+      "file": "fixtures/policy.negative-empty-stages-persona-list.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "A policy needs at least one persona."
+    },
+    {
+      "file": "fixtures/policy.negative-duplicate-ids-in-list.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "Scalar lists are unique."
+    },
+    {
+      "file": "fixtures/policy.negative-revision-zero.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "revision starts at 1."
+    },
+    {
+      "file": "fixtures/policy.negative-too-many-items.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "Arrays are bounded at 256 items."
+    },
+    {
+      "file": "fixtures/policy.positive-approval-max-age.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "valid",
+      "reason": "The reference policy with an explicit approvalMaxAgeDays."
+    },
+    {
+      "file": "fixtures/policy.negative-approval-max-age-zero.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "approvalMaxAgeDays is at least 1."
+    },
+    {
+      "file": "fixtures/policy.negative-approval-max-age-too-long.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "approvalMaxAgeDays is at most 365."
+    },
+    {
+      "file": "fixtures/change.positive.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "valid",
+      "reason": "Full change record with one stage, one answered decision and a risk override."
+    },
+    {
+      "file": "fixtures/change.positive-minimal.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "valid",
+      "reason": "Optional fields omitted: declaredRisk, riskOverride, producer.tool, resolvedBy, resolution."
+    },
+    {
+      "file": "fixtures/change.negative-unknown-field.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject an unknown top-level field."
+    },
+    {
+      "file": "fixtures/change.negative-missing-field.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a missing required field."
+    },
+    {
+      "file": "fixtures/change.negative-version.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a schemaVersion that is not the exact token."
+    },
+    {
+      "file": "fixtures/change.negative-type.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a wrongly typed field."
+    },
+    {
+      "file": "fixtures/change.negative-nested-unknown-field.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject an unknown field in a stage entry."
+    },
+    {
+      "file": "fixtures/change.negative-stage-missing-escalate.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "escalate is required in a stage entry."
+    },
+    {
+      "file": "fixtures/change.negative-bad-id.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "changeId must match the id pattern."
+    },
+    {
+      "file": "fixtures/change.negative-bad-sha256.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Digest must be 64 lowercase hex characters."
+    },
+    {
+      "file": "fixtures/change.negative-uppercase-sha256.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Digest hex must be lowercase."
+    },
+    {
+      "file": "fixtures/change.negative-month-13.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Time with month 13."
+    },
+    {
+      "file": "fixtures/change.negative-time-offset.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Time must end in Z, not a numeric offset."
+    },
+    {
+      "file": "fixtures/change.negative-time-feb-30.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Calendar-invalid day."
+    },
+    {
+      "file": "fixtures/change.negative-deliverable-dotdot.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Deliverable path may not leave the change directory."
+    },
+    {
+      "file": "fixtures/change.negative-deliverable-backslash.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Deliverable path may not contain a backslash."
+    },
+    {
+      "file": "fixtures/change.negative-deliverable-leading-slash.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Deliverable path may not start with a slash."
+    },
+    {
+      "file": "fixtures/change.negative-deliverable-dot-segment.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Deliverable path may not contain a . segment."
+    },
+    {
+      "file": "fixtures/change.negative-deliverable-empty-segment.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Deliverable path may not contain an empty segment."
+    },
+    {
+      "file": "fixtures/change.negative-declared-risk.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "declaredRisk must be low, medium or high."
+    },
+    {
+      "file": "fixtures/change.negative-producer-kind.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "producer.kind admits only human and agent."
+    },
+    {
+      "file": "fixtures/change.negative-decision-kind.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Decision kind is an enum."
+    },
+    {
+      "file": "fixtures/change.negative-decision-status.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Decision status is an enum."
+    },
+    {
+      "file": "fixtures/change.negative-escalate-type.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "escalate must be a boolean."
+    },
+    {
+      "file": "fixtures/change.negative-blocking-question-accepted.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "A blocking question is only open or answered; the author cannot accept it away."
+    },
+    {
+      "file": "fixtures/change.negative-blocking-question-rejected.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "A blocking question is only open or answered; the author cannot reject it away."
+    },
+    {
+      "file": "fixtures/change.negative-decision-open.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "A decision is only accepted."
+    },
+    {
+      "file": "fixtures/change.negative-assumption-answered.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "An assumption is open, accepted or rejected, never answered."
+    },
+    {
+      "file": "fixtures/approval.positive.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "valid",
+      "reason": "Full signed approval document (placeholder signature)."
+    },
+    {
+      "file": "fixtures/approval.negative-reason-missing.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "Every approval, approve or reject, carries a reason."
+    },
+    {
+      "file": "fixtures/approval.negative-reason-empty.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "A reason holds at least one character."
+    },
+    {
+      "file": "fixtures/approval.negative-reason-too-long.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "A reason holds at most 500 characters."
+    },
+    {
+      "file": "fixtures/approval.negative-reason-control.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "A reason holds no control character, so it cannot forge a line of the signed statement."
+    },
+    {
+      "file": "fixtures/approval.positive-reject.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "valid",
+      "reason": "A reject decision is structurally valid."
+    },
+    {
+      "file": "fixtures/approval.positive-risk-override.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "valid",
+      "reason": "Reserved gate id risk-override is a plain id."
+    },
+    {
+      "file": "fixtures/approval.negative-unknown-field.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject an unknown top-level field."
+    },
+    {
+      "file": "fixtures/approval.negative-missing-field.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a missing required field."
+    },
+    {
+      "file": "fixtures/approval.negative-version.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a schemaVersion that is not the exact token."
+    },
+    {
+      "file": "fixtures/approval.negative-type.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a wrongly typed field."
+    },
+    {
+      "file": "fixtures/approval.negative-decision.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "decision is approve or reject."
+    },
+    {
+      "file": "fixtures/approval.negative-bad-sha256.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "subjectDigest must be 64 lowercase hex characters."
+    },
+    {
+      "file": "fixtures/approval.negative-bad-id.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "approverId must match the id pattern."
+    },
+    {
+      "file": "fixtures/approval.negative-month-13.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "Time with month 13."
+    },
+    {
+      "file": "fixtures/approval.negative-time-offset.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "Time with a non-Z offset."
+    },
+    {
+      "file": "fixtures/approval.negative-signature-encoding.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "signature must be base64 of 64 raw bytes."
+    },
+    {
+      "file": "fixtures/approval.negative-signature-short.json",
+      "schemaVersion": "g1-approval-1",
+      "expectation": "schema-invalid",
+      "reason": "A truncated signature is rejected."
+    },
+    {
+      "file": "fixtures/subject.positive.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "valid",
+      "reason": "Full subject with two changed paths."
+    },
+    {
+      "file": "fixtures/subject.positive-no-paths.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "valid",
+      "reason": "An empty changedPaths list is structurally valid."
+    },
+    {
+      "file": "fixtures/subject.negative-unknown-field.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject an unknown top-level field."
+    },
+    {
+      "file": "fixtures/subject.negative-missing-field.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a missing required field."
+    },
+    {
+      "file": "fixtures/subject.negative-version.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a schemaVersion that is not the exact token."
+    },
+    {
+      "file": "fixtures/subject.negative-type.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a wrongly typed field."
+    },
+    {
+      "file": "fixtures/subject.negative-bad-oid.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "Git object id must be 40 lowercase hex characters."
+    },
+    {
+      "file": "fixtures/subject.negative-oid-uppercase.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "Git object id hex must be lowercase."
+    },
+    {
+      "file": "fixtures/subject.negative-oid-sha256-length.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "A 64 character id is not a g1 git object id."
+    },
+    {
+      "file": "fixtures/subject.negative-status.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "changedPaths status is one of A M D R T."
+    },
+    {
+      "file": "fixtures/subject.negative-path-dotdot.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "Changed path may not contain a .. segment."
+    },
+    {
+      "file": "fixtures/subject.negative-path-backslash.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "Changed path may not contain a backslash."
+    },
+    {
+      "file": "fixtures/subject.negative-path-leading-slash.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "Changed path may not start with a slash."
+    },
+    {
+      "file": "fixtures/subject.negative-path-empty.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "Changed path may not be empty."
+    },
+    {
+      "file": "fixtures/subject.negative-path-entry-unknown-field.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "Changed path entry is closed."
+    },
+    {
+      "file": "fixtures/subject.negative-missing-content-tree.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "contentTree (head tree without the approval files) is required."
+    },
+    {
+      "file": "fixtures/subject.negative-missing-actors.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "actors (CI-supplied PR author and commit identities) is required."
+    },
+    {
+      "file": "fixtures/subject.negative-actors-empty.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "actors needs at least one platform id."
+    },
+    {
+      "file": "fixtures/subject.negative-actor-pattern.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "An actor must match the platformId pattern."
+    },
+    {
+      "file": "fixtures/subject.negative-actors-duplicate.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "actors are unique."
+    },
+    {
+      "file": "fixtures/checks.positive.json",
+      "schemaVersion": "g1-checks-1",
+      "expectation": "valid",
+      "reason": "Two passed check results."
+    },
+    {
+      "file": "fixtures/checks.positive-all-outcomes.json",
+      "schemaVersion": "g1-checks-1",
+      "expectation": "valid",
+      "reason": "Every outcome value is admitted."
+    },
+    {
+      "file": "fixtures/checks.negative-unknown-field.json",
+      "schemaVersion": "g1-checks-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject an unknown top-level field."
+    },
+    {
+      "file": "fixtures/checks.negative-missing-field.json",
+      "schemaVersion": "g1-checks-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a missing required field."
+    },
+    {
+      "file": "fixtures/checks.negative-version.json",
+      "schemaVersion": "g1-checks-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a schemaVersion that is not the exact token."
+    },
+    {
+      "file": "fixtures/checks.negative-type.json",
+      "schemaVersion": "g1-checks-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a wrongly typed field."
+    },
+    {
+      "file": "fixtures/checks.negative-outcome.json",
+      "schemaVersion": "g1-checks-1",
+      "expectation": "schema-invalid",
+      "reason": "outcome is an enum."
+    },
+    {
+      "file": "fixtures/checks.negative-bad-id.json",
+      "schemaVersion": "g1-checks-1",
+      "expectation": "schema-invalid",
+      "reason": "checkId must match the id pattern."
+    },
+    {
+      "file": "fixtures/checks.negative-bad-oid.json",
+      "schemaVersion": "g1-checks-1",
+      "expectation": "schema-invalid",
+      "reason": "headTree must be 40 lowercase hex characters."
+    },
+    {
+      "file": "fixtures/checks.negative-result-unknown-field.json",
+      "schemaVersion": "g1-checks-1",
+      "expectation": "schema-invalid",
+      "reason": "Result entry is closed."
+    },
+    {
+      "file": "fixtures/attestations.positive.json",
+      "schemaVersion": "g1-attestations-1",
+      "expectation": "valid",
+      "reason": "One platform-attested approval entry."
+    },
+    {
+      "file": "fixtures/attestations.negative-reason-missing.json",
+      "schemaVersion": "g1-attestations-1",
+      "expectation": "schema-invalid",
+      "reason": "An attested approval carries a reason like a signed one."
+    },
+    {
+      "file": "fixtures/attestations.positive-empty.json",
+      "schemaVersion": "g1-attestations-1",
+      "expectation": "valid",
+      "reason": "An empty entries list is valid."
+    },
+    {
+      "file": "fixtures/attestations.negative-unknown-field.json",
+      "schemaVersion": "g1-attestations-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject an unknown top-level field."
+    },
+    {
+      "file": "fixtures/attestations.negative-missing-field.json",
+      "schemaVersion": "g1-attestations-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a missing required field."
+    },
+    {
+      "file": "fixtures/attestations.negative-version.json",
+      "schemaVersion": "g1-attestations-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a schemaVersion that is not the exact token."
+    },
+    {
+      "file": "fixtures/attestations.negative-type.json",
+      "schemaVersion": "g1-attestations-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a wrongly typed field."
+    },
+    {
+      "file": "fixtures/attestations.negative-entry-unknown-field.json",
+      "schemaVersion": "g1-attestations-1",
+      "expectation": "schema-invalid",
+      "reason": "Entry is closed."
+    },
+    {
+      "file": "fixtures/attestations.negative-entry-missing-field.json",
+      "schemaVersion": "g1-attestations-1",
+      "expectation": "schema-invalid",
+      "reason": "Entry requires subjectDigest."
+    },
+    {
+      "file": "fixtures/attestations.negative-decision.json",
+      "schemaVersion": "g1-attestations-1",
+      "expectation": "schema-invalid",
+      "reason": "decision is approve or reject."
+    },
+    {
+      "file": "fixtures/attestations.negative-bad-sha256.json",
+      "schemaVersion": "g1-attestations-1",
+      "expectation": "schema-invalid",
+      "reason": "policyDigest must be 64 lowercase hex characters."
+    },
+    {
+      "file": "fixtures/attestations.negative-month-13.json",
+      "schemaVersion": "g1-attestations-1",
+      "expectation": "schema-invalid",
+      "reason": "Time with month 13."
+    },
+    {
+      "file": "fixtures/attestations.negative-time-offset.json",
+      "schemaVersion": "g1-attestations-1",
+      "expectation": "schema-invalid",
+      "reason": "Time with a non-Z offset."
+    },
+    {
+      "file": "fixtures/attestations.negative-platform-id.json",
+      "schemaVersion": "g1-attestations-1",
+      "expectation": "schema-invalid",
+      "reason": "platformId may not contain spaces."
+    },
+    {
+      "file": "fixtures/request.positive-merge.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "valid",
+      "reason": "Merge request with subject, checks and attestations."
+    },
+    {
+      "file": "fixtures/request.positive-merge-parent-policies.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "valid",
+      "reason": "Merge request with two parent policy layers, most general first."
+    },
+    {
+      "file": "fixtures/request.negative-parent-policies-too-many.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "At most eight parent policy layers."
+    },
+    {
+      "file": "fixtures/request.negative-parent-policies-duplicate.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "A parent policy layer is listed once."
+    },
+    {
+      "file": "fixtures/request.positive-merge-no-attestations.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "valid",
+      "reason": "attestations is optional."
+    },
+    {
+      "file": "fixtures/request.positive-design.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "valid",
+      "reason": "Design request without subject and checks."
+    },
+    {
+      "file": "fixtures/request.negative-unknown-field.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject an unknown top-level field."
+    },
+    {
+      "file": "fixtures/request.negative-missing-field.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a missing required field."
+    },
+    {
+      "file": "fixtures/request.negative-version.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a schemaVersion that is not the exact token."
+    },
+    {
+      "file": "fixtures/request.negative-type.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a wrongly typed field."
+    },
+    {
+      "file": "fixtures/request.negative-merge-without-subject.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "merge phase requires subject."
+    },
+    {
+      "file": "fixtures/request.negative-merge-without-checks.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "merge phase requires checks."
+    },
+    {
+      "file": "fixtures/request.negative-design-with-subject.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "design phase forbids subject."
+    },
+    {
+      "file": "fixtures/request.negative-design-with-checks.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "design phase forbids checks."
+    },
+    {
+      "file": "fixtures/request.negative-phase.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "phase is design or merge."
+    },
+    {
+      "file": "fixtures/request.negative-month-13.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "now with month 13."
+    },
+    {
+      "file": "fixtures/request.negative-time-offset.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "now with a non-Z offset."
+    },
+    {
+      "file": "fixtures/request.negative-empty-path.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "A path field may not be empty."
+    },
+    {
+      "file": "fixtures/request.negative-missing-phase.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "phase is required."
+    },
+    {
+      "file": "fixtures/request.negative-merge-without-policy-path.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "merge phase requires policyPath (floor 6 protects the policy file)."
+    },
+    {
+      "file": "fixtures/request.negative-policy-path-dotdot.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "schema-invalid",
+      "reason": "policyPath is a repository-relative path without a .. segment."
+    },
+    {
+      "file": "fixtures/request.positive-design-policy-path.json",
+      "schemaVersion": "g1-request-1",
+      "expectation": "valid",
+      "reason": "policyPath is optional in design phase and allowed."
+    },
+    {
+      "file": "fixtures/sign-request.positive.json",
+      "schemaVersion": "g1-sign-request-1",
+      "expectation": "valid",
+      "reason": "Full sign request."
+    },
+    {
+      "file": "fixtures/sign-request.negative-missing-reason.json",
+      "schemaVersion": "g1-sign-request-1",
+      "expectation": "schema-invalid",
+      "reason": "A sign request names the reason that is signed with the approval."
+    },
+    {
+      "file": "fixtures/sign-request.positive-risk-override.json",
+      "schemaVersion": "g1-sign-request-1",
+      "expectation": "valid",
+      "reason": "Reserved risk-override gate id."
+    },
+    {
+      "file": "fixtures/sign-request.negative-unknown-field.json",
+      "schemaVersion": "g1-sign-request-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject an unknown top-level field."
+    },
+    {
+      "file": "fixtures/sign-request.negative-missing-field.json",
+      "schemaVersion": "g1-sign-request-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a missing required field."
+    },
+    {
+      "file": "fixtures/sign-request.negative-version.json",
+      "schemaVersion": "g1-sign-request-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a schemaVersion that is not the exact token."
+    },
+    {
+      "file": "fixtures/sign-request.negative-type.json",
+      "schemaVersion": "g1-sign-request-1",
+      "expectation": "schema-invalid",
+      "reason": "Reject a wrongly typed field."
+    },
+    {
+      "file": "fixtures/sign-request.negative-decision.json",
+      "schemaVersion": "g1-sign-request-1",
+      "expectation": "schema-invalid",
+      "reason": "decision is approve or reject."
+    },
+    {
+      "file": "fixtures/sign-request.negative-bad-id.json",
+      "schemaVersion": "g1-sign-request-1",
+      "expectation": "schema-invalid",
+      "reason": "gateId must match the id pattern."
+    },
+    {
+      "file": "fixtures/sign-request.negative-month-13.json",
+      "schemaVersion": "g1-sign-request-1",
+      "expectation": "schema-invalid",
+      "reason": "issuedAt with month 13."
+    },
+    {
+      "file": "fixtures/sign-request.negative-time-offset.json",
+      "schemaVersion": "g1-sign-request-1",
+      "expectation": "schema-invalid",
+      "reason": "expiresAt with a non-Z offset."
+    },
+    {
+      "file": "fixtures/sign-request.negative-inline-key.json",
+      "schemaVersion": "g1-sign-request-1",
+      "expectation": "schema-invalid",
+      "reason": "A key must be referenced by keyFile; no inline key field exists."
+    },
+    {
+      "file": "fixtures/change.negative-event-type.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "An event type outside claim, handoff, release, submit, return, reopen."
+    },
+    {
+      "file": "fixtures/change.negative-event-submit-no-digest.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "A submit event without deliverableSha256."
+    },
+    {
+      "file": "fixtures/change.negative-event-unknown-field.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "An unknown field inside an event."
+    },
+    {
+      "file": "fixtures/change.negative-event-seq-zero.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Event seq is 1-based."
+    },
+    {
+      "file": "fixtures/change.negative-event-actor-kind.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "An event actor kind other than human or agent."
+    },
+    {
+      "file": "fixtures/change.negative-event-handoff-no-reason.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "A handoff event needs a reason."
+    },
+    {
+      "file": "fixtures/change.negative-event-time-offset.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "Event time with a non-Z offset."
+    },
+    {
+      "file": "fixtures/change.negative-events-missing.json",
+      "schemaVersion": "g1-change-1",
+      "expectation": "schema-invalid",
+      "reason": "The events array is required (it may be empty)."
+    },
+    {
+      "file": "fixtures/subject.negative-commits-missing.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "The commits list of the pull request is required."
+    },
+    {
+      "file": "fixtures/subject.negative-commits-empty.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "The commits list holds at least the head commit."
+    },
+    {
+      "file": "fixtures/subject.negative-commit-bad-oid.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "A commit id that is not 40 lowercase hex."
+    },
+    {
+      "file": "fixtures/subject.negative-commit-unknown-field.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "An unknown field inside a commit entry."
+    },
+    {
+      "file": "fixtures/subject.negative-commit-path-status.json",
+      "schemaVersion": "g1-subject-1",
+      "expectation": "schema-invalid",
+      "reason": "A commit path status outside A M D R T."
+    },
+    {
+      "file": "fixtures/policy.positive-lifecycle.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "valid",
+      "reason": "The optional lifecycle object with maxReturns, claimTtlHours and strict sequencing."
+    },
+    {
+      "file": "fixtures/policy.negative-lifecycle-max-returns.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "lifecycle.maxReturns above 20."
+    },
+    {
+      "file": "fixtures/policy.negative-lifecycle-sequencing.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "lifecycle.sequencing other than recorded or strict."
+    },
+    {
+      "file": "fixtures/policy.negative-lifecycle-unknown-field.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "An unknown field inside lifecycle."
+    },
+    {
+      "file": "fixtures/policy.negative-lifecycle-ttl-zero.json",
+      "schemaVersion": "g1-policy-1",
+      "expectation": "schema-invalid",
+      "reason": "lifecycle.claimTtlHours below 1."
+    },
+    {
+      "file": "fixtures/event-request.positive.json",
+      "schemaVersion": "g1-event-request-1",
+      "expectation": "valid",
+      "reason": "A submit event request naming the deliverable whose digest gate event computes."
+    },
+    {
+      "file": "fixtures/event-request.positive-handoff.json",
+      "schemaVersion": "g1-event-request-1",
+      "expectation": "valid",
+      "reason": "A handoff event request with the new holder and a reason."
+    },
+    {
+      "file": "fixtures/event-request.negative-missing-field.json",
+      "schemaVersion": "g1-event-request-1",
+      "expectation": "schema-invalid",
+      "reason": "An event request without at."
+    },
+    {
+      "file": "fixtures/event-request.negative-unknown-field.json",
+      "schemaVersion": "g1-event-request-1",
+      "expectation": "schema-invalid",
+      "reason": "seq is computed by gate event, never supplied."
+    },
+    {
+      "file": "fixtures/event-request.negative-type.json",
+      "schemaVersion": "g1-event-request-1",
+      "expectation": "schema-invalid",
+      "reason": "An event type that does not exist."
+    },
+    {
+      "file": "fixtures/event-request.negative-version.json",
+      "schemaVersion": "g1-event-request-1",
+      "expectation": "schema-invalid",
+      "reason": "A schemaVersion that is not the exact token."
+    },
+    {
+      "file": "fixtures/event-request.negative-deliverable-dotdot.json",
+      "schemaVersion": "g1-event-request-1",
+      "expectation": "schema-invalid",
+      "reason": "A deliverable path that leaves the change directory."
+    },
+    {
+      "file": "fixtures/event-request.negative-time-offset.json",
+      "schemaVersion": "g1-event-request-1",
+      "expectation": "schema-invalid",
+      "reason": "Event time with a non-Z offset."
+    },
+    {
+      "file": "fixtures/event-request.negative-reason-control.json",
+      "schemaVersion": "g1-event-request-1",
+      "expectation": "schema-invalid",
+      "reason": "A reason holding a control character."
+    }
+  ]
+}

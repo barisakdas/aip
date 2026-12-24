@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "g1-change-1",
+  "changeId": "chg-0001",
+  "title": "Add order export",
+  "requester": {
+    "kind": "human",
+    "id": "mehmet"
+  },
+  "policy": {
+    "policyId": "acme-governance",
+    "revision": 3,
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "declaredRisk": "low",
+  "riskOverride": {
+    "tier": "low",
+    "reason": "generated docs only"
+  },
+  "stages": [
+    {
+      "stage": "design",
+      "producer": {
+        "kind": "agent",
+        "id": "session-41",
+        "tool": "claude-code"
+      },
+      "deliverable": {
+        "path": "design.md",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "sources": [
+        {
+          "sourceId": "confluence-arch",
+          "version": "v17",
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ],
+      "escalate": false,
+      "createdAt": "2026-12-09T10:00:00Z"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "kind": "blocking-question",
+      "stage": "design",
+      "text": "Which export format?",
+      "status": "answered",
+      "resolvedBy": {
+        "kind": "human",
+        "id": "mehmet"
+      },
+      "resolution": "CSV"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "type": "claim",
+      "stage": "design",
+      "actor": {
+        "kind": "agent",
+        "id": "session-41",
+        "tool": "claude-code"
+      },
+      "at": "2026-12-09T09:30:00Z",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seq": 2,
+      "type": "submit",
+      "stage": "design",
+      "actor": {
+        "kind": "agent",
+        "id": "session-41",
+        "tool": "claude-code"
+      },
+      "at": "2026-12-09T10:00:00Z",
+      "deliverableSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "prev": "a1a7ce4e4bb527185ac23e72b990feaefb3762280ec4391ca4bb099883b91376"
+    }
+  ]
+}

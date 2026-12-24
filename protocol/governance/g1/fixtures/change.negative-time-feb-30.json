@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "g1-change-1",
+  "changeId": "chg-0001",
+  "title": "Add order export",
+  "requester": {
+    "kind": "human",
+    "id": "mehmet"
+  },
+  "policy": {
+    "policyId": "acme-governance",
+    "revision": 3,
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "declaredRisk": "low",
+  "riskOverride": {
+    "tier": "low",
+    "reason": "generated docs only"
+  },
+  "stages": [
+    {
+      "stage": "design",
+      "producer": {
+        "kind": "agent",
+        "id": "session-41",
+        "tool": "claude-code"
+      },
+      "deliverable": {
+        "path": "design.md",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "sources": [
+        {
+          "sourceId": "confluence-arch",
+          "version": "v17",
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ],
+      "escalate": false,
+      "createdAt": "2026-02-30T10:00:00Z"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "kind": "blocking-question",
+      "stage": "design",
+      "text": "Which export format?",
+      "status": "answered",
+      "resolvedBy": {
+        "kind": "human",
+        "id": "mehmet"
+      },
+      "resolution": "CSV"
+    }
+  ],
+  "events": []
+}

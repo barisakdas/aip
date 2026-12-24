@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "p1-workflow-definition-1",
+  "workflowDefinitionId": "workflow-fixture",
+  "revision": 1,
+  "coordinatorMode": "single-protected-coordinator",
+  "contextAdmissionPolicy": {
+    "artifactId": "context-admission",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "policySet": {
+    "artifactId": "policy",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "stages": null,
+  "finalHumanGateId": "gate-final",
+  "closureMode": "core-guarded",
+  "recoveryPolicy": {
+    "artifactId": "recovery",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

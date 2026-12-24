@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:candidate:p1:workflow-definition:1",
+  "title": "Proposed P1 workflow-definition",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "p1-workflow-definition-1"
+    },
+    "workflowDefinitionId": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "coordinatorMode": {
+      "const": "single-protected-coordinator"
+    },
+    "contextAdmissionPolicy": {
+      "$ref": "#/$defs/artifactRef"
+    },
+    "policySet": {
+      "$ref": "#/$defs/artifactRef"
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stageId": {
+            "$ref": "#/$defs/id"
+          },
+          "role": {
+            "$ref": "#/$defs/role"
+          },
+          "dependsOn": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "minItems": 0,
+            "maxItems": 64,
+            "uniqueItems": true
+          },
+          "deliverableKind": {
+            "enum": [
+              "requirements",
+              "architecture",
+              "analysis",
+              "implementation",
+              "review",
+              "security-report"
+            ]
+          },
+          "humanGateId": {
+            "$ref": "#/$defs/id"
+          },
+          "requiredChecks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "minItems": 0,
+            "maxItems": 64,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "stageId",
+          "role",
+          "dependsOn",
+          "deliverableKind",
+          "humanGateId",
+          "requiredChecks"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 6,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "finalHumanGateId": {
+      "$ref": "#/$defs/id"
+    },
+    "closureMode": {
+      "const": "core-guarded"
+    },
+    "recoveryPolicy": {
+      "$ref": "#/$defs/artifactRef"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "workflowDefinitionId",
+    "revision",
+    "coordinatorMode",
+    "contextAdmissionPolicy",
+    "policySet",
+    "stages",
+    "finalHumanGateId",
+    "closureMode",
+    "recoveryPolicy"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+    },
+    "role": {
+      "enum": [
+        "product-owner",
+        "technical-architect",
+        "technical-analyst",
+        "developer",
+        "reviewer",
+        "security"
+      ]
+    },
+    "artifactRef": {
+      "type": "object",
+      "properties": {
+        "artifactId": {
+          "$ref": "#/$defs/id"
+        },
+        "schemaVersion": {
+          "$ref": "#/$defs/id"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "artifactId",
+        "schemaVersion",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "executionScope": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "$ref": "#/$defs/id"
+        },
+        "projectId": {
+          "$ref": "#/$defs/id"
+        },
+        "workflowRunId": {
+          "$ref": "#/$defs/id"
+        },
+        "stageId": {
+          "$ref": "#/$defs/id"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "tenantId",
+        "projectId",
+        "workflowRunId",
+        "stageId",
+        "attempt"
+      ],
+      "additionalProperties": false
+    },
+    "principal": {
+      "type": "object",
+      "properties": {
+        "principalId": {
+          "$ref": "#/$defs/id"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "identityIssuer": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "principalId",
+        "sessionId",
+        "identityIssuer"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

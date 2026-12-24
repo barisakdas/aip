@@ -1,0 +1,73 @@
+{
+  "comment": "Adversarial semantic fixtures for internal/refgraph (AIP-005 verification requirements). Each scenario is a project's structurally valid artifacts, its rejected candidate paths and the Resolver's answers; scenarios.golden.json holds the expected Reports. Instances carry only the fields the analysis reads.",
+  "scenarios": [
+    {
+      "name": "safe-local-issue-copy-and-unresolved-external",
+      "comment": "D6 Open: a story needing external content references a reviewed local copy, which resolves; the issue itself stays not_resolved and satisfies no gate. A second story depends only on an issue and gets REF-SPECIFICATIONS-ISSUE-ONLY.",
+      "artifacts": [
+        {"path": "aip.yaml", "family": "project-config", "instance": {"requiredChecks": [{"kind": "local", "path": "checks/acceptance.yaml"}], "riskPolicy": {"kind": "local", "path": ".ai/standards/risk.md"}}},
+        {"path": "checks/acceptance.yaml", "family": "required-check", "instance": {"id": "acceptance", "policyReference": {"kind": "local", "path": ".ai/standards/acceptance.md"}}},
+        {"path": "plans/PAY-101.md", "family": "story", "instance": {"id": "PAY-101", "dependencies": [], "specifications": [{"kind": "local", "path": "docs/external/issue-12.md"}, {"kind": "issue", "url": "https://github.com/org/repo/issues/12"}]}},
+        {"path": "plans/PAY-102.md", "family": "story", "instance": {"id": "PAY-102", "dependencies": ["PAY-101"], "specifications": [{"kind": "issue", "url": "https://github.com/org/repo/issues/13"}]}}
+      ],
+      "rejected": [],
+      "targets": {"checks/acceptance.yaml": "file", ".ai/standards/risk.md": "file", ".ai/standards/acceptance.md": "file", "docs/external/issue-12.md": "file"}
+    },
+    {
+      "name": "dependency-faults",
+      "comment": "A dangling dependency, a self-dependency, a three-node cycle and a duplicated ID reached by an edge.",
+      "artifacts": [
+        {"path": "plans/A-001.md", "family": "story", "instance": {"id": "A-001", "dependencies": ["A-002", "A-404"], "specifications": [{"kind": "local", "path": "docs/s.md"}]}},
+        {"path": "plans/A-002.md", "family": "story", "instance": {"id": "A-002", "dependencies": ["A-003"], "specifications": [{"kind": "local", "path": "docs/s.md"}]}},
+        {"path": "plans/A-003.md", "family": "story", "instance": {"id": "A-003", "dependencies": ["A-001", "A-003"], "specifications": [{"kind": "local", "path": "docs/s.md"}]}},
+        {"path": "plans/B-001.md", "family": "story", "instance": {"id": "B-001", "dependencies": ["B-002"], "specifications": [{"kind": "local", "path": "docs/s.md"}]}},
+        {"path": "plans/B-002.md", "family": "story", "instance": {"id": "B-002", "dependencies": [], "specifications": [{"kind": "local", "path": "docs/s.md"}]}},
+        {"path": "copy/B-002.md", "family": "story", "instance": {"id": "B-002", "dependencies": [], "specifications": [{"kind": "local", "path": "docs/s.md"}]}}
+      ],
+      "rejected": [],
+      "targets": {"docs/s.md": "file"}
+    },
+    {
+      "name": "path-adversarial",
+      "comment": "Traversal, absolute, UNC, drive, backslash, device, VCS and stream paths fail the grammar; a link, a case mismatch, a case collision, a directory, a nested project and a VCS boundary fail resolution; two references differ only by case.",
+      "artifacts": [
+        {"path": "plans/X-001.md", "family": "story", "instance": {"id": "X-001", "dependencies": [], "specifications": [
+          {"kind": "local", "path": "../outside.md"},
+          {"kind": "local", "path": "/etc/passwd"},
+          {"kind": "local", "path": "//server/share/x.md"},
+          {"kind": "local", "path": "C:/Windows/win.ini"},
+          {"kind": "local", "path": "docs\\x.md"},
+          {"kind": "local", "path": "docs/CON.md"},
+          {"kind": "local", "path": ".git/config"},
+          {"kind": "local", "path": "docs/x.md:stream"},
+          {"kind": "local", "path": "linked/x.md"},
+          {"kind": "local", "path": "Docs/x.md"},
+          {"kind": "local", "path": "docs/collide.md"},
+          {"kind": "local", "path": "docs"},
+          {"kind": "local", "path": "vendor-project/x.md"},
+          {"kind": "local", "path": "submodule/x.md"},
+          {"kind": "local", "path": "docs/x.md"}
+        ]}}
+      ],
+      "rejected": [],
+      "targets": {"linked/x.md": "link", "Docs/x.md": "case-mismatch", "docs/collide.md": "case-collision", "docs": "not-file", "vendor-project/x.md": "nested-project", "submodule/x.md": "vcs-boundary", "docs/x.md": "file"}
+    },
+    {
+      "name": "required-check-families",
+      "comment": "FB F06: requiredChecks must reach required-check documents. A story, a plain file, a structurally rejected check and a missing file are refused; policy paths must lie under .ai/standards/.",
+      "artifacts": [
+        {"path": "aip.yaml", "family": "project-config", "instance": {"requiredChecks": [
+          {"kind": "local", "path": "checks/ok.yaml"},
+          {"kind": "local", "path": "plans/C-001.md"},
+          {"kind": "local", "path": "README.md"},
+          {"kind": "local", "path": "checks/broken.yaml"},
+          {"kind": "local", "path": "checks/gone.yaml"}
+        ], "riskPolicy": {"kind": "local", "path": "policy/risk.md"}, "canonicalPolicy": [{"kind": "local", "path": ".ai/standards/rules.md"}]}},
+        {"path": "checks/ok.yaml", "family": "required-check", "instance": {"id": "ok", "policyReference": {"kind": "issue", "url": "https://h/p"}}},
+        {"path": "plans/C-001.md", "family": "story", "instance": {"id": "C-001", "dependencies": [], "specifications": [{"kind": "local", "path": "README.md"}]}}
+      ],
+      "rejected": ["checks/broken.yaml"],
+      "targets": {"checks/ok.yaml": "file", "plans/C-001.md": "file", "README.md": "file", "checks/broken.yaml": "file", ".ai/standards/rules.md": "file"}
+    }
+  ]
+}

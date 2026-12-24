@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "g1-event-request-1",
+  "request": "request.json",
+  "type": "handoff",
+  "stage": "develop",
+  "actor": {
+    "kind": "agent",
+    "id": "session-42"
+  },
+  "at": "2026-12-09T11:00:00Z",
+  "to": {
+    "kind": "human",
+    "id": "deniz"
+  },
+  "reason": "Needs a human\u0007"
+}

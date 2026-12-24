@@ -1,0 +1,12 @@
+{
+  "documentType": "signed-receipt",
+  "payload": {
+    "artifactId": "receipt-payload",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "issuer": "authority-1",
+  "keyId": "key-fixture",
+  "signatureProfile": "p1-ed25519-exact-bytes-1",
+  "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

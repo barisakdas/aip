@@ -1,0 +1,24 @@
+# AIP G1: copy to .gitattributes BEFORE the first commit of governed files.
+#
+# The gate hashes file bytes (policy, adapters, deliverables, approvals, CI scripts). With Git's
+# Windows default core.autocrlf=true a checkout writes CRLF, so a local digest differs from the
+# digest CI computes from LF content. Symptoms in CI: CHG-POLICY-STALE and AUTH-STALE-POLICY
+# (record and approvals made from a CRLF policy); STG-DIGEST-MISMATCH only for a deliverable that had
+# CRLF when it was submitted; ADP-STALE only if an adapter digest was computed from a CRLF policy.
+# Pinning eol=lf makes every checkout write the same bytes. If governed files were committed before
+# this file: `git add --renormalize .` alone does NOT fix an existing CRLF working tree. Commit this
+# file, run `git add --renormalize .` (commit if it changed anything), then delete the governed
+# working copies and check them out again, recompute the digests and sign again. The exact commands
+# are in templates/g1/README.md ("Repair when governed files were already committed").
+
+# Everything under .ai/: policy, personas, change records, deliverables, approvals, CI scripts.
+.ai/**                           text eol=lf
+
+# Agent adapters.
+AGENTS.md                        text eol=lf
+CLAUDE.md                        text eol=lf
+GEMINI.md                        text eol=lf
+.github/copilot-instructions.md  text eol=lf
+
+# CI scripts, if you keep them outside .ai/ci/.
+*.sh                             text eol=lf

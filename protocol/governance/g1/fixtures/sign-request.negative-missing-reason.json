@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "g1-sign-request-1",
+  "request": "request.json",
+  "gateId": "g-design",
+  "decision": "approve",
+  "approverId": "ayse",
+  "keyId": "k1",
+  "keyFile": "keys/ayse.pem",
+  "issuedAt": "2026-12-09T11:00:00Z",
+  "expiresAt": "2026-12-16T11:00:00Z"
+}

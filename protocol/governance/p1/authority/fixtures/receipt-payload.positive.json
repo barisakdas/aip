@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "p1-authorization-receipt-1",
+  "documentType": "receipt-payload",
+  "receiptId": "receipt-1",
+  "request": {
+    "artifactId": "request-1",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "operationId": "operation-1",
+  "purpose": "stage.approve",
+  "decision": "allow",
+  "reasonCodes": [
+    "policy-satisfied"
+  ],
+  "authorityIssuer": "authority-1",
+  "authorityRevision": "authority-r1",
+  "revocationRevision": "revocation-r1",
+  "revocationEvidence": {
+    "artifactId": "revocation",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "issuedAt": "2026-11-18T09:00:00Z",
+  "window": {
+    "notBefore": "2026-11-18T09:00:00Z",
+    "expiresAt": "2026-11-18T10:00:00Z"
+  },
+  "approvers": [
+    {
+      "humanSubjectId": "human-1",
+      "identityIssuer": "human-issuer",
+      "authenticationEvidence": {
+        "artifactId": "authentication",
+        "schemaVersion": "candidate-reference-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "entitlementEvidence": {
+        "artifactId": "entitlement",
+        "schemaVersion": "candidate-reference-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "decision": "allow",
+      "decidedAt": "2026-11-18T09:00:00Z"
+    }
+  ],
+  "delegationEvidence": [],
+  "quorumPolicy": {
+    "artifactId": "quorum",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "executionBinding": {
+    "coordinatorId": "coordinator-1",
+    "generation": "generation-1"
+  },
+  "auditBinding": {
+    "streamId": "audit-1",
+    "intentSequence": 1,
+    "priorCheckpoint": {
+      "artifactId": "checkpoint",
+      "schemaVersion": "candidate-reference-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "intentReceipt": {
+      "artifactId": "intent",
+      "schemaVersion": "candidate-reference-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  }
+}

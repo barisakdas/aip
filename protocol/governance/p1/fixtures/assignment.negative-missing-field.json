@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "p1-assignment-1",
+  "executionScope": {
+    "tenantId": "tenant-fixture",
+    "projectId": "project-fixture",
+    "workflowRunId": "run-fixture",
+    "stageId": "po",
+    "attempt": 1
+  },
+  "taskId": "task-1",
+  "userId": "user-1",
+  "roleDefinition": {
+    "artifactId": "role-po",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "role": "product-owner",
+  "worker": {
+    "principalId": "worker-po",
+    "sessionId": "session-po",
+    "identityIssuer": "fixture-issuer"
+  },
+  "coordinatorId": "coordinator-fixture",
+  "adapter": {
+    "adapterId": "adapter-fixture",
+    "version": "1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "inputs": [
+    {
+      "artifactId": "requirements-input",
+      "schemaVersion": "candidate-reference-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "contextSnapshot": {
+    "artifactId": "snapshot-po",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "policySet": {
+    "artifactId": "policy",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "scope": {
+    "resourceIds": [
+      "resource-fixture"
+    ],
+    "allowedToolIds": []
+  },
+  "authorizationReferences": {
+    "sourceRead": [
+      {
+        "artifactId": "read-grant",
+        "schemaVersion": "candidate-reference-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "modelTransfer": [
+      {
+        "artifactId": "transfer-grant",
+        "schemaVersion": "candidate-reference-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ]
+  },
+  "issuedAt": "2026-11-16T09:00:00Z",
+  "expiresAt": "2026-11-16T10:00:00Z",
+  "budget": {
+    "maxInvocations": 1,
+    "maxOutputBytes": 4096
+  },
+  "claimReference": {
+    "artifactId": "claim-fixture",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

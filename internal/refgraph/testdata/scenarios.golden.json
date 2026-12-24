@@ -1,0 +1,680 @@
+[
+  {
+    "name": "safe-local-issue-copy-and-unresolved-external",
+    "report": {
+      "result": "consistent",
+      "summary": {
+        "edges": 7,
+        "resolved": 5,
+        "notResolved": 2,
+        "rejected": 0,
+        "errors": 0,
+        "notices": 3
+      },
+      "edges": [
+        {
+          "from": "aip.yaml",
+          "pointer": "/requiredChecks/0",
+          "kind": "required-check",
+          "target": "checks/acceptance.yaml",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "aip.yaml",
+          "pointer": "/riskPolicy",
+          "kind": "risk-policy",
+          "target": ".ai/standards/risk.md",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "checks/acceptance.yaml",
+          "pointer": "/policyReference",
+          "kind": "policy-reference",
+          "target": ".ai/standards/acceptance.md",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "plans/PAY-101.md",
+          "pointer": "/specifications/0",
+          "kind": "specification",
+          "target": "docs/external/issue-12.md",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "plans/PAY-101.md",
+          "pointer": "/specifications/1",
+          "kind": "specification",
+          "target": "",
+          "status": "not_resolved",
+          "reason": "unresolved-issue"
+        },
+        {
+          "from": "plans/PAY-102.md",
+          "pointer": "/dependencies/0",
+          "kind": "dependency",
+          "target": "PAY-101",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "plans/PAY-102.md",
+          "pointer": "/specifications/0",
+          "kind": "specification",
+          "target": "",
+          "status": "not_resolved",
+          "reason": "unresolved-issue"
+        }
+      ],
+      "findings": [
+        {
+          "code": "REF-ISSUE-NOT-RESOLVED",
+          "severity": "notice",
+          "path": "plans/PAY-101.md",
+          "pointer": "/specifications/1",
+          "target": "",
+          "reason": "unresolved-issue"
+        },
+        {
+          "code": "REF-SPECIFICATIONS-ISSUE-ONLY",
+          "severity": "notice",
+          "path": "plans/PAY-102.md",
+          "pointer": "/specifications",
+          "target": "",
+          "reason": "unresolved-issue"
+        },
+        {
+          "code": "REF-ISSUE-NOT-RESOLVED",
+          "severity": "notice",
+          "path": "plans/PAY-102.md",
+          "pointer": "/specifications/0",
+          "target": "",
+          "reason": "unresolved-issue"
+        }
+      ]
+    }
+  },
+  {
+    "name": "dependency-faults",
+    "report": {
+      "result": "inconsistent",
+      "summary": {
+        "edges": 12,
+        "resolved": 9,
+        "notResolved": 0,
+        "rejected": 3,
+        "errors": 6,
+        "notices": 0
+      },
+      "edges": [
+        {
+          "from": "copy/B-002.md",
+          "pointer": "/specifications/0",
+          "kind": "specification",
+          "target": "docs/s.md",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "plans/A-001.md",
+          "pointer": "/dependencies/0",
+          "kind": "dependency",
+          "target": "A-002",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "plans/A-001.md",
+          "pointer": "/dependencies/1",
+          "kind": "dependency",
+          "target": "A-404",
+          "status": "rejected",
+          "reason": "REF-DEPENDENCY-MISSING"
+        },
+        {
+          "from": "plans/A-001.md",
+          "pointer": "/specifications/0",
+          "kind": "specification",
+          "target": "docs/s.md",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "plans/A-002.md",
+          "pointer": "/dependencies/0",
+          "kind": "dependency",
+          "target": "A-003",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "plans/A-002.md",
+          "pointer": "/specifications/0",
+          "kind": "specification",
+          "target": "docs/s.md",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "plans/A-003.md",
+          "pointer": "/dependencies/0",
+          "kind": "dependency",
+          "target": "A-001",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "plans/A-003.md",
+          "pointer": "/dependencies/1",
+          "kind": "dependency",
+          "target": "A-003",
+          "status": "rejected",
+          "reason": "REF-DEPENDENCY-SELF"
+        },
+        {
+          "from": "plans/A-003.md",
+          "pointer": "/specifications/0",
+          "kind": "specification",
+          "target": "docs/s.md",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "plans/B-001.md",
+          "pointer": "/dependencies/0",
+          "kind": "dependency",
+          "target": "B-002",
+          "status": "rejected",
+          "reason": "duplicate-target-id"
+        },
+        {
+          "from": "plans/B-001.md",
+          "pointer": "/specifications/0",
+          "kind": "specification",
+          "target": "docs/s.md",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "plans/B-002.md",
+          "pointer": "/specifications/0",
+          "kind": "specification",
+          "target": "docs/s.md",
+          "status": "resolved",
+          "reason": ""
+        }
+      ],
+      "findings": [
+        {
+          "code": "REF-ID-DUPLICATE",
+          "severity": "error",
+          "path": "copy/B-002.md",
+          "pointer": "/id",
+          "target": "B-002",
+          "reason": ""
+        },
+        {
+          "code": "REF-DEPENDENCY-CYCLE",
+          "severity": "error",
+          "path": "plans/A-001.md",
+          "pointer": "/dependencies",
+          "target": "A-001",
+          "reason": "",
+          "cycle": [
+            "A-001",
+            "A-002",
+            "A-003",
+            "A-001"
+          ]
+        },
+        {
+          "code": "REF-DEPENDENCY-MISSING",
+          "severity": "error",
+          "path": "plans/A-001.md",
+          "pointer": "/dependencies/1",
+          "target": "A-404",
+          "reason": ""
+        },
+        {
+          "code": "REF-DEPENDENCY-SELF",
+          "severity": "error",
+          "path": "plans/A-003.md",
+          "pointer": "/dependencies/1",
+          "target": "A-003",
+          "reason": ""
+        },
+        {
+          "code": "REF-UNDEFINED-BY-CONTRACT",
+          "severity": "error",
+          "path": "plans/B-001.md",
+          "pointer": "/dependencies/0",
+          "target": "B-002",
+          "reason": "duplicate-target-id"
+        },
+        {
+          "code": "REF-ID-DUPLICATE",
+          "severity": "error",
+          "path": "plans/B-002.md",
+          "pointer": "/id",
+          "target": "B-002",
+          "reason": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "path-adversarial",
+    "report": {
+      "result": "inconsistent",
+      "summary": {
+        "edges": 15,
+        "resolved": 1,
+        "notResolved": 0,
+        "rejected": 14,
+        "errors": 16,
+        "notices": 0
+      },
+      "edges": [
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/0",
+          "kind": "specification",
+          "target": "",
+          "status": "rejected",
+          "reason": "REF-PATH-TRAVERSAL"
+        },
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/1",
+          "kind": "specification",
+          "target": "",
+          "status": "rejected",
+          "reason": "REF-PATH-ABSOLUTE"
+        },
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/2",
+          "kind": "specification",
+          "target": "",
+          "status": "rejected",
+          "reason": "REF-PATH-ABSOLUTE"
+        },
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/3",
+          "kind": "specification",
+          "target": "",
+          "status": "rejected",
+          "reason": "REF-PATH-ABSOLUTE"
+        },
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/4",
+          "kind": "specification",
+          "target": "",
+          "status": "rejected",
+          "reason": "REF-PATH-BACKSLASH"
+        },
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/5",
+          "kind": "specification",
+          "target": "",
+          "status": "rejected",
+          "reason": "REF-PATH-DEVICE-NAME"
+        },
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/6",
+          "kind": "specification",
+          "target": "",
+          "status": "rejected",
+          "reason": "REF-PATH-VCS"
+        },
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/7",
+          "kind": "specification",
+          "target": "",
+          "status": "rejected",
+          "reason": "REF-PATH-INVALID"
+        },
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/8",
+          "kind": "specification",
+          "target": "linked/x.md",
+          "status": "rejected",
+          "reason": "REF-PATH-LINK"
+        },
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/9",
+          "kind": "specification",
+          "target": "Docs/x.md",
+          "status": "rejected",
+          "reason": "REF-PATH-CASE-MISMATCH"
+        },
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/10",
+          "kind": "specification",
+          "target": "docs/collide.md",
+          "status": "rejected",
+          "reason": "REF-PATH-CASE-COLLISION"
+        },
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/11",
+          "kind": "specification",
+          "target": "docs",
+          "status": "rejected",
+          "reason": "REF-TARGET-NOT-FILE"
+        },
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/12",
+          "kind": "specification",
+          "target": "vendor-project/x.md",
+          "status": "rejected",
+          "reason": "nested-project-boundary"
+        },
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/13",
+          "kind": "specification",
+          "target": "submodule/x.md",
+          "status": "rejected",
+          "reason": "vcs-boundary"
+        },
+        {
+          "from": "plans/X-001.md",
+          "pointer": "/specifications/14",
+          "kind": "specification",
+          "target": "docs/x.md",
+          "status": "resolved",
+          "reason": ""
+        }
+      ],
+      "findings": [
+        {
+          "code": "REF-PATH-TRAVERSAL",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/0",
+          "target": "",
+          "reason": ""
+        },
+        {
+          "code": "REF-PATH-ABSOLUTE",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/1",
+          "target": "",
+          "reason": ""
+        },
+        {
+          "code": "REF-PATH-ABSOLUTE",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/2",
+          "target": "",
+          "reason": ""
+        },
+        {
+          "code": "REF-PATH-ABSOLUTE",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/3",
+          "target": "",
+          "reason": ""
+        },
+        {
+          "code": "REF-PATH-BACKSLASH",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/4",
+          "target": "",
+          "reason": ""
+        },
+        {
+          "code": "REF-PATH-DEVICE-NAME",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/5",
+          "target": "",
+          "reason": ""
+        },
+        {
+          "code": "REF-PATH-VCS",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/6",
+          "target": "",
+          "reason": ""
+        },
+        {
+          "code": "REF-PATH-INVALID",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/7",
+          "target": "",
+          "reason": ""
+        },
+        {
+          "code": "REF-PATH-LINK",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/8",
+          "target": "linked/x.md",
+          "reason": ""
+        },
+        {
+          "code": "REF-PATH-CASE-MISMATCH",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/9",
+          "target": "Docs/x.md",
+          "reason": ""
+        },
+        {
+          "code": "REF-REFERENCE-CASE-COLLISION",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/9",
+          "target": "Docs/x.md",
+          "reason": ""
+        },
+        {
+          "code": "REF-PATH-CASE-COLLISION",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/10",
+          "target": "docs/collide.md",
+          "reason": ""
+        },
+        {
+          "code": "REF-TARGET-NOT-FILE",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/11",
+          "target": "docs",
+          "reason": ""
+        },
+        {
+          "code": "REF-UNDEFINED-BY-CONTRACT",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/12",
+          "target": "vendor-project/x.md",
+          "reason": "nested-project-boundary"
+        },
+        {
+          "code": "REF-UNDEFINED-BY-CONTRACT",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/13",
+          "target": "submodule/x.md",
+          "reason": "vcs-boundary"
+        },
+        {
+          "code": "REF-REFERENCE-CASE-COLLISION",
+          "severity": "error",
+          "path": "plans/X-001.md",
+          "pointer": "/specifications/14",
+          "target": "docs/x.md",
+          "reason": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "required-check-families",
+    "report": {
+      "result": "inconsistent",
+      "summary": {
+        "edges": 9,
+        "resolved": 3,
+        "notResolved": 0,
+        "rejected": 6,
+        "errors": 6,
+        "notices": 1
+      },
+      "edges": [
+        {
+          "from": "aip.yaml",
+          "pointer": "/canonicalPolicy/0",
+          "kind": "canonical-policy",
+          "target": ".ai/standards/rules.md",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "aip.yaml",
+          "pointer": "/requiredChecks/0",
+          "kind": "required-check",
+          "target": "checks/ok.yaml",
+          "status": "resolved",
+          "reason": ""
+        },
+        {
+          "from": "aip.yaml",
+          "pointer": "/requiredChecks/1",
+          "kind": "required-check",
+          "target": "plans/C-001.md",
+          "status": "rejected",
+          "reason": "REF-TARGET-WRONG-FAMILY"
+        },
+        {
+          "from": "aip.yaml",
+          "pointer": "/requiredChecks/2",
+          "kind": "required-check",
+          "target": "README.md",
+          "status": "rejected",
+          "reason": "REF-TARGET-NOT-ARTIFACT"
+        },
+        {
+          "from": "aip.yaml",
+          "pointer": "/requiredChecks/3",
+          "kind": "required-check",
+          "target": "checks/broken.yaml",
+          "status": "rejected",
+          "reason": "REF-TARGET-INVALID"
+        },
+        {
+          "from": "aip.yaml",
+          "pointer": "/requiredChecks/4",
+          "kind": "required-check",
+          "target": "checks/gone.yaml",
+          "status": "rejected",
+          "reason": "REF-TARGET-MISSING"
+        },
+        {
+          "from": "aip.yaml",
+          "pointer": "/riskPolicy",
+          "kind": "risk-policy",
+          "target": "policy/risk.md",
+          "status": "rejected",
+          "reason": "REF-PATH-NOT-STANDARDS"
+        },
+        {
+          "from": "checks/ok.yaml",
+          "pointer": "/policyReference",
+          "kind": "policy-reference",
+          "target": "",
+          "status": "rejected",
+          "reason": "REF-KIND-NOT-ALLOWED"
+        },
+        {
+          "from": "plans/C-001.md",
+          "pointer": "/specifications/0",
+          "kind": "specification",
+          "target": "README.md",
+          "status": "resolved",
+          "reason": ""
+        }
+      ],
+      "findings": [
+        {
+          "code": "REF-TARGET-WRONG-FAMILY",
+          "severity": "error",
+          "path": "aip.yaml",
+          "pointer": "/requiredChecks/1",
+          "target": "plans/C-001.md",
+          "reason": ""
+        },
+        {
+          "code": "REF-TARGET-NOT-ARTIFACT",
+          "severity": "error",
+          "path": "aip.yaml",
+          "pointer": "/requiredChecks/2",
+          "target": "README.md",
+          "reason": ""
+        },
+        {
+          "code": "REF-TARGET-INVALID",
+          "severity": "error",
+          "path": "aip.yaml",
+          "pointer": "/requiredChecks/3",
+          "target": "checks/broken.yaml",
+          "reason": ""
+        },
+        {
+          "code": "REF-TARGET-MISSING",
+          "severity": "error",
+          "path": "aip.yaml",
+          "pointer": "/requiredChecks/4",
+          "target": "checks/gone.yaml",
+          "reason": ""
+        },
+        {
+          "code": "REF-PATH-NOT-STANDARDS",
+          "severity": "error",
+          "path": "aip.yaml",
+          "pointer": "/riskPolicy",
+          "target": "policy/risk.md",
+          "reason": ""
+        },
+        {
+          "code": "REF-KIND-NOT-ALLOWED",
+          "severity": "error",
+          "path": "checks/ok.yaml",
+          "pointer": "/policyReference",
+          "target": "",
+          "reason": ""
+        },
+        {
+          "code": "REF-INPUT-INCOMPLETE",
+          "severity": "notice",
+          "path": "",
+          "pointer": "",
+          "target": "",
+          "reason": ""
+        }
+      ]
+    }
+  }
+]

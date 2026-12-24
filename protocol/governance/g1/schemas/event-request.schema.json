@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:candidate:g1:event-request:1",
+  "title": "Proposed G1 event request",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "g1-event-request-1"
+    },
+    "request": {
+      "$ref": "#/$defs/fsPath"
+    },
+    "type": {
+      "enum": [
+        "claim",
+        "handoff",
+        "release",
+        "submit",
+        "return",
+        "reopen"
+      ]
+    },
+    "stage": {
+      "$ref": "#/$defs/id"
+    },
+    "actor": {
+      "$ref": "#/$defs/actor"
+    },
+    "at": {
+      "$ref": "#/$defs/time"
+    },
+    "to": {
+      "$ref": "#/$defs/actor"
+    },
+    "target": {
+      "$ref": "#/$defs/id"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$"
+    },
+    "deliverable": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^(?:(?!\\.{1,2}(?:/|$))[^/\\\\]+)(?:/(?!\\.{1,2}(?:/|$))[^/\\\\]+)*$"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "request",
+    "type",
+    "stage",
+    "actor",
+    "at"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "actor": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "human",
+            "agent"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "tool": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "fsPath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^[^\\u0000]+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+    }
+  }
+}

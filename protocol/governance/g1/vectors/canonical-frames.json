@@ -1,0 +1,136 @@
+{
+  "agent-approval": {
+    "approval": {
+      "approverId": "approver-one",
+      "changeId": "chg-0042",
+      "decision": "approve",
+      "expiresAt": "2026-12-10T12:00:00Z",
+      "gateId": "g-analysis",
+      "issuedAt": "2026-12-09T12:00:00Z",
+      "keyId": "k1",
+      "policyDigest": "f9359792ecd4cf27a8142ca4eafb1cf719694677e0c7e1c259d7892f4c167021",
+      "reason": "Reviewed the public vector.",
+      "schemaVersion": "g1-approval-1",
+      "signature": "VIHOfj05DZUwqbCyZHgn745jyeGLUj3g8DjVWxcnznXMv0x3kIjjf9/DJrHJ0LXKVSoEiTQKB8bHgmApT7oxAw==",
+      "subjectDigest": "5cffcaea60070d4625085dd3bbd124a0334910ec1a76597c19f5e56581b4aa4d"
+    },
+    "bytesBase64": "QUlQLUcxLUFQUFJPVkFMAGcxLWFwcHJvdmFsLTEKY2hnLTAwNDIKZy1hbmFseXNpcwphcHByb3ZlCjVjZmZjYWVhNjAwNzBkNDYyNTA4NWRkM2JiZDEyNGEwMzM0OTEwZWMxYTc2NTk3YzE5ZjVlNTY1ODFiNGFhNGQKZjkzNTk3OTJlY2Q0Y2YyN2E4MTQyY2E0ZWFmYjFjZjcxOTY5NDY3N2UwYzdlMWMyNTlkNzg5MmY0YzE2NzAyMQphcHByb3Zlci1vbmUKazEKMjAyNi0xMi0wOVQxMjowMDowMFoKMjAyNi0xMi0xMFQxMjowMDowMFoKUmV2aWV3ZWQgdGhlIHB1YmxpYyB2ZWN0b3IuCg==",
+    "publicKey": "iojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w="
+  },
+  "agent-event": {
+    "bytesBase64": "QUlQLUcxLUVWRU5UCjEJY2xhaW0JYW5hbHlzaXMJYWdlbnQJY2xhdWRlLXNlc3Npb24tMDA0Mi1hCWNsYXVkZS1jb2RlCTIwMjYtMTItMDlUMDg6NDA6MDBaCQkJCQkJCTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAK",
+    "input": {
+      "actor": {
+        "id": "claude-session-0042-a",
+        "kind": "agent",
+        "tool": "claude-code"
+      },
+      "at": "2026-12-09T08:40:00Z",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1,
+      "stage": "analysis",
+      "type": "claim"
+    },
+    "sha256": "4c3261e8e2d17bf5cec98d03248881bbf24f14e1a7d6544de816d63138101f58"
+  },
+  "agent-subject": {
+    "bytesBase64": "QUlQLUcxLVNVQkpFQ1QKY2hnLTAwNDIKZy1hbmFseXNpcwpkZWNpc2lvbnM6YW5hbHlzaXMJNDRjZDQ3ODk2NGMzYTgxNDVmMWNhZjM5MDBhNTA5Yzk5N2FjZmJhNTJiZjE2NGZkYjE1M2E0ZWJlZGMzNGZhYgpkZWxpdmVyYWJsZTphbmFseXNpcwkxMjU3ZTU5M2IyY2E3M2I1ODVjMmFlMDJhMmY2YzM5YmI3YzEzMDkxY2EzNDhmYTA4ZTliODMyMmVmZDBhN2YwCmV2ZW50czphbmFseXNpcwkwNzFkNDNmODhmMDhjMzM2NmFkZjYzZWE1N2I3YmVmYmRkNmY1YTBlYWM1NzJjMjA0NDI3NGI0M2RmYzUxZjQwCg==",
+    "changeId": "chg-0042",
+    "gateId": "g-analysis",
+    "items": {
+      "decisions:analysis": "44cd478964c3a8145f1caf3900a509c997acfba52bf164fdb153a4ebedc34fab",
+      "deliverable:analysis": "1257e593b2ca73b585c2ae02a2f6c39bb7c13091ca348fa08e9b8322efd0a7f0",
+      "events:analysis": "071d43f88f08c3366adf63ea57b7befbdd6f5a0eac572c2044274b43dfc51f40"
+    },
+    "sha256": "5cffcaea60070d4625085dd3bbd124a0334910ec1a76597c19f5e56581b4aa4d"
+  },
+  "human-approval": {
+    "approval": {
+      "approverId": "approver-one",
+      "changeId": "chg-0042",
+      "decision": "approve",
+      "expiresAt": "2026-12-10T12:00:00Z",
+      "gateId": "g-analysis",
+      "issuedAt": "2026-12-09T12:00:00Z",
+      "keyId": "k1",
+      "policyDigest": "f9359792ecd4cf27a8142ca4eafb1cf719694677e0c7e1c259d7892f4c167021",
+      "reason": "Reviewed the public vector.",
+      "schemaVersion": "g1-approval-1",
+      "signature": "3voAYZtPvb69UhXdgsQ8RG8GPGYXdrMnWoDWeonxNjGpnWm9Z1fMaxk5Bxw5HAwU4QCOB1vwu9azoA7XAuq3Bw==",
+      "subjectDigest": "ce8d632c16e56dbe7483d80898dd4b8a7d10a484b47cb7eaac7f0cbbf11492a7"
+    },
+    "bytesBase64": "QUlQLUcxLUFQUFJPVkFMAGcxLWFwcHJvdmFsLTEKY2hnLTAwNDIKZy1hbmFseXNpcwphcHByb3ZlCmNlOGQ2MzJjMTZlNTZkYmU3NDgzZDgwODk4ZGQ0YjhhN2QxMGE0ODRiNDdjYjdlYWFjN2YwY2JiZjExNDkyYTcKZjkzNTk3OTJlY2Q0Y2YyN2E4MTQyY2E0ZWFmYjFjZjcxOTY5NDY3N2UwYzdlMWMyNTlkNzg5MmY0YzE2NzAyMQphcHByb3Zlci1vbmUKazEKMjAyNi0xMi0wOVQxMjowMDowMFoKMjAyNi0xMi0xMFQxMjowMDowMFoKUmV2aWV3ZWQgdGhlIHB1YmxpYyB2ZWN0b3IuCg==",
+    "publicKey": "iojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w="
+  },
+  "human-event": {
+    "bytesBase64": "QUlQLUcxLUVWRU5UCjEJY2xhaW0JYW5hbHlzaXMJaHVtYW4JaHVtYW4tYW5hbHlzaXMJCTIwMjYtMTItMDlUMDg6NDA6MDBaCQkJCQkJCTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAK",
+    "input": {
+      "actor": {
+        "id": "human-analysis",
+        "kind": "human"
+      },
+      "at": "2026-12-09T08:40:00Z",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1,
+      "stage": "analysis",
+      "type": "claim"
+    },
+    "sha256": "bd49c8f6e094c73a79e766dde1c68311d8ee8d61a305be2cc15df149cdf73d12"
+  },
+  "human-subject": {
+    "bytesBase64": "QUlQLUcxLVNVQkpFQ1QKY2hnLTAwNDIKZy1hbmFseXNpcwpkZWNpc2lvbnM6YW5hbHlzaXMJNDRjZDQ3ODk2NGMzYTgxNDVmMWNhZjM5MDBhNTA5Yzk5N2FjZmJhNTJiZjE2NGZkYjE1M2E0ZWJlZGMzNGZhYgpkZWxpdmVyYWJsZTphbmFseXNpcwkxMjU3ZTU5M2IyY2E3M2I1ODVjMmFlMDJhMmY2YzM5YmI3YzEzMDkxY2EzNDhmYTA4ZTliODMyMmVmZDBhN2YwCmV2ZW50czphbmFseXNpcwkxNDczZTgxY2UyODcyY2I1ZmU2YzdiNjk0ZjdiM2ZkYmJhYzIxYzc2ZDRmNTc4MWQyZjU4OThjZjEyMDNmNThiCg==",
+    "changeId": "chg-0042",
+    "gateId": "g-analysis",
+    "items": {
+      "decisions:analysis": "44cd478964c3a8145f1caf3900a509c997acfba52bf164fdb153a4ebedc34fab",
+      "deliverable:analysis": "1257e593b2ca73b585c2ae02a2f6c39bb7c13091ca348fa08e9b8322efd0a7f0",
+      "events:analysis": "1473e81ce2872cb5fe6c7b694f7b3fdbbac21c76d4f5781d2f5898cf1203f58b"
+    },
+    "sha256": "ce8d632c16e56dbe7483d80898dd4b8a7d10a484b47cb7eaac7f0cbbf11492a7"
+  },
+  "strict-approval": {
+    "approval": {
+      "approverId": "approver-one",
+      "changeId": "chg-0042",
+      "decision": "approve",
+      "expiresAt": "2026-12-10T12:00:00Z",
+      "gateId": "g-analysis",
+      "issuedAt": "2026-12-09T12:00:00Z",
+      "keyId": "k1",
+      "policyDigest": "fe9da4451393de0419ab592309619a0e3e17f30a8a77b3e5f75f78409ddc019c",
+      "reason": "Reviewed the public vector.",
+      "schemaVersion": "g1-approval-1",
+      "signature": "tfpplWz1kf425iFA0+gYm4TQ9gVVCPvgLAGXfe5uDyDRPZ0Re8MulCt0y+P8zd9k61tZKiUuXsEgCPn/IX6jAg==",
+      "subjectDigest": "5cffcaea60070d4625085dd3bbd124a0334910ec1a76597c19f5e56581b4aa4d"
+    },
+    "bytesBase64": "QUlQLUcxLUFQUFJPVkFMAGcxLWFwcHJvdmFsLTEKY2hnLTAwNDIKZy1hbmFseXNpcwphcHByb3ZlCjVjZmZjYWVhNjAwNzBkNDYyNTA4NWRkM2JiZDEyNGEwMzM0OTEwZWMxYTc2NTk3YzE5ZjVlNTY1ODFiNGFhNGQKZmU5ZGE0NDUxMzkzZGUwNDE5YWI1OTIzMDk2MTlhMGUzZTE3ZjMwYThhNzdiM2U1Zjc1Zjc4NDA5ZGRjMDE5YwphcHByb3Zlci1vbmUKazEKMjAyNi0xMi0wOVQxMjowMDowMFoKMjAyNi0xMi0xMFQxMjowMDowMFoKUmV2aWV3ZWQgdGhlIHB1YmxpYyB2ZWN0b3IuCg==",
+    "publicKey": "iojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w="
+  },
+  "strict-event": {
+    "bytesBase64": "QUlQLUcxLUVWRU5UCjEJY2xhaW0JYW5hbHlzaXMJYWdlbnQJY2xhdWRlLXNlc3Npb24tMDA0Mi1hCWNsYXVkZS1jb2RlCTIwMjYtMTItMDlUMDg6NDA6MDBaCQkJCQkJCTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAK",
+    "input": {
+      "actor": {
+        "id": "claude-session-0042-a",
+        "kind": "agent",
+        "tool": "claude-code"
+      },
+      "at": "2026-12-09T08:40:00Z",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1,
+      "stage": "analysis",
+      "type": "claim"
+    },
+    "sha256": "4c3261e8e2d17bf5cec98d03248881bbf24f14e1a7d6544de816d63138101f58"
+  },
+  "strict-subject": {
+    "bytesBase64": "QUlQLUcxLVNVQkpFQ1QKY2hnLTAwNDIKZy1hbmFseXNpcwpkZWNpc2lvbnM6YW5hbHlzaXMJNDRjZDQ3ODk2NGMzYTgxNDVmMWNhZjM5MDBhNTA5Yzk5N2FjZmJhNTJiZjE2NGZkYjE1M2E0ZWJlZGMzNGZhYgpkZWxpdmVyYWJsZTphbmFseXNpcwkxMjU3ZTU5M2IyY2E3M2I1ODVjMmFlMDJhMmY2YzM5YmI3YzEzMDkxY2EzNDhmYTA4ZTliODMyMmVmZDBhN2YwCmV2ZW50czphbmFseXNpcwkwNzFkNDNmODhmMDhjMzM2NmFkZjYzZWE1N2I3YmVmYmRkNmY1YTBlYWM1NzJjMjA0NDI3NGI0M2RmYzUxZjQwCg==",
+    "changeId": "chg-0042",
+    "gateId": "g-analysis",
+    "items": {
+      "decisions:analysis": "44cd478964c3a8145f1caf3900a509c997acfba52bf164fdb153a4ebedc34fab",
+      "deliverable:analysis": "1257e593b2ca73b585c2ae02a2f6c39bb7c13091ca348fa08e9b8322efd0a7f0",
+      "events:analysis": "071d43f88f08c3366adf63ea57b7befbdd6f5a0eac572c2044274b43dfc51f40"
+    },
+    "sha256": "5cffcaea60070d4625085dd3bbd124a0334910ec1a76597c19f5e56581b4aa4d"
+  }
+}

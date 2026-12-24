@@ -1,0 +1,310 @@
+# AIP G1 reference company policy (candidate template, not an Accepted AIP contract).
+#
+# Copy this file to .ai/standards/aip-governance.yaml in your repository, then edit it.
+# `aip gate check` reads the policy from the protected target branch, never from the change
+# under review, so merging a policy edit is itself a governed, high-risk change.
+#
+# This file is the ONE source of governance rules. Adapters (AGENTS.md, CLAUDE.md, ...) and
+# persona briefs only point to it. Their text helps agents cooperate early; the merge gate decides.
+#
+# YAML subset: plain block mappings and sequences, flow sequences of scalars like [a, b],
+# double-quoted strings, no anchors, no tags, one document per file.
+
+schemaVersion: g1-policy-1
+policyId: acme-governance
+revision: 1
+
+# ---------------------------------------------------------------------------------------------
+# Personas: role contracts that a human or an agent fills. The list is open; add your own.
+#   fills       who may produce this persona's deliverable: human, agent or both
+#   sources     context sources (see "sources" below) the persona may cite
+#   tools       declarative tool ids the persona may use (documentation for the adapters)
+#   escalatesTo another persona id, or the literal "human"
+# ---------------------------------------------------------------------------------------------
+personas:
+  - id: tech-lead
+    title: Tech Lead
+    purpose: Frames the change, owns the analysis and the final outcome
+    fills: [human, agent]
+    sources: [jira-work-items]
+    tools: [repo-read]
+    escalatesTo: human
+  - id: architect
+    title: Architect
+    purpose: Impact analysis and design against approved standards
+    fills: [human, agent]
+    sources: [confluence-engineering-standards, jira-work-items]
+    tools: [repo-read]
+    escalatesTo: tech-lead
+  - id: developer
+    title: Developer
+    purpose: Implements the approved design and adds tests
+    fills: [human, agent]
+    sources: [confluence-engineering-standards]
+    tools: [repo-read, repo-write]
+    escalatesTo: tech-lead
+  - id: reviewer
+    title: Reviewer
+    purpose: Independently reviews the developed change
+    fills: [human, agent]
+    sources: [confluence-engineering-standards]
+    tools: [repo-read]
+    escalatesTo: tech-lead
+  - id: qa
+    title: QA Engineer
+    purpose: Verifies behavior against the acceptance criteria
+    fills: [human, agent]
+    sources: [jira-work-items]
+    tools: [repo-read, test-run]
+    escalatesTo: tech-lead
+  - id: security
+    title: Security Reviewer
+    purpose: Reviews the change for security impact
+    fills: [human, agent]
+    sources: [confluence-engineering-standards]
+    tools: [repo-read]
+    escalatesTo: human
+
+# ---------------------------------------------------------------------------------------------
+# Sources: where agents and humans may read context from. G1 declares and cites them; it does
+# not fetch them. A persona may only cite sources in its own list; a source with the persona in
+# mandatoryFor must be cited.
+#   transport      mcp | adapter | manual
+#   access         read (the only value in G1)
+#   authorityClass mandatory-policy | approved-standard | reference | advisory
+# ---------------------------------------------------------------------------------------------
+sources:
+  - id: confluence-engineering-standards
+    system: confluence
+    transport: mcp
+    access: read
+    authorityClass: approved-standard
+    mandatoryFor: [architect]
+  - id: jira-work-items
+    system: jira
+    transport: mcp
+    access: read
+    authorityClass: reference
+    mandatoryFor: []
+
+# ---------------------------------------------------------------------------------------------
+# Checks: machine checks your CI runs. CI supplies the results to the gate; claims written inside
+# the repository are never read. Only the outcome "passed" satisfies a required check.
+# ---------------------------------------------------------------------------------------------
+checks:
+  - id: unit-tests
+  - id: lint
+  - id: sast
+  - id: dependency-scan
+
+# ---------------------------------------------------------------------------------------------
+# Stages: every stage runs for every change. Risk only decides who operates the gate.
+#   subject          deliverable (a document) or tree (the code at the head commit)
+#   reviews          stages this stage independently reviews (producer must differ)
+#   requiredChecks   check ids that must be "passed", per risk tier
+#   gate.mode        auto (machine passes it when the stage has no findings) or human
+#   gate.approverRoles / minApprovals  who approves a human gate, and how many, per tier
+# ---------------------------------------------------------------------------------------------
+stages:
+  - id: analysis
+    persona: tech-lead
+    dependsOn: []
+    subject: deliverable
+    reviews: []
+    requiredChecks:
+      low: []
+      medium: []
+      high: []
+    gate:
+      id: g-analysis
+      mode:
+        low: auto
+        medium: human
+        high: human
+      approverRoles: [design-authority]
+      minApprovals:
+        low: 1
+        medium: 1
+        high: 2
+  - id: design
+    persona: architect
+    dependsOn: [analysis]
+    subject: deliverable
+    reviews: []
+    requiredChecks:
+      low: []
+      medium: []
+      high: []
+    gate:
+      id: g-design
+      mode:
+        low: auto
+        medium: human
+        high: human
+      approverRoles: [design-authority]
+      minApprovals:
+        low: 1
+        medium: 1
+        high: 2
+  - id: develop
+    persona: developer
+    dependsOn: [design]
+    subject: tree
+    reviews: []
+    requiredChecks:
+      low: [unit-tests, lint]
+      medium: [unit-tests, lint]
+      high: [unit-tests, lint, dependency-scan]
+    gate:
+      id: g-develop
+      mode:
+        low: auto
+        medium: auto
+        high: human
+      approverRoles: [change-authority]
+      minApprovals:
+        low: 1
+        medium: 1
+        high: 2
+  # Separation of duties: the reviewer must not be the developer.
+  - id: review
+    persona: reviewer
+    dependsOn: [develop]
+    subject: tree
+    reviews: [develop]
+    requiredChecks:
+      low: []
+      medium: []
+      high: []
+    gate:
+      id: g-review
+      mode:
+        low: human
+        medium: human
+        high: human
+      approverRoles: [change-authority]
+      minApprovals:
+        low: 1
+        medium: 1
+        high: 2
+  - id: qa
+    persona: qa
+    dependsOn: [review]
+    subject: tree
+    reviews: [develop]
+    requiredChecks:
+      low: [unit-tests]
+      medium: [unit-tests]
+      high: [unit-tests]
+    gate:
+      id: g-qa
+      mode:
+        low: auto
+        medium: auto
+        high: human
+      approverRoles: [change-authority]
+      minApprovals:
+        low: 1
+        medium: 1
+        high: 2
+  - id: security
+    persona: security
+    dependsOn: [qa]
+    subject: tree
+    reviews: [develop]
+    requiredChecks:
+      low: [sast]
+      medium: [sast, dependency-scan]
+      high: [sast, dependency-scan]
+    gate:
+      id: g-security
+      mode:
+        low: auto
+        medium: auto
+        high: human
+      approverRoles: [security-authority]
+      minApprovals:
+        low: 1
+        medium: 1
+        high: 2
+
+# ---------------------------------------------------------------------------------------------
+# Final gate: always human, at least one approval in every tier (a protocol floor).
+# ---------------------------------------------------------------------------------------------
+finalGate:
+  id: g-final
+  approverRoles: [change-authority]
+  minApprovals:
+    low: 1
+    medium: 1
+    high: 2
+
+# ---------------------------------------------------------------------------------------------
+# Risk is computed from the changed paths. A path takes the highest tier of the rules it matches;
+# a path matching no rule takes risk.default; the change takes its highest path. A declared risk
+# can only raise the result. Pattern syntax: "*" inside one segment, "**" as a whole segment for
+# any depth, a trailing "/" for everything below a directory, case-sensitive.
+# ---------------------------------------------------------------------------------------------
+risk:
+  default: medium
+  rules:
+    - id: auth
+      tier: high
+      paths: ["src/auth/", "**/auth/**"]
+    - id: payments
+      tier: high
+      paths: ["src/payments/", "**/payments/**", "**/billing/**"]
+    - id: migrations
+      tier: high
+      paths: ["**/migrations/**", "db/"]
+    - id: infrastructure
+      tier: high
+      paths: ["infra/", "terraform/", "deploy/", "**/Dockerfile"]
+    - id: ci
+      tier: high
+      paths: [".gitlab-ci.yml", ".azure-pipelines/", "azure-pipelines.yml"]
+    - id: docs
+      tier: low
+      paths: ["docs/", "**/*.md"]
+  overrideRoles: [risk-authority]
+  policyOwnerRoles: [policy-owner]
+
+# Paths whose change is always high risk and needs a policy owner. The policy file and every
+# adapter path are protected implicitly. Add your CI definition files if they live elsewhere.
+protectedPaths: [".ai/standards/", ".github/workflows/"]
+
+# ---------------------------------------------------------------------------------------------
+# Approvers: humans only. Roles say which gates they may approve.
+# REPLACE BEFORE USE: the public keys below are placeholders (all 0x00 and all 0x01 bytes). They are
+# schema-valid but match no real private key. Put each approver's real Ed25519 public key (base64,
+# 32 raw bytes); one key value may appear only once across all approvers (POL-FLOOR-DUPLICATE-KEY).
+# platformIds map platform logins to the approver for attested approvals and for separation of
+# duties: every approver needs at least one (POL-FLOOR-NO-PLATFORM-ID), and an approver whose
+# platform id is among the CI-supplied subject actors (PR author, commit authors) counts on no gate.
+# ---------------------------------------------------------------------------------------------
+approvers:
+  - id: approver-one
+    roles: [design-authority, change-authority, security-authority, risk-authority, policy-owner]
+    keys:
+      - keyId: k1
+        algorithm: ed25519
+        publicKey: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    platformIds: ["github:approver-one"]
+  - id: approver-two
+    roles: [design-authority, change-authority, security-authority]
+    keys:
+      - keyId: k1
+        algorithm: ed25519
+        publicKey: "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE="
+    platformIds: ["github:approver-two"]
+
+# ---------------------------------------------------------------------------------------------
+# Adapters: agent instruction files as they sit in your repository. Each must contain the line
+# "aip-policy-digest: <SHA-256 of this policy file>"; a stale digest fails the gate (ADP-STALE).
+# A missing adapter file is not a finding. Adapters add no rules.
+# ---------------------------------------------------------------------------------------------
+adapters:
+  - path: AGENTS.md
+  - path: CLAUDE.md
+  - path: .github/copilot-instructions.md
+  - path: GEMINI.md

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "aip-core-1",
+  "deliverableId": "deliverable-po",
+  "executionScope": {
+    "tenantId": "tenant-fixture",
+    "projectId": "project-fixture",
+    "workflowRunId": "run-fixture",
+    "stageId": "po",
+    "attempt": 1
+  },
+  "assignment": {
+    "artifactId": "assignment-po",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "producer": {
+    "principalId": "worker-po",
+    "sessionId": "session-po",
+    "identityIssuer": "fixture-issuer"
+  },
+  "role": "product-owner",
+  "kind": "requirements",
+  "payload": {
+    "artifactId": "requirements-payload",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "inputs": [
+    {
+      "artifactId": "requirements-input",
+      "schemaVersion": "candidate-reference-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "contextSnapshot": {
+    "artifactId": "snapshot-po",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "policySet": {
+    "artifactId": "policy",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "createdAt": "2026-11-16T09:30:00Z",
+  "outcome": "submitted",
+  "checkResults": []
+}

@@ -1,0 +1,100 @@
+# Status: template, NOT_RUN against a real hosting service
+#
+# AIP G1 - the company's own checks (tests, linters, scanners) on the PR code, GitHub Actions.
+# Copy to .github/workflows/aip-checks.yml. It is the ONLY place where pull-request code runs;
+# the gate (aip-gate.yml) never executes anything from the pull request. It only READS the
+# conclusion of this workflow's jobs through the API, for the exact head commit.
+#
+# Rules used here:
+#   - Trigger is plain `pull_request`: for a fork PR GitHub gives the run a read-only token and
+#     NO secrets. Never switch this to `pull_request_target`, never use `secrets.*` here, never
+#     add `permissions` beyond `contents: read`, and do not use self-hosted runners that keep
+#     state between runs (use ephemeral runners).
+#   - One job per check id in the policy's `checks`. The JOB NAME IS THE CHECK ID. The gate
+#     maps the job `unit-tests` to check id `unit-tests`. The policy of the templates has four:
+#     unit-tests, lint, sast, dependency-scan. Each job below is a placeholder that fails until
+#     you put the real command in.
+#   - This workflow file is itself part of the PR, so a PR can edit it (for example make a job
+#     always succeed). That is why `.github/` is a protectedPath in the policy and in CODEOWNERS:
+#     a change to it is `high` risk, needs a policy owner and a code owner review. Test
+#     configuration (test runners, scripts the tests call) belongs in protected paths too.
+#   - A required job must not be `skipped` by an `if:` that the PR can influence: a skipped job
+#     is mapped to `skipped`, which does not satisfy a required check, but do not rely on it.
+#
+# Pin third-party actions by full commit SHA. TODO(company): replace `<40-hex-sha>` with the
+# commit SHA of the release you reviewed.
+
+name: aip-checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  # Merge queue: also run on `merge_group` if the queue must re-run the checks on the queued
+  # merge commit (add `merge_group: {types: [checks_requested]}` and adapt the gate, see the
+  # notes in aip-gate.yml).
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aip-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # One job per check id of the policy's `checks`, same id. Reference policy: unit-tests, lint,
+  # sast, dependency-scan. Add or remove jobs when you change the policy (and CHECK_IDS in aip-gate.yml).
+  unit-tests:
+    name: unit-tests    # = check id in the policy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@<40-hex-sha> # v4 - TODO(company): pin
+        with:
+          persist-credentials: false
+      # TODO(company): replace the next step with the real command (for example: make test). It runs untrusted
+      # PR code: no secrets here. Until you replace it, the job FAILS on purpose, so the gate
+      # never sees a check that was never wired up as passed.
+      - run: |
+          echo "TODO(company): wire the unit-tests check, then delete this step" >&2
+          exit 1
+
+  lint:
+    name: lint          # = check id in the policy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@<40-hex-sha> # v4 - TODO(company): pin
+        with:
+          persist-credentials: false
+      # TODO(company): replace the next step with the real command (for example: make lint). It runs untrusted
+      # PR code: no secrets here. Until you replace it, the job FAILS on purpose, so the gate
+      # never sees a check that was never wired up as passed.
+      - run: |
+          echo "TODO(company): wire the lint check, then delete this step" >&2
+          exit 1
+
+  sast:
+    name: sast          # = check id in the policy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@<40-hex-sha> # v4 - TODO(company): pin
+        with:
+          persist-credentials: false
+      # TODO(company): replace the next step with the real command (your static analysis scanner). It runs untrusted
+      # PR code: no secrets here. Until you replace it, the job FAILS on purpose, so the gate
+      # never sees a check that was never wired up as passed.
+      - run: |
+          echo "TODO(company): wire the sast check, then delete this step" >&2
+          exit 1
+
+  dependency-scan:
+    name: dependency-scan# = check id in the policy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@<40-hex-sha> # v4 - TODO(company): pin
+        with:
+          persist-credentials: false
+      # TODO(company): replace the next step with the real command (your dependency or vulnerability scanner). It runs untrusted
+      # PR code: no secrets here. Until you replace it, the job FAILS on purpose, so the gate
+      # never sees a check that was never wired up as passed.
+      - run: |
+          echo "TODO(company): wire the dependency-scan check, then delete this step" >&2
+          exit 1

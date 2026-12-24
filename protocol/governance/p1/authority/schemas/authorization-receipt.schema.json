@@ -1,0 +1,428 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:candidate:p1:authorization-receipt:1",
+  "title": "Proposed detached authorization receipt",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "p1-authorization-receipt-1"
+        },
+        "documentType": {
+          "const": "receipt-payload"
+        },
+        "receiptId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "request": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "operationId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "purpose": {
+          "enum": [
+            "connection.authorize",
+            "source.read",
+            "policy.adopt",
+            "source.write",
+            "model.transfer",
+            "stage.approve",
+            "security.execute"
+          ]
+        },
+        "decision": {
+          "enum": [
+            "allow",
+            "deny"
+          ]
+        },
+        "reasonCodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+          },
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "authorityIssuer": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "authorityRevision": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "revocationRevision": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "revocationEvidence": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "issuedAt": {
+          "$ref": "#/$defs/time"
+        },
+        "window": {
+          "$ref": "#/$defs/window"
+        },
+        "approvers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "humanSubjectId": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+              },
+              "identityIssuer": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+              },
+              "authenticationEvidence": {
+                "$ref": "#/$defs/artifactRef"
+              },
+              "entitlementEvidence": {
+                "$ref": "#/$defs/artifactRef"
+              },
+              "decision": {
+                "enum": [
+                  "allow",
+                  "deny"
+                ]
+              },
+              "decidedAt": {
+                "$ref": "#/$defs/time"
+              }
+            },
+            "required": [
+              "humanSubjectId",
+              "identityIssuer",
+              "authenticationEvidence",
+              "entitlementEvidence",
+              "decision",
+              "decidedAt"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "delegationEvidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifactRef"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "quorumPolicy": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "executionBinding": {
+          "type": "object",
+          "properties": {
+            "coordinatorId": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+            },
+            "generation": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+            }
+          },
+          "required": [
+            "coordinatorId",
+            "generation"
+          ],
+          "additionalProperties": false
+        },
+        "auditBinding": {
+          "type": "object",
+          "properties": {
+            "streamId": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+            },
+            "intentSequence": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "priorCheckpoint": {
+              "$ref": "#/$defs/artifactRef"
+            },
+            "intentReceipt": {
+              "$ref": "#/$defs/artifactRef"
+            }
+          },
+          "required": [
+            "streamId",
+            "intentSequence",
+            "priorCheckpoint",
+            "intentReceipt"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "documentType",
+        "receiptId",
+        "request",
+        "operationId",
+        "purpose",
+        "decision",
+        "reasonCodes",
+        "authorityIssuer",
+        "authorityRevision",
+        "revocationRevision",
+        "revocationEvidence",
+        "issuedAt",
+        "window",
+        "approvers",
+        "delegationEvidence",
+        "quorumPolicy",
+        "executionBinding",
+        "auditBinding"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "p1-authorization-receipt-1"
+        },
+        "documentType": {
+          "const": "signed-receipt"
+        },
+        "payload": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "issuer": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "keyId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "signatureProfile": {
+          "const": "p1-ed25519-exact-bytes-1"
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]{85}[AQgw]==$"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "documentType",
+        "payload",
+        "issuer",
+        "keyId",
+        "signatureProfile",
+        "signature"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+    },
+    "role": {
+      "enum": [
+        "product-owner",
+        "technical-architect",
+        "technical-analyst",
+        "developer",
+        "reviewer",
+        "security"
+      ]
+    },
+    "artifactRef": {
+      "type": "object",
+      "properties": {
+        "artifactId": {
+          "$ref": "#/$defs/id"
+        },
+        "schemaVersion": {
+          "$ref": "#/$defs/id"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "artifactId",
+        "schemaVersion",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "executionScope": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "$ref": "#/$defs/id"
+        },
+        "projectId": {
+          "$ref": "#/$defs/id"
+        },
+        "workflowRunId": {
+          "$ref": "#/$defs/id"
+        },
+        "stageId": {
+          "$ref": "#/$defs/id"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "tenantId",
+        "projectId",
+        "workflowRunId",
+        "stageId",
+        "attempt"
+      ],
+      "additionalProperties": false
+    },
+    "principal": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "human",
+            "service",
+            "worker"
+          ]
+        },
+        "principalId": {
+          "$ref": "#/$defs/id"
+        },
+        "identityIssuer": {
+          "$ref": "#/$defs/id"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "kind",
+        "principalId",
+        "identityIssuer",
+        "sessionId"
+      ],
+      "additionalProperties": false
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceId": {
+          "$ref": "#/$defs/id"
+        },
+        "resourceId": {
+          "$ref": "#/$defs/id"
+        },
+        "mapping": {
+          "$ref": "#/$defs/artifactRef"
+        }
+      },
+      "required": [
+        "tenantId",
+        "sourceId",
+        "resourceId",
+        "mapping"
+      ],
+      "additionalProperties": false
+    },
+    "window": {
+      "type": "object",
+      "properties": {
+        "notBefore": {
+          "$ref": "#/$defs/time"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/time"
+        }
+      },
+      "required": [
+        "notBefore",
+        "expiresAt"
+      ],
+      "additionalProperties": false
+    },
+    "revision": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "native",
+            "content-digest"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "destination": {
+      "type": "object",
+      "properties": {
+        "providerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "accountId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "modelId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "regionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        }
+      },
+      "required": [
+        "providerId",
+        "accountId",
+        "modelId",
+        "regionId"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:schema:project-config:1",
+  "$comment": "aip.yaml at the project root (G1). FB field contract.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "aip-project-config-1"
+    },
+    "protocolVersion": {
+      "type": "string",
+      "const": "aip-core-1"
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "lite"
+      ]
+    },
+    "scope": {
+      "$ref": "urn:aip:schema:common:1#/$defs/text"
+    },
+    "canonicalPolicy": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:aip:schema:common:1#/$defs/standardsLocal"
+      }
+    },
+    "requiredChecks": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:aip:schema:common:1#/$defs/local"
+      }
+    },
+    "extensions": {
+      "$ref": "urn:aip:schema:common:1#/$defs/extensions"
+    },
+    "riskPolicy": {
+      "$ref": "urn:aip:schema:common:1#/$defs/standardsLocal"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "protocolVersion",
+    "profile",
+    "scope",
+    "requiredChecks",
+    "riskPolicy"
+  ],
+  "additionalProperties": false
+}

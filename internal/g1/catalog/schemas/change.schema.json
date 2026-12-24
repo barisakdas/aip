@@ -1,0 +1,487 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:candidate:g1:change:1",
+  "title": "Proposed G1 change record",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "g1-change-1"
+    },
+    "changeId": {
+      "$ref": "#/$defs/id"
+    },
+    "title": {
+      "$ref": "#/$defs/label"
+    },
+    "requester": {
+      "$ref": "#/$defs/actor"
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "policyId": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "policyId",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "declaredRisk": {
+      "$ref": "#/$defs/tier"
+    },
+    "riskOverride": {
+      "type": "object",
+      "properties": {
+        "tier": {
+          "$ref": "#/$defs/tier"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "tier",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "$ref": "#/$defs/id"
+          },
+          "producer": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/$defs/actorKind"
+              },
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "tool": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ],
+            "additionalProperties": false
+          },
+          "deliverable": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/path"
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "$ref": "#/$defs/id"
+                },
+                "version": {
+                  "$ref": "#/$defs/label"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/sha256"
+                }
+              },
+              "required": [
+                "sourceId",
+                "version",
+                "sha256"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 256
+          },
+          "escalate": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "$ref": "#/$defs/time"
+          }
+        },
+        "required": [
+          "stage",
+          "producer",
+          "deliverable",
+          "sources",
+          "escalate",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "kind": {
+            "enum": [
+              "blocking-question",
+              "assumption",
+              "decision"
+            ]
+          },
+          "stage": {
+            "$ref": "#/$defs/id"
+          },
+          "text": {
+            "$ref": "#/$defs/text"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "answered",
+              "accepted",
+              "rejected"
+            ]
+          },
+          "resolvedBy": {
+            "$ref": "#/$defs/actor"
+          },
+          "resolution": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "stage",
+          "text",
+          "status"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "blocking-question"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "open",
+                    "answered"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "assumption"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "open",
+                    "accepted",
+                    "rejected"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "decision"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "properties": {
+                "status": {
+                  "const": "accepted"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "maxItems": 256
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "type": {
+            "enum": [
+              "claim",
+              "handoff",
+              "release",
+              "submit",
+              "return",
+              "reopen"
+            ]
+          },
+          "stage": {
+            "$ref": "#/$defs/id"
+          },
+          "actor": {
+            "$ref": "#/$defs/eventActor"
+          },
+          "at": {
+            "$ref": "#/$defs/time"
+          },
+          "to": {
+            "$ref": "#/$defs/eventActor"
+          },
+          "target": {
+            "$ref": "#/$defs/id"
+          },
+          "reason": {
+            "$ref": "#/$defs/reason"
+          },
+          "deliverableSha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "prev": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "required": [
+          "seq",
+          "type",
+          "stage",
+          "actor",
+          "at",
+          "prev"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "handoff"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "to",
+                "reason"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "return"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "target",
+                "reason"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "release",
+                    "reopen"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "reason"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "submit"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "deliverableSha256"
+              ]
+            }
+          }
+        ]
+      },
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "changeId",
+    "title",
+    "requester",
+    "policy",
+    "stages",
+    "decisions",
+    "events"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "actor": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/actorKind"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "actorKind": {
+      "enum": [
+        "human",
+        "agent"
+      ]
+    },
+    "eventActor": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/actorKind"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "tool": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^(?:(?!\\.{1,2}(?:/|$))[^/\\\\]+)(?:/(?!\\.{1,2}(?:/|$))[^/\\\\]+)*$"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "tier": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+    }
+  }
+}

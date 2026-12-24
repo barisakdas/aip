@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:schema:required-check:1",
+  "$comment": "FE: declaration only. not-applicable is gate-inert; requestedSources is a request only.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "aip-required-check-1"
+    },
+    "id": {
+      "$ref": "urn:aip:schema:common:1#/$defs/checkId"
+    },
+    "applicabilityDeclaration": {
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "applicable",
+            "not-applicable",
+            "unresolved"
+          ]
+        },
+        "rationale": {
+          "$ref": "urn:aip:schema:common:1#/$defs/text"
+        }
+      },
+      "required": [
+        "outcome",
+        "rationale"
+      ],
+      "additionalProperties": false
+    },
+    "requestedSources": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "local",
+          "ci"
+        ]
+      }
+    },
+    "policyReference": {
+      "$ref": "urn:aip:schema:common:1#/$defs/local"
+    },
+    "policyVersion": {
+      "$ref": "urn:aip:schema:common:1#/$defs/text"
+    },
+    "extensions": {
+      "$ref": "urn:aip:schema:common:1#/$defs/extensions"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "applicabilityDeclaration",
+    "requestedSources",
+    "policyReference",
+    "policyVersion"
+  ],
+  "additionalProperties": false
+}

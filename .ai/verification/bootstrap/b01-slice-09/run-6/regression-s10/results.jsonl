@@ -1,0 +1,694 @@
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-CON-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-CON-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-CON-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-CON-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-CON-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-CON-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-CON-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-CON-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-CON-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-CON-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-PRN-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-PRN-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-PRN-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-PRN-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-PRN-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-PRN-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-PRN-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-PRN-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-PRN-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-PRN-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-AUX-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-AUX-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-AUX-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-AUX-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-AUX-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-AUX-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-AUX-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-AUX-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-AUX-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-AUX-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-NUL-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-NUL-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-NUL-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-NUL-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-NUL-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-NUL-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-NUL-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-NUL-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-NUL-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-NUL-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM1-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM1-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM1-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM1-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM1-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM1-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM1-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM1-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM1-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM1-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM2-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM2-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM2-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM2-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM2-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM2-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM2-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM2-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM2-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM2-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM3-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM3-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM3-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM3-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM3-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM3-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM3-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM3-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM3-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM3-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM4-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM4-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM4-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM4-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM4-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM4-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM4-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM4-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM4-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM4-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM5-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM5-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM5-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM5-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM5-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM5-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM5-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM5-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM5-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM5-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM6-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM6-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM6-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM6-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM6-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM6-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM6-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM6-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM6-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM6-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM7-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM7-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM7-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM7-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM7-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM7-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM7-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM7-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM7-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM7-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM8-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM8-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM8-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM8-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM8-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM8-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM8-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM8-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM8-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM8-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM9-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM9-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM9-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM9-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM9-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM9-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM9-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM9-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM9-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM9-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT1-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT1-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT1-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT1-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT1-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT1-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT1-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT1-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT1-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT1-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT2-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT2-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT2-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT2-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT2-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT2-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT2-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT2-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT2-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT2-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT3-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT3-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT3-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT3-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT3-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT3-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT3-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT3-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT3-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT3-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT4-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT4-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT4-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT4-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT4-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT4-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT4-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT4-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT4-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT4-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT5-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT5-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT5-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT5-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT5-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT5-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT5-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT5-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT5-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT5-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT6-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT6-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT6-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT6-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT6-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT6-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT6-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT6-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT6-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT6-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT7-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT7-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT7-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT7-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT7-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT7-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT7-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT7-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT7-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT7-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT8-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT8-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT8-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT8-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT8-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT8-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT8-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT8-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT8-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT8-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT9-bare-single-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT9-bare-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT9-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT9-double-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT9-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT9-mixed", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT9-non-final-segment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT9-bare", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT9-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT9-non-final-segment", "keywords": ["pattern"], "match": true}
+{"actualValid": true, "area": "device", "dispatch": "story", "expectedValid": true, "id": "d4-local-positive-docs_COM10.md", "keywords": [], "match": true}
+{"actualValid": true, "area": "device", "dispatch": "story", "expectedValid": true, "id": "d4-local-positive-docs_LPT10", "keywords": [], "match": true}
+{"actualValid": true, "area": "device", "dispatch": "story", "expectedValid": true, "id": "d4-local-positive-docs_CONX", "keywords": [], "match": true}
+{"actualValid": true, "area": "device", "dispatch": "story", "expectedValid": true, "id": "d4-local-positive-docs_NULL", "keywords": [], "match": true}
+{"actualValid": true, "area": "device", "dispatch": "story", "expectedValid": true, "id": "d4-local-positive-docs_AUXILIARY.md", "keywords": [], "match": true}
+{"actualValid": true, "area": "device", "dispatch": "story", "expectedValid": true, "id": "d4-local-positive-docs_CONSOLE.md", "keywords": [], "match": true}
+{"actualValid": true, "area": "device", "dispatch": "story", "expectedValid": true, "id": "d4-local-positive-docs_PRNT.md", "keywords": [], "match": true}
+{"actualValid": true, "area": "device", "dispatch": "story", "expectedValid": true, "id": "d4-local-positive-COM10_readme.md", "keywords": [], "match": true}
+{"actualValid": true, "area": "device", "dispatch": "story", "expectedValid": true, "id": "d4-local-positive-docs_my-CON.md", "keywords": [], "match": true}
+{"actualValid": true, "area": "device", "dispatch": "story", "expectedValid": true, "id": "d4-local-positive-docs_CON_.md", "keywords": [], "match": true}
+{"actualValid": true, "area": "device", "dispatch": "project-config", "expectedValid": true, "id": "d4-standards-positive-CONSOLE", "keywords": [], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+0009-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+0009-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+0009-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+0009-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+0009-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+0009-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+0009-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+0009-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+0009-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+000A-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+000A-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+000A-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+000A-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+000A-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+000A-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+000A-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+000A-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+000A-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+000B-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+000B-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+000B-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+000B-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+000B-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+000B-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+000B-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+000B-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+000B-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+000C-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+000C-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+000C-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+000C-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+000C-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+000C-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+000C-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+000C-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+000C-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+000D-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+000D-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+000D-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+000D-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+000D-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+000D-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+000D-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+000D-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+000D-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+0020-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+0020-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+0020-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+0020-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+0020-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+0020-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+0020-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+0020-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+0020-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+0085-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+0085-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+0085-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+0085-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+0085-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+0085-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+0085-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+0085-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+0085-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+00A0-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+00A0-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+00A0-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+00A0-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+00A0-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+00A0-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+00A0-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+00A0-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+00A0-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+1680-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+1680-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+1680-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+1680-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+1680-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+1680-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+1680-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+1680-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+1680-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2000-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2000-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2000-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2000-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2000-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2000-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2000-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2000-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2000-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2001-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2001-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2001-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2001-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2001-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2001-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2001-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2001-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2001-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2002-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2002-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2002-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2002-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2002-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2002-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2002-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2002-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2002-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2003-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2003-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2003-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2003-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2003-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2003-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2003-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2003-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2003-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2004-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2004-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2004-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2004-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2004-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2004-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2004-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2004-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2004-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2005-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2005-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2005-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2005-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2005-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2005-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2005-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2005-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2005-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2006-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2006-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2006-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2006-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2006-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2006-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2006-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2006-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2006-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2007-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2007-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2007-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2007-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2007-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2007-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2007-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2007-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2007-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2008-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2008-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2008-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2008-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2008-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2008-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2008-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2008-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2008-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2009-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2009-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2009-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2009-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2009-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2009-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2009-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2009-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2009-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+200A-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+200A-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+200A-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+200A-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+200A-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+200A-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+200A-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+200A-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+200A-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2028-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2028-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2028-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2028-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2028-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2028-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2028-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2028-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2028-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2029-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2029-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+2029-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2029-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2029-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+2029-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2029-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2029-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+2029-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+202F-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+202F-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+202F-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+202F-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+202F-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+202F-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+202F-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+202F-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+202F-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+205F-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+205F-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+205F-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+205F-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+205F-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+205F-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+205F-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+205F-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+205F-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+3000-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+3000-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "project-config", "expectedValid": false, "id": "a5-scope-U+3000-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+3000-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+3000-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-rationale-U+3000-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+3000-single", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+3000-repeated", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "white-space", "dispatch": "required-check", "expectedValid": false, "id": "a5-policyVersion-U+3000-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "project-config", "expectedValid": true, "id": "a5-scope-positive-mongolian-vowel-separator", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "required-check", "expectedValid": true, "id": "a5-rationale-positive-mongolian-vowel-separator", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "required-check", "expectedValid": true, "id": "a5-policyVersion-positive-mongolian-vowel-separator", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "project-config", "expectedValid": true, "id": "a5-scope-positive-zero-width-space-residual", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "required-check", "expectedValid": true, "id": "a5-rationale-positive-zero-width-space-residual", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "required-check", "expectedValid": true, "id": "a5-policyVersion-positive-zero-width-space-residual", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "project-config", "expectedValid": true, "id": "a5-scope-positive-soft-hyphen", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "required-check", "expectedValid": true, "id": "a5-rationale-positive-soft-hyphen", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "required-check", "expectedValid": true, "id": "a5-policyVersion-positive-soft-hyphen", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "project-config", "expectedValid": true, "id": "a5-scope-positive-hyphenation-point", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "required-check", "expectedValid": true, "id": "a5-rationale-positive-hyphenation-point", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "required-check", "expectedValid": true, "id": "a5-policyVersion-positive-hyphenation-point", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "project-config", "expectedValid": true, "id": "a5-scope-positive-interior-feff", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "project-config", "expectedValid": true, "id": "a5-scope-positive-one-visible-char", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "required-check", "expectedValid": true, "id": "a5-rationale-positive-interior-feff", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "required-check", "expectedValid": true, "id": "a5-rationale-positive-one-visible-char", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "required-check", "expectedValid": true, "id": "a5-policyVersion-positive-interior-feff", "keywords": [], "match": true}
+{"actualValid": true, "area": "white-space", "dispatch": "required-check", "expectedValid": true, "id": "a5-policyVersion-positive-one-visible-char", "keywords": [], "match": true}
+{"actualValid": true, "area": "url", "dispatch": "story", "expectedValid": true, "id": "d6-positive-github", "keywords": [], "match": true}
+{"actualValid": true, "area": "url", "dispatch": "story", "expectedValid": true, "id": "d6-positive-no-path", "keywords": [], "match": true}
+{"actualValid": true, "area": "url", "dispatch": "story", "expectedValid": true, "id": "d6-positive-root-path", "keywords": [], "match": true}
+{"actualValid": true, "area": "url", "dispatch": "story", "expectedValid": true, "id": "d6-positive-punycode", "keywords": [], "match": true}
+{"actualValid": true, "area": "url", "dispatch": "story", "expectedValid": true, "id": "d6-positive-subdomain-digits", "keywords": [], "match": true}
+{"actualValid": true, "area": "url", "dispatch": "story", "expectedValid": true, "id": "d6-positive-hyphen-inside-label", "keywords": [], "match": true}
+{"actualValid": true, "area": "url", "dispatch": "story", "expectedValid": true, "id": "d6-positive-at-in-path", "keywords": [], "match": true}
+{"actualValid": true, "area": "url", "dispatch": "story", "expectedValid": true, "id": "d6-positive-max-2048", "keywords": [], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-query", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-fragment", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-userinfo", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-userinfo-no-password", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-port", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-space-in-path", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-non-ascii-path", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-idn-host", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-uppercase-scheme", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-http", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-leading-hyphen-label", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-trailing-hyphen-label", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-empty-label", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-trailing-dot-host", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-empty-host", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "url", "dispatch": "story", "expectedValid": false, "id": "d6-negative-length-2049", "keywords": ["additionalProperties", "const", "maxLength", "oneOf", "required"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-three-labels", "keywords": ["additionalProperties"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-two-labels", "keywords": ["additionalProperties", "pattern", "propertyNames"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-one-label", "keywords": ["additionalProperties", "pattern", "propertyNames"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-label-63", "keywords": ["additionalProperties"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-label-64", "keywords": ["additionalProperties", "pattern", "propertyNames"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-total-253", "keywords": ["additionalProperties"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-total-254", "keywords": ["additionalProperties", "maxLength", "propertyNames"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-interior-hyphen", "keywords": ["additionalProperties"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-hyphen-groups", "keywords": ["additionalProperties"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-digits-after-first", "keywords": ["additionalProperties"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-leading-hyphen", "keywords": ["additionalProperties", "pattern", "propertyNames"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-trailing-hyphen", "keywords": ["additionalProperties", "pattern", "propertyNames"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-double-hyphen", "keywords": ["additionalProperties", "pattern", "propertyNames"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-digit-first", "keywords": ["additionalProperties", "pattern", "propertyNames"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-uppercase", "keywords": ["additionalProperties", "pattern", "propertyNames"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-empty-label", "keywords": ["additionalProperties", "pattern", "propertyNames"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-trailing-dot", "keywords": ["additionalProperties", "pattern", "propertyNames"], "match": true}
+{"actualValid": false, "area": "namespace", "dispatch": "project-config", "expectedValid": false, "id": "d5-underscore", "keywords": ["additionalProperties", "pattern", "propertyNames"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-CON-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-CON-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-CON-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-CON-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-CON-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-CON-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-CON-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-CON-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-PRN-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-PRN-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-PRN-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-PRN-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-PRN-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-PRN-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-PRN-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-PRN-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-AUX-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-AUX-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-AUX-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-AUX-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-AUX-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-AUX-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-AUX-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-AUX-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-NUL-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-NUL-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-NUL-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-NUL-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-NUL-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-NUL-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-NUL-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-NUL-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM1-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM1-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM1-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM1-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM1-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM1-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM1-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM1-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM2-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM2-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM2-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM2-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM2-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM2-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM2-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM2-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM3-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM3-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM3-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM3-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM3-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM3-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM3-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM3-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM4-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM4-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM4-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM4-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM4-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM4-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM4-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM4-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM5-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM5-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM5-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM5-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM5-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM5-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM5-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM5-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM6-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM6-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM6-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM6-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM6-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM6-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM6-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM6-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM7-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM7-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM7-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM7-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM7-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM7-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM7-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM7-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM8-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM8-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM8-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM8-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM8-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM8-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM8-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM8-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM9-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM9-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM9-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM9-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-COM9-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM9-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM9-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-COM9-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT1-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT1-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT1-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT1-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT1-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT1-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT1-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT1-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT2-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT2-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT2-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT2-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT2-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT2-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT2-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT2-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT3-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT3-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT3-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT3-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT3-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT3-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT3-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT3-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT4-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT4-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT4-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT4-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT4-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT4-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT4-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT4-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT5-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT5-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT5-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT5-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT5-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT5-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT5-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT5-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT6-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT6-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT6-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT6-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT6-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT6-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT6-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT6-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT7-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT7-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT7-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT7-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT7-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT7-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT7-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT7-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT8-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT8-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT8-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT8-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT8-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT8-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT8-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT8-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT9-later-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT9-later-extension", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT9-later-lower", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT9-later-mixed", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "project-config", "expectedValid": false, "id": "d4-standards-LPT9-later-non-final", "keywords": ["pattern"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT9-later-non-final", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT9-single-segment-extension", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": false, "area": "device", "dispatch": "story", "expectedValid": false, "id": "d4-local-LPT9-single-segment-lower", "keywords": ["additionalProperties", "const", "oneOf", "pattern", "required"], "match": true}
+{"actualValid": true, "area": "device", "dispatch": "project-config", "expectedValid": true, "id": "d4-standards-positive-.ai_standards_sub_CONSOLE.md", "keywords": [], "match": true}
+{"actualValid": true, "area": "device", "dispatch": "project-config", "expectedValid": true, "id": "d4-standards-positive-.ai_standards_sub_COM10.md", "keywords": [], "match": true}

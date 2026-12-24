@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "p1-authorization-request-1",
+  "requestId": "request-1",
+  "operationId": "operation-1",
+  "executionScope": {
+    "tenantId": "fixture-tenant",
+    "projectId": "fixture-project",
+    "workflowRunId": "run-1",
+    "stageId": "stage-1",
+    "attempt": 1
+  },
+  "taskId": "task-1",
+  "assignmentId": "assignment-1",
+  "role": "developer",
+  "requester": {
+    "kind": "worker",
+    "principalId": "worker-1",
+    "identityIssuer": "fixture-issuer",
+    "sessionId": "session-1"
+  },
+  "policySet": {
+    "artifactId": "policy",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "authorityPolicy": {
+    "artifactId": "authority",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "requestedAt": "2026-11-18T09:00:00Z",
+  "window": {
+    "notBefore": "2026-11-18T09:00:00Z",
+    "expiresAt": "2026-11-18T10:00:00Z"
+  },
+  "impact": "ordinary",
+  "purpose": "source.write",
+  "scope": {
+    "target": {
+      "tenantId": "fixture-tenant",
+      "sourceId": "fixture-source",
+      "resourceId": "fixture-resource",
+      "mapping": {
+        "artifactId": "mapping",
+        "schemaVersion": "candidate-reference-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "operation": "update",
+    "payload": {
+      "artifactId": "payload",
+      "schemaVersion": "candidate-reference-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expectedRevision": {
+      "kind": "native",
+      "value": "revision-1"
+    },
+    "idempotencyKey": "operation-1",
+    "connectionGrant": {
+      "artifactId": "connection-grant",
+      "schemaVersion": "candidate-reference-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "contextBinding": {
+    "kind": "admitted-snapshot",
+    "snapshot": {
+      "artifactId": "snapshot",
+      "schemaVersion": "candidate-reference-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  }
+}

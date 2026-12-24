@@ -1,0 +1,32 @@
+# Status: template, NOT_RUN against a real hosting service
+# CODEOWNERS example for the G1 governed change gate. Copy to .github/CODEOWNERS (or the
+# location your hosting service uses) and replace the placeholder teams.
+# Enable "Require review from Code Owners" in the branch protection or ruleset of the target branch.
+# This does not replace the policy's `protectedPaths`: both are needed (the gate raises the
+# risk tier to high and requires a policy owner; CODEOWNERS makes the hosting service
+# demand a human review of the same files). Keep this list identical to `protectedPaths` in
+# templates/g1/policy/aip-governance.yaml.
+
+# Everything the gate depends on: policy, personas, CI helpers, pipeline definitions.
+/.ai/standards/            @example-org/governance-owners
+/.ai/personas/             @example-org/governance-owners
+/.ai/ci/                   @example-org/governance-owners
+/.github/                  @example-org/governance-owners
+/.gitlab-ci.yml            @example-org/governance-owners
+/.gitlab/                  @example-org/governance-owners
+/azure-pipelines.yml       @example-org/governance-owners
+/.azure-pipelines/         @example-org/governance-owners
+/CODEOWNERS                @example-org/governance-owners
+
+# Agent instruction surfaces: what an agent reads before it works.
+/.claude/                  @example-org/governance-owners
+/.codex/                   @example-org/governance-owners
+/.cursor/                  @example-org/governance-owners
+/.gemini/                  @example-org/governance-owners
+**/AGENTS.md               @example-org/governance-owners
+**/CLAUDE.md               @example-org/governance-owners
+**/GEMINI.md               @example-org/governance-owners
+**/SKILL.md                @example-org/governance-owners
+
+# `/.github/` above already covers .github/workflows/, .github/CODEOWNERS and
+# .github/copilot-instructions.md.

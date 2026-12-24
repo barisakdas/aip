@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "aip-core-1",
+  "workflowDefinitionId": "workflow-fixture",
+  "revision": 1,
+  "coordinatorMode": "single-protected-coordinator",
+  "contextAdmissionPolicy": {
+    "artifactId": "context-admission",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "policySet": {
+    "artifactId": "policy",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "stages": [
+    {
+      "stageId": "product-owner",
+      "role": "product-owner",
+      "dependsOn": [],
+      "deliverableKind": "requirements",
+      "humanGateId": "gate-product-owner",
+      "requiredChecks": [
+        "check-product-owner"
+      ]
+    },
+    {
+      "stageId": "technical-architect",
+      "role": "technical-architect",
+      "dependsOn": [
+        "product-owner"
+      ],
+      "deliverableKind": "architecture",
+      "humanGateId": "gate-technical-architect",
+      "requiredChecks": [
+        "check-technical-architect"
+      ]
+    },
+    {
+      "stageId": "technical-analyst",
+      "role": "technical-analyst",
+      "dependsOn": [
+        "technical-architect"
+      ],
+      "deliverableKind": "analysis",
+      "humanGateId": "gate-technical-analyst",
+      "requiredChecks": [
+        "check-technical-analyst"
+      ]
+    },
+    {
+      "stageId": "developer",
+      "role": "developer",
+      "dependsOn": [
+        "technical-analyst"
+      ],
+      "deliverableKind": "implementation",
+      "humanGateId": "gate-developer",
+      "requiredChecks": [
+        "check-developer"
+      ]
+    },
+    {
+      "stageId": "reviewer",
+      "role": "reviewer",
+      "dependsOn": [
+        "developer"
+      ],
+      "deliverableKind": "review",
+      "humanGateId": "gate-reviewer",
+      "requiredChecks": [
+        "check-reviewer"
+      ]
+    },
+    {
+      "stageId": "security",
+      "role": "security",
+      "dependsOn": [
+        "developer"
+      ],
+      "deliverableKind": "security-report",
+      "humanGateId": "gate-security",
+      "requiredChecks": [
+        "check-security"
+      ]
+    }
+  ],
+  "finalHumanGateId": "gate-final",
+  "closureMode": "core-guarded",
+  "recoveryPolicy": {
+    "artifactId": "recovery",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

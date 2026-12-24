@@ -1,0 +1,11 @@
+schemaVersion: aip-required-check-1
+id: story-acceptance
+applicabilityDeclaration:
+  outcome: applicable
+  rationale: Every story requires acceptance.
+requestedSources:
+  - local
+policyReference:
+  kind: local
+  path: .ai/standards/checks.md
+policyVersion: "1"

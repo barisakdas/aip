@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:candidate:p1:approval-gate:1",
+  "title": "Proposed P1 approval-gate",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "p1-approval-gate-1"
+    },
+    "gateId": {
+      "$ref": "#/$defs/id"
+    },
+    "executionScope": {
+      "$ref": "#/$defs/executionScope"
+    },
+    "purpose": {
+      "enum": [
+        "human-stage-approval",
+        "final-closure-approval"
+      ]
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifactRef"
+      },
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "contextSnapshot": {
+      "$ref": "#/$defs/artifactRef"
+    },
+    "policySet": {
+      "$ref": "#/$defs/artifactRef"
+    },
+    "requiredChecks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "minItems": 0,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "authorityPolicy": {
+      "$ref": "#/$defs/artifactRef"
+    },
+    "minimumDistinctHumans": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "approvalId": {
+            "$ref": "#/$defs/id"
+          },
+          "humanSubjectId": {
+            "$ref": "#/$defs/id"
+          },
+          "identityIssuer": {
+            "$ref": "#/$defs/id"
+          },
+          "entitlementEvidence": {
+            "$ref": "#/$defs/artifactRef"
+          },
+          "decision": {
+            "enum": [
+              "approve",
+              "reject"
+            ]
+          },
+          "decidedAt": {
+            "$ref": "#/$defs/time"
+          },
+          "expiresAt": {
+            "$ref": "#/$defs/time"
+          },
+          "signedStatement": {
+            "$ref": "#/$defs/artifactRef"
+          }
+        },
+        "required": [
+          "approvalId",
+          "humanSubjectId",
+          "identityIssuer",
+          "entitlementEvidence",
+          "decision",
+          "decidedAt",
+          "expiresAt",
+          "signedStatement"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 64,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "gateId",
+    "executionScope",
+    "purpose",
+    "subjects",
+    "contextSnapshot",
+    "policySet",
+    "requiredChecks",
+    "authorityPolicy",
+    "minimumDistinctHumans",
+    "approvals"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+    },
+    "role": {
+      "enum": [
+        "product-owner",
+        "technical-architect",
+        "technical-analyst",
+        "developer",
+        "reviewer",
+        "security"
+      ]
+    },
+    "artifactRef": {
+      "type": "object",
+      "properties": {
+        "artifactId": {
+          "$ref": "#/$defs/id"
+        },
+        "schemaVersion": {
+          "$ref": "#/$defs/id"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "artifactId",
+        "schemaVersion",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "executionScope": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "$ref": "#/$defs/id"
+        },
+        "projectId": {
+          "$ref": "#/$defs/id"
+        },
+        "workflowRunId": {
+          "$ref": "#/$defs/id"
+        },
+        "stageId": {
+          "$ref": "#/$defs/id"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "tenantId",
+        "projectId",
+        "workflowRunId",
+        "stageId",
+        "attempt"
+      ],
+      "additionalProperties": false
+    },
+    "principal": {
+      "type": "object",
+      "properties": {
+        "principalId": {
+          "$ref": "#/$defs/id"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "identityIssuer": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "principalId",
+        "sessionId",
+        "identityIssuer"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

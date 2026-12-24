@@ -1,0 +1,90 @@
+# AIP G1 change record skeleton (g1-change-1). Normally this file is created and maintained by `aip change init`
+# and the other `aip change` commands; you rarely write it by hand. They rewrite it in one canonical form,
+# so comments are dropped on the first write. To start by hand instead, copy it to .ai/changes/<changeId>/change.yaml.
+# Replace every placeholder (changeId, title, requester, policy). This skeleton is a valid empty start:
+# no stage entries, no decisions, no events. All-zero digests in comments are placeholders.
+# It holds no approvals (those live in approvals/).
+# Size: a YAML change file holds about 100 to 120 events and decisions together (D3 limits: 65,536 bytes,
+# 2,048 parser events). A longer change continues as change.json: `aip change convert --format json`
+# (one way; up to 1 MiB, enough for the lifecycle's 2,000 events). `aip change init --format json` starts there.
+
+schemaVersion: g1-change-1
+changeId: chg-0001
+title: Short description of the change
+
+# Who asked for the change.
+requester:
+  kind: human
+  id: requester-id
+
+# Which policy the work was done under. sha256 is the SHA-256 of the exact policy file bytes.
+# A stale value fails the gate (CHG-POLICY-STALE).
+policy:
+  policyId: acme-governance
+  revision: 1
+  sha256: "0000000000000000000000000000000000000000000000000000000000000000"   # PLACEHOLDER: SHA-256 of the policy file (sha256sum .ai/standards/aip-governance.yaml)
+
+# Optional and untrusted: it can only raise the computed risk, never lower it.
+# declaredRisk: medium
+
+# Optional: asks to lower risk. Needs an approval on gate "risk-override" from a risk authority
+# and is refused for protected paths or paths matched by a higher rule.
+# riskOverride:
+#   tier: low
+#   reason: "generated docs only"
+
+# One entry per stage, in policy order. Add an entry as each stage deliverable is produced.
+stages: []
+# Example entry (copy under "stages:" and replace "[]" above):
+#  - stage: analysis
+#    producer:
+#      kind: agent
+#      id: session-0001
+#      tool: claude-code
+#    # Path is relative to this change directory; it may not leave it.
+#    deliverable:
+#      path: analysis.md
+#      sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+#    # Context sources used, with the version read and the digest of what was read. Required in every
+#    # entry: write "sources: []" when the stage cited none (a missing key is SCHEMA-INVALID).
+#    sources:
+#      - sourceId: jira-work-items
+#        version: "ITEM-123 rev 4"
+#        sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+#    # Set true when unsure: the gate then becomes human whatever the risk tier.
+#    escalate: false
+#    createdAt: "2026-01-01T00:00:00Z"
+
+# Lifecycle events: an append-only, hash-chained log of claim, handoff, release, submit,
+# return and reopen per stage. Never edit or reorder earlier events. Normally `aip change <verb>` appends them.
+# By hand: produce each event with `aip gate event` (it prints the next legal event; it writes no file) and append it;
+# do not hand-write `prev`. Check where things stand with `aip gate status`.
+events: []
+# Example of the first two events for the analysis stage (replace "[]" above). Every value is a
+# PLACEHOLDER: seq starts at 1, prev links to the previous event (the first links to the chain
+# start), deliverableSha256 is the SHA-256 of the submitted deliverable file.
+#  - seq: 1
+#    type: claim
+#    stage: analysis
+#    actor: {kind: human, id: tech-lead-id}
+#    at: "2026-01-01T00:00:00Z"
+#    prev: "<produced by aip gate event>"
+#  - seq: 2
+#    type: submit
+#    stage: analysis
+#    actor: {kind: human, id: tech-lead-id}
+#    at: "2026-01-01T01:00:00Z"
+#    prev: "<produced by aip gate event>"
+#    deliverableSha256: "0000000000000000000000000000000000000000000000000000000000000000"
+
+# Decision log: an open blocking question blocks the merge (DEC-BLOCKING-OPEN) and makes its stage's
+# gate human; the recorded answer (status answered, resolvedBy, resolution) is a record, and it binds only
+# through the human approval of that gate. Stop the work that depends on it until a human has answered.
+# Assumptions let work continue and are shown to the final approver; decisions record a choice made.
+decisions: []
+# Example (copy under "decisions:" and replace "[]" above):
+#  - id: d1
+#    kind: blocking-question
+#    stage: analysis
+#    text: "Which export format is required?"
+#    status: open

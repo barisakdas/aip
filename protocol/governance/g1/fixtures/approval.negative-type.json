@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "g1-approval-1",
+  "changeId": 7,
+  "gateId": "g-design",
+  "decision": "approve",
+  "subjectDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "policyDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "approverId": "ayse",
+  "keyId": "k1",
+  "issuedAt": "2026-12-09T11:00:00Z",
+  "expiresAt": "2026-12-16T11:00:00Z",
+  "reason": "Design reviewed against the agreed scope",
+  "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

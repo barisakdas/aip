@@ -1,0 +1,14 @@
+# Store and check out every file byte-exact, whatever core.autocrlf is set to. Evidence, fixtures
+# and snapshots are bound by SHA-256 hashes, and some fixtures deliberately use CRLF, mixed or
+# missing line endings. Later rules below only add whitespace settings or repeat -text.
+* -text
+
+# Preserve exact reviewed bytes for documents bound by owner-approved SHA-256 hashes.
+.ai/specifications/AIP-001-core-contract-proposal-1.md -text whitespace=cr-at-eol
+.ai/specifications/AIP-001-core-contract-approved.md -text
+.ai/specifications/AIP-001-applicability-matrix.md -text whitespace=cr-at-eol
+.ai/analyses/pre-conformance-bootstrap-proposal.md -text
+.ai/analyses/pre-conformance-bootstrap-backlog-changes.md -text
+
+# The owner record uses Markdown's two-space hard line breaks.
+.ai/decisions/AIP-001-IC-01-acceptance.md whitespace=-blank-at-eol

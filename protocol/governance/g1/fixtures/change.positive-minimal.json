@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "g1-change-1",
+  "changeId": "chg-0001",
+  "title": "Add order export",
+  "requester": {
+    "kind": "human",
+    "id": "mehmet"
+  },
+  "policy": {
+    "policyId": "acme-governance",
+    "revision": 3,
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "stages": [
+    {
+      "stage": "design",
+      "producer": {
+        "kind": "agent",
+        "id": "session-41"
+      },
+      "deliverable": {
+        "path": "design.md",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "sources": [
+        {
+          "sourceId": "confluence-arch",
+          "version": "v17",
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ],
+      "escalate": false,
+      "createdAt": "2026-12-09T10:00:00Z"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "kind": "assumption",
+      "stage": "design",
+      "text": "CSV is enough",
+      "status": "open"
+    }
+  ],
+  "events": []
+}

@@ -1,0 +1,229 @@
+schemaVersion: "g1-change-1"
+changeId: "chg-0042"
+title: "Export orders as CSV"
+requester:
+  kind: "human"
+  id: "mehmet"
+policy:
+  policyId: "acme-governance"
+  revision: 1
+  sha256: "3289d033f5ff376347667c5376c71bf2a906c91bf948b93933799e00ddeb2c51"
+stages:
+  - stage: "analysis"
+    producer:
+      kind: "agent"
+      id: "claude-session-0042-a"
+      tool: "claude-code"
+    deliverable:
+      path: "scope-and-impact.md"
+      sha256: "1257e593b2ca73b585c2ae02a2f6c39bb7c13091ca348fa08e9b8322efd0a7f0"
+    sources:
+      - sourceId: "jira-work-items"
+        version: "SHOP-118 revision 3"
+        sha256: "895416d581668ed7e5897b03a5f8c24799ebf9a4383acc272dd24faa689b9ae5"
+    escalate: false
+    createdAt: "2026-12-09T09:00:00Z"
+  - stage: "design"
+    producer:
+      kind: "agent"
+      id: "claude-session-0042-a"
+      tool: "claude-code"
+    deliverable:
+      path: "design.md"
+      sha256: "5c202dc1fe48111ae18ee28c67782ee694f1191b4f2f4142cb083432864b2d61"
+    sources:
+      - sourceId: "confluence-engineering-standards"
+        version: "Data formats standard version 12"
+        sha256: "1b979c4607dd189dadcc93110c99b7161b191a8becccb4b4ff7e5d7a7fea01cc"
+      - sourceId: "jira-work-items"
+        version: "SHOP-118 revision 3"
+        sha256: "895416d581668ed7e5897b03a5f8c24799ebf9a4383acc272dd24faa689b9ae5"
+    escalate: false
+    createdAt: "2026-12-09T09:20:00Z"
+  - stage: "develop"
+    producer:
+      kind: "agent"
+      id: "codex-task-7781"
+      tool: "codex"
+    deliverable:
+      path: "develop.md"
+      sha256: "4626f35f7a45c6733c6a40cfddf327e34720f32538a816df638e0b14f92e6114"
+    sources:
+      - sourceId: "confluence-engineering-standards"
+        version: "Data formats standard version 12"
+        sha256: "1b979c4607dd189dadcc93110c99b7161b191a8becccb4b4ff7e5d7a7fea01cc"
+    escalate: false
+    createdAt: "2026-12-09T10:05:00Z"
+  - stage: "review"
+    producer:
+      kind: "agent"
+      id: "copilot-review-311"
+      tool: "copilot"
+    deliverable:
+      path: "review.md"
+      sha256: "3258bb8a36332f71e3b12399f7447a7728ffa77843845cd8c13d746c805fa697"
+    sources:
+      - sourceId: "confluence-engineering-standards"
+        version: "Data formats standard version 12"
+        sha256: "1b979c4607dd189dadcc93110c99b7161b191a8becccb4b4ff7e5d7a7fea01cc"
+    escalate: false
+    createdAt: "2026-12-09T10:40:00Z"
+  - stage: "qa"
+    producer:
+      kind: "agent"
+      id: "claude-session-0042-b"
+      tool: "claude-code"
+    deliverable:
+      path: "qa.md"
+      sha256: "b8db7969d0baa868ed435f3dfc2f07b28200aaa57eed540caf18e242b84ce81a"
+    sources:
+      - sourceId: "jira-work-items"
+        version: "SHOP-118 revision 3"
+        sha256: "895416d581668ed7e5897b03a5f8c24799ebf9a4383acc272dd24faa689b9ae5"
+    escalate: false
+    createdAt: "2026-12-09T11:00:00Z"
+  - stage: "security"
+    producer:
+      kind: "human"
+      id: "ilker"
+    deliverable:
+      path: "security.md"
+      sha256: "4a7f3c3f4154940fad85899a5c47ac7042f174ac05309af2dd632943785e8414"
+    sources:
+      - sourceId: "confluence-engineering-standards"
+        version: "Data formats standard version 12"
+        sha256: "1b979c4607dd189dadcc93110c99b7161b191a8becccb4b4ff7e5d7a7fea01cc"
+    escalate: false
+    createdAt: "2026-12-09T11:20:00Z"
+decisions:
+  - id: "d1"
+    kind: "blocking-question"
+    stage: "analysis"
+    text: "Should totals be written in major units (12.50) or minor units (1250)?"
+    status: "answered"
+    resolvedBy:
+      kind: "human"
+      id: "mehmet"
+    resolution: "Minor units, as stored."
+  - id: "d2"
+    kind: "assumption"
+    stage: "design"
+    text: "Order ids never contain a comma, so no CSV quoting is needed."
+    status: "accepted"
+    resolvedBy:
+      kind: "human"
+      id: "mehmet"
+    resolution: "Confirmed: ids match ^[A-Z0-9-]+$."
+events:
+  - seq: 1
+    type: "claim"
+    stage: "analysis"
+    actor:
+      kind: "agent"
+      id: "claude-session-0042-a"
+      tool: "claude-code"
+    at: "2026-12-09T08:40:00Z"
+    prev: "0000000000000000000000000000000000000000000000000000000000000000"
+  - seq: 2
+    type: "submit"
+    stage: "analysis"
+    actor:
+      kind: "agent"
+      id: "claude-session-0042-a"
+      tool: "claude-code"
+    at: "2026-12-09T09:00:00Z"
+    deliverableSha256: "1257e593b2ca73b585c2ae02a2f6c39bb7c13091ca348fa08e9b8322efd0a7f0"
+    prev: "4c3261e8e2d17bf5cec98d03248881bbf24f14e1a7d6544de816d63138101f58"
+  - seq: 3
+    type: "claim"
+    stage: "design"
+    actor:
+      kind: "agent"
+      id: "claude-session-0042-a"
+      tool: "claude-code"
+    at: "2026-12-09T09:05:00Z"
+    prev: "416201baa198b335e62fc6ab6e3c45b1f3f008abe1d03bd088ad87b0c6e60b3c"
+  - seq: 4
+    type: "submit"
+    stage: "design"
+    actor:
+      kind: "agent"
+      id: "claude-session-0042-a"
+      tool: "claude-code"
+    at: "2026-12-09T09:20:00Z"
+    deliverableSha256: "5c202dc1fe48111ae18ee28c67782ee694f1191b4f2f4142cb083432864b2d61"
+    prev: "ce7d59df193b17677396be064b64f12058e4b1133f07864a8cae1735200bf3b5"
+  - seq: 5
+    type: "claim"
+    stage: "develop"
+    actor:
+      kind: "agent"
+      id: "codex-task-7781"
+      tool: "codex"
+    at: "2026-12-09T09:30:00Z"
+    prev: "666f44a9fd3668957ced15e773ce42751f97c05f33697dc4f306f38e16fb9eb2"
+  - seq: 6
+    type: "submit"
+    stage: "develop"
+    actor:
+      kind: "agent"
+      id: "codex-task-7781"
+      tool: "codex"
+    at: "2026-12-09T10:05:00Z"
+    deliverableSha256: "4626f35f7a45c6733c6a40cfddf327e34720f32538a816df638e0b14f92e6114"
+    prev: "765c25c6f4267da9e966baeb91a2bbbc224bd3dc2dfa2e63d483437885936a1b"
+  - seq: 7
+    type: "claim"
+    stage: "review"
+    actor:
+      kind: "agent"
+      id: "copilot-review-311"
+      tool: "copilot"
+    at: "2026-12-09T10:10:00Z"
+    prev: "4411c231fa384082bd29d6d2d9b2ee8ac42a8045839d8b22319dda115e347400"
+  - seq: 8
+    type: "submit"
+    stage: "review"
+    actor:
+      kind: "agent"
+      id: "copilot-review-311"
+      tool: "copilot"
+    at: "2026-12-09T10:40:00Z"
+    deliverableSha256: "3258bb8a36332f71e3b12399f7447a7728ffa77843845cd8c13d746c805fa697"
+    prev: "07eaa3252d6b2f7546d71ddfebc9641962a7bdad47a52f4a9d4b8c16668ec36f"
+  - seq: 9
+    type: "claim"
+    stage: "qa"
+    actor:
+      kind: "agent"
+      id: "claude-session-0042-b"
+      tool: "claude-code"
+    at: "2026-12-09T10:45:00Z"
+    prev: "fa99e6d92d0cbca4b5bfcd4c2569d51d8b44ace83706aed555d35418c111c3f5"
+  - seq: 10
+    type: "submit"
+    stage: "qa"
+    actor:
+      kind: "agent"
+      id: "claude-session-0042-b"
+      tool: "claude-code"
+    at: "2026-12-09T11:00:00Z"
+    deliverableSha256: "b8db7969d0baa868ed435f3dfc2f07b28200aaa57eed540caf18e242b84ce81a"
+    prev: "049b319e97ebe028074330b183f3eb079f78254982573aa8f5c6626d77de3bb3"
+  - seq: 11
+    type: "claim"
+    stage: "security"
+    actor:
+      kind: "human"
+      id: "ilker"
+    at: "2026-12-09T11:05:00Z"
+    prev: "a43ed398e8f15e3e95f9e794f78420b028947a15ba21e146767e6c27d46cfb09"
+  - seq: 12
+    type: "submit"
+    stage: "security"
+    actor:
+      kind: "human"
+      id: "ilker"
+    at: "2026-12-09T11:20:00Z"
+    deliverableSha256: "4a7f3c3f4154940fad85899a5c47ac7042f174ac05309af2dd632943785e8414"
+    prev: "a1e0a5d9a0217641cfc4623020abf69bf223938698fbefd2a8e0d4336a25de52"

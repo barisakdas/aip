@@ -1,0 +1,161 @@
+# Status: experimental template, NOT_RUN against a real hosting service
+#
+# AIP G1 governed change gate - GitLab CI template (trusted-base idea, shorter than the
+# GitHub one; read templates/g1/github/aip-gate.yml for the full reasoning).
+#
+# TRUSTED BASE. A merge request pipeline normally reads .gitlab-ci.yml from the SOURCE
+# branch, i.e. from the change under review. To keep the pipeline definition out of the
+# change's reach, do ONE of these (a company decision, outside this file):
+#   - set the project's "CI/CD configuration file" to this file in a separate, protected
+#     project:  aip-gate.gitlab-ci.yml@<group>/<governance-pipelines>:main
+#   - or enforce it with a pipeline execution policy / compliance pipeline (required
+#     pipeline configuration), so the gate job comes from a protected source and cannot be
+#     removed or replaced by the MR.
+# A name-only check is NOT enough: a `.gitlab-ci.yml` in the MR branch can define its own job
+# called `aip-gate` that simply succeeds. The gate must come from the protected source above.
+# Also: protect the target branch, require the pipeline to succeed ("Pipelines must
+# succeed"), and restrict who may push or run pipelines for forks.
+# Stale green: use merged results pipelines and a merge train, or "fast-forward merge" so a
+# result is never reused after the target branch moved. The gate re-runs on every push to the
+# MR (merge_request_event). Not verified against a live service.
+#
+# The operator supplies a protected v2 collector for the MR owner, every
+# authenticated pusher and both platform account mappings for every commit.
+# Requires Node.js and Bash. No provider implementation or trigger-user fallback.
+#
+# Rules used below:
+#   - The MR head is only DATA: the gate job never executes a script, include or binary
+#     from it. Helper scripts and the policy are taken from the TARGET branch with
+#     `git archive` into trusted/.
+#   - The gate job uses no protected variables or secrets (do not mark anything used here
+#     as "protected" and available to MR pipelines from forks).
+#   - Test jobs execute MR code: no secrets, separate job, never the gate job.
+#   - GitLab has no `needs.<job>.result`. Each test job records its own CI_JOB_STATUS in
+#     an after_script artifact; the gate maps success -> passed, failed -> failed,
+#     canceled -> not_run, skipped/missing -> skipped/not_run, else unknown.
+#     (Code running inside the test job could try to tamper with that file: see
+#     docs/governance/g1-enforcement.md, "vulnerabilities in the checks themselves".)
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+stages: [test, gate]
+
+variables:
+  GIT_DEPTH: "0"          # full history: the merge base and the per-commit diffs (subject "commits")
+  GIT_STRATEGY: fetch
+
+# One test job per check id of the policy's `checks`, with the same id (reference policy:
+# unit-tests, lint, sast, dependency-scan). Add or remove jobs, the `needs` list of aip-gate and
+# the `CHECK_IDS` line below together with the policy. Each job is a PLACEHOLDER that fails on
+# purpose until you replace its `script` (TODO(company)). Test jobs run untrusted MR code.
+.aip-check:
+  stage: test
+  after_script:
+    - echo "$CI_JOB_STATUS" > "outcome-$CI_JOB_NAME.txt"
+  artifacts:
+    when: always
+    paths: ["outcome-*.txt"]
+
+unit-tests:
+  extends: .aip-check
+  script:
+    - echo "TODO(company) wire the unit-tests check (for example make test), then delete these two lines" >&2
+    - exit 1
+
+lint:
+  extends: .aip-check
+  script:
+    - echo "TODO(company) wire the lint check (for example make lint), then delete these two lines" >&2
+    - exit 1
+
+sast:
+  extends: .aip-check
+  script:
+    - echo "TODO(company) wire the sast check (your static analysis scanner), then delete these two lines" >&2
+    - exit 1
+
+dependency-scan:
+  extends: .aip-check
+  script:
+    - echo "TODO(company) wire the dependency-scan check (your dependency scanner), then delete these two lines" >&2
+    - exit 1
+
+aip-gate:
+  stage: gate
+  needs:
+    - job: unit-tests
+      artifacts: true
+    - job: lint
+      artifacts: true
+    - job: sast
+      artifacts: true
+    - job: dependency-scan
+      artifacts: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: always          # run even when a test job failed
+  script:
+    - set -eu
+    # This template can only trust origin for a same-project MR targeting a protected ref.
+    - test -n "$CI_PROJECT_ID"
+    - test "$CI_PROJECT_ID" = "$CI_MERGE_REQUEST_PROJECT_ID"
+    - test "$CI_PROJECT_ID" = "$CI_MERGE_REQUEST_SOURCE_PROJECT_ID"
+    - test "$CI_MERGE_REQUEST_TARGET_BRANCH_PROTECTED" = "true"
+    - git fetch --no-tags origin "refs/heads/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    - BASE_SHA=$(git rev-parse FETCH_HEAD)
+    - HEAD_SHA=$CI_COMMIT_SHA
+    # Trusted files from the TARGET branch (policy + helper scripts), never from this checkout.
+    - RUN=$(mktemp -d "$CI_PROJECT_DIR/../aip-run.XXXXXX")
+    - mkdir "$RUN/trusted"
+    - git archive "$BASE_SHA" -- .ai/standards .ai/ci | tar -x -C "$RUN/trusted"
+    # TODO(company): pin. Obtain the aip binary from the trusted side only (pinned tag
+    # built in a separate directory, or a release asset pinned by SHA-256), see the
+    # GitHub template. Never build it from this checkout.
+    - |
+      AIP="$RUN/aip"; test -x "$AIP" || { echo "aip binary step is a placeholder: pin it before use" >&2; exit 1; }
+    # The MR head is copied as data (git archive of the head commit, no hooks, no filters run).
+    - mkdir -p "$RUN/head" && git archive "$HEAD_SHA" | tar -x -C "$RUN/head"
+    # make-subject needs git metadata: run it against THIS checkout (read-only use of git),
+    # but write the outputs outside it. contentTree excludes .ai/changes/*/approvals/.
+    - |
+      set -eu
+      collector="$RUN/trusted/.ai/ci/collect-gitlab-actors"
+      test -f "$collector" && test -x "$collector" && test ! -L "$collector" || { echo "Protected GitLab collector required" >&2; exit 1; }
+      "$collector" "$CI_MERGE_REQUEST_PROJECT_ID" "$CI_MERGE_REQUEST_IID" "$BASE_SHA" "$HEAD_SHA" > "$RUN/actor-evidence.json"
+      node "$RUN/trusted/.ai/ci/make-platform-actors.mjs" gitlab "$RUN/actor-evidence.json" "$CI_MERGE_REQUEST_PROJECT_ID" "$CI_MERGE_REQUEST_IID" "$BASE_SHA" "$HEAD_SHA" "$CI_PROJECT_DIR" > "$RUN/actors.txt"
+      test -s "$RUN/actors.txt"
+      set --
+      while IFS= read -r actor; do set -- "$@" --actor "$actor"; done < "$RUN/actors.txt"
+      bash "$RUN/trusted/.ai/ci/make-subject.sh" "$@" "$BASE_SHA" "$HEAD_SHA" "$CI_PROJECT_DIR" > "$RUN/subject.json"
+    - |
+      CHANGE_ID=$(jq -r '.changedPaths[] | select(.status != "D") | .path
+        | capture("^\\.ai/changes/(?<id>[^/]+)/") | .id' "$RUN/subject.json" | sort -u)
+      [ "$(printf '%s\n' "$CHANGE_ID" | grep -c .)" -eq 1 ] || { echo "expected exactly one change record, found: $CHANGE_ID" >&2; exit 1; }
+    - |
+      map() { case "$1" in success) echo passed;; failed) echo failed;; canceled) echo not_run;; skipped) echo skipped;; *) echo unknown;; esac; }
+      CHECK_IDS="unit-tests lint sast dependency-scan"   # = the policy's `checks`, one job each
+      set --
+      for id in $CHECK_IDS; do set -- "$@" "$id=$(map "$(cat "outcome-$id.txt" 2>/dev/null || echo missing)")"; done
+      bash "$RUN/trusted/.ai/ci/make-checks.sh" "$(jq -r .headTree "$RUN/subject.json")" "$@" > "$RUN/checks.json"
+    # OPTIONAL policy layers (`parentPolicies`, spec 2.6): organization/domain policy files from a
+    # TRUSTED location outside the merge request, most general first, 0 to 8 files, never from this
+    # project's checkout. Example: a pinned (SHA or protected tag) export of a company policy
+    # project into "$RUN/policies". The URL and the pin are fixed in the protected pipeline
+    # definition (TODO(company)), never supplied by the MR. Uncomment, adapt, then add
+    # --argjson parents "$PARENTS" to the jq call below and  parentPolicies:$parents  to its object.
+    #   - mkdir -p "$RUN/policies" && git archive --remote="$POLICY_REPO_URL" "$POLICY_REPO_PINNED_SHA" | tar -x -C "$RUN/policies"
+    #   - PARENTS='["policies/org/aip-organization.yaml","policies/domain/aip-payments.yaml"]'
+    - |
+      jq -n --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg change "head/.ai/changes/$CHANGE_ID" \
+        '{schemaVersion:"g1-request-1",phase:"merge",now:$now,policy:"trusted/.ai/standards/aip-governance.yaml",
+          policyPath:".ai/standards/aip-governance.yaml",repoRoot:"head",change:$change,
+          subject:"subject.json",checks:"checks.json"}' > "$RUN/request.json"
+    - cp "$RUN/subject.json" "$RUN/checks.json" "$RUN/request.json" "$CI_PROJECT_DIR/"
+    - set +e; "$AIP" --json gate check "$RUN/request.json" > "$CI_PROJECT_DIR/verdict.json"; code=$?; set -e
+    - 'echo "aip gate check exit code: $code (0 = pass, 4 = blocked)"'
+    - exit "$code"
+  artifacts:
+    when: always
+    paths: [verdict.json, subject.json, checks.json, request.json]

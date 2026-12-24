@@ -1,0 +1,170 @@
+# Status: experimental template, NOT_RUN against a real hosting service
+#
+# AIP G1 governed change gate - Azure DevOps template (trusted-base idea, shorter than
+# the GitHub one; see templates/g1/github/aip-gate.yml for the full reasoning).
+#
+# TRUSTED BASE. Configure in Azure DevOps (no file can do this):
+#   - Branch policy on the target branch: a BUILD VALIDATION policy running this
+#     pipeline, set to Required, "Immediately when source branch is updated" (every
+#     push, including an approval commit, re-runs the gate). Require PRs, restrict who
+#     may bypass policies, and protect this pipeline definition and its repository.
+#   - Azure Repos normally takes the YAML of a PR run from the PR itself. To keep the
+#     definition out of the change's reach, define this pipeline from a YAML file in a
+#     separate, protected repository (or have a protected pipeline `extends:` a template
+#     from such a repository with a "Required template" check on the protected resources).
+#   - The build validation policy must reference THIS pipeline, whose YAML lives in a
+#     protected repository/branch (branch policy + restricted permissions there). A pipeline
+#     or status of the same name defined from the PR's own YAML does not satisfy the policy,
+#     because the policy is bound to one pipeline definition, not to a name. Not verified
+#     against a live service.
+#   - Stale green: enable "Build expiration" / require the branch to be up to date so a
+#     result is not reused after the target branch moved.
+#   - Install a protected v2 collector for the PR owner, all authenticated
+#     pushers and both platform account mappings per commit. Requires Node.js.
+#     No provider implementation or requester fallback. Bind the actual PR
+#     repository and tip in protected configuration. Refuse synthetic merge tips.
+#   - No secrets or variable groups in this pipeline. Jobs that execute PR code never
+#     get secrets and are separate from the gate job.
+#
+# The PR source is checked out as DATA into s/head (checkout does not persist
+# credentials); the target branch is checked out into s/trusted and supplies the policy
+# and the helper scripts. Nothing from s/head is executed by the gate job.
+
+trigger: none   # run only as a build validation for pull requests
+
+resources:
+  repositories:
+    - repository: trusted
+      type: git
+      name: <project>/<repository>     # TODO(company): this same repository
+      ref: refs/heads/main             # the protected target branch
+
+pool:
+  vmImage: ubuntu-latest
+
+jobs:
+  # One job per check id of the policy's `checks`, same id as displayName (reference policy:
+  # unit-tests, lint, sast, dependency-scan). Add or remove jobs, the `dependsOn` list, the
+  # variables and the check mapping of aip_gate together with the policy.
+  - job: unit_tests
+    displayName: unit-tests           # = check id in the policy
+    steps:
+      - checkout: self
+        persistCredentials: false
+      # TODO(company): replace this step with the real command (for example make test). It runs untrusted PR code:
+      # no secrets. Until replaced the job FAILS on purpose.
+      - script: |
+          echo "TODO(company): wire the unit-tests check, then delete this step" >&2
+          exit 1
+
+  - job: lint
+    displayName: lint           # = check id in the policy
+    steps:
+      - checkout: self
+        persistCredentials: false
+      # TODO(company): replace this step with the real command (for example make lint). It runs untrusted PR code:
+      # no secrets. Until replaced the job FAILS on purpose.
+      - script: |
+          echo "TODO(company): wire the lint check, then delete this step" >&2
+          exit 1
+
+  - job: sast
+    displayName: sast           # = check id in the policy
+    steps:
+      - checkout: self
+        persistCredentials: false
+      # TODO(company): replace this step with the real command (your static analysis scanner). It runs untrusted PR code:
+      # no secrets. Until replaced the job FAILS on purpose.
+      - script: |
+          echo "TODO(company): wire the sast check, then delete this step" >&2
+          exit 1
+
+  - job: dependency_scan
+    displayName: dependency-scan           # = check id in the policy
+    steps:
+      - checkout: self
+        persistCredentials: false
+      # TODO(company): replace this step with the real command (your dependency scanner). It runs untrusted PR code:
+      # no secrets. Until replaced the job FAILS on purpose.
+      - script: |
+          echo "TODO(company): wire the dependency-scan check, then delete this step" >&2
+          exit 1
+
+  - job: aip_gate
+    displayName: aip-gate
+    dependsOn: [unit_tests, lint, sast, dependency_scan]
+    condition: always()        # run even when a test job failed or was skipped
+    variables:
+      # Succeeded|Failed|Skipped|Canceled|...
+      UNIT_TESTS_RESULT: $[ dependencies.unit_tests.result ]
+      LINT_RESULT: $[ dependencies.lint.result ]
+      SAST_RESULT: $[ dependencies.sast.result ]
+      DEPENDENCY_SCAN_RESULT: $[ dependencies.dependency_scan.result ]
+    steps:
+      - checkout: trusted
+        path: s/trusted
+        fetchDepth: 1
+        persistCredentials: false
+      - checkout: self
+        path: s/head
+        fetchDepth: 0          # full history: merge base and per-commit diffs (subject "commits")
+        persistCredentials: false
+      - bash: |
+          set -eu
+          collector=trusted/.ai/ci/collect-azdo-actors
+          test -f "$collector" && test -x "$collector" && test ! -L "$collector" || { echo "Protected Azure collector required" >&2; exit 1; }
+          BASE_SHA=$(git -C trusted rev-parse HEAD)
+          HEAD_SHA=$(git -C head rev-parse HEAD)
+          "$collector" "$REPO_ID" "$PR_NUMBER" "$BASE_SHA" "$HEAD_SHA" > actor-evidence.json
+          node trusted/.ai/ci/make-platform-actors.mjs azdo actor-evidence.json "$REPO_ID" "$PR_NUMBER" "$BASE_SHA" "$HEAD_SHA" head > actors.txt
+          test -s actors.txt
+          args=()
+          while IFS= read -r actor; do args+=(--actor "$actor"); done < actors.txt
+          bash trusted/.ai/ci/make-subject.sh "${args[@]}" "$BASE_SHA" "$HEAD_SHA" head > subject.json
+        displayName: Require protected contributor evidence
+        workingDirectory: $(Agent.BuildDirectory)/s
+        env:
+          REPO_ID: $(Build.Repository.ID)
+          PR_NUMBER: $(System.PullRequest.PullRequestId)
+      - bash: |
+          set -eu
+          RUN="$(Agent.BuildDirectory)/s"
+          cd "$RUN"
+          mkdir -p out
+          trap 'cp -f verdict.json subject.json checks.json request.json out/ 2>/dev/null || true' EXIT
+          # TODO(company): pin. Obtain the aip binary from the trusted side only (pinned
+          # tag built elsewhere, or a release asset pinned by SHA-256). Never from head/.
+          AIP="$RUN/aip"; test -x "$AIP" || { echo "aip binary step is a placeholder: pin it before use" >&2; exit 1; }
+          test -s subject.json
+          CHANGE_ID=$(jq -r '.changedPaths[] | select(.status != "D") | .path
+            | capture("^\\.ai/changes/(?<id>[^/]+)/") | .id' subject.json | sort -u)
+          [ "$(printf '%s\n' "$CHANGE_ID" | grep -c .)" -eq 1 ] || { echo "expected exactly one change record, found: $CHANGE_ID" >&2; exit 1; }
+          map() { case "$1" in Succeeded) echo passed;; Failed) echo failed;; Skipped) echo skipped;; Canceled) echo not_run;; *) echo unknown;; esac; }
+          bash trusted/.ai/ci/make-checks.sh "$(jq -r .headTree subject.json)" \
+            "unit-tests=$(map "$UNIT_TESTS_RESULT")" "lint=$(map "$LINT_RESULT")" \
+            "sast=$(map "$SAST_RESULT")" "dependency-scan=$(map "$DEPENDENCY_SCAN_RESULT")" > checks.json
+          # OPTIONAL policy layers (`parentPolicies`, spec 2.6): organization/domain policy files
+          # from a TRUSTED location outside the pull request, most general first, 0 to 8 files.
+          # Example: declare a second repository resource `policies` (type git, a protected company
+          # policy repository, ref pinned to a protected branch or tag) under `resources.repositories`,
+          # add `- checkout: policies` with `path: s/policies` and `fetchDepth: 1` before the head
+          # checkout, then add  --argjson parents '["policies/org/aip-organization.yaml"]'  to the
+          # jq call below and  parentPolicies:$parents  to its object. Never read them from head/.
+          jq -n --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg change "head/.ai/changes/$CHANGE_ID" \
+            '{schemaVersion:"g1-request-1",phase:"merge",now:$now,policy:"trusted/.ai/standards/aip-governance.yaml",
+              policyPath:".ai/standards/aip-governance.yaml",repoRoot:"head",change:$change,
+              subject:"subject.json",checks:"checks.json"}' > request.json
+          set +e; "$AIP" --json gate check request.json > verdict.json; code=$?; set -e
+          echo "aip gate check exit code: $code (0 = pass, 4 = blocked)"
+          exit "$code"
+        displayName: Run aip gate check
+        env:
+          UNIT_TESTS_RESULT: $(UNIT_TESTS_RESULT)
+          LINT_RESULT: $(LINT_RESULT)
+          SAST_RESULT: $(SAST_RESULT)
+          DEPENDENCY_SCAN_RESULT: $(DEPENDENCY_SCAN_RESULT)
+      # verdict.json, subject.json, checks.json and request.json: an approver downloads subject.json
+      # and checks.json to run `aip gate subject` and `aip approval sign` locally.
+      - publish: $(Agent.BuildDirectory)/s/out
+        artifact: aip-verdict
+        condition: always()

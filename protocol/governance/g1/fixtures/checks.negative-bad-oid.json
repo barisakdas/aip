@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "g1-checks-1",
+  "headTree": "zz",
+  "results": [
+    {
+      "checkId": "unit-tests",
+      "outcome": "passed"
+    },
+    {
+      "checkId": "lint",
+      "outcome": "passed"
+    }
+  ]
+}

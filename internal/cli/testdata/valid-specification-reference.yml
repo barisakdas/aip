@@ -1,0 +1,4 @@
+schemaVersion: aip-specification-reference-1
+binding:
+  kind: local
+  path: docs/spec/api.md

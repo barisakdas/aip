@@ -1,0 +1,604 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "snapshotId",
+    "snapshotVersion",
+    "createdAt",
+    "tenantId",
+    "projectId",
+    "taskId",
+    "workflowRunId",
+    "stageId",
+    "recipient",
+    "policySetRef",
+    "contextAdmissionRef",
+    "sourceDependencies",
+    "projection",
+    "validity",
+    "invalidationDependencies",
+    "auditRef",
+    "assignmentScope"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "p1-context-snapshot-1"
+    },
+    "snapshotId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+    },
+    "snapshotVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "createdAt": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+    },
+    "tenantId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+    },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+    },
+    "taskId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+    },
+    "workflowRunId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+    },
+    "stageId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+    },
+    "recipient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "userId",
+        "principalId",
+        "sessionId",
+        "role"
+      ],
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "principalId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "sessionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "role": {
+          "enum": [
+            "product-owner",
+            "technical-architect",
+            "technical-analyst",
+            "developer",
+            "reviewer",
+            "security"
+          ]
+        }
+      }
+    },
+    "policySetRef": {
+      "$ref": "#/$defs/artifactRef"
+    },
+    "contextAdmissionRef": {
+      "$ref": "#/$defs/artifactRef"
+    },
+    "sourceDependencies": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sourceRecordRef",
+          "contentDigest",
+          "sourceVersion",
+          "sourceRevision",
+          "required",
+          "readAuthorizationRef",
+          "freshnessPolicyRef"
+        ],
+        "properties": {
+          "sourceRecordRef": {
+            "$ref": "#/$defs/artifactRef"
+          },
+          "contentDigest": {
+            "$ref": "#/$defs/digest"
+          },
+          "sourceVersion": {
+            "$ref": "#/$defs/observation"
+          },
+          "sourceRevision": {
+            "$ref": "#/$defs/observation"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "readAuthorizationRef": {
+            "$ref": "#/$defs/artifactRef"
+          },
+          "freshnessPolicyRef": {
+            "$ref": "#/$defs/artifactRef"
+          }
+        }
+      },
+      "maxItems": 64
+    },
+    "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content",
+        "classification",
+        "transformationRef",
+        "sourceRecordRefs",
+        "deliveryAuthorizationRef"
+      ],
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/content"
+        },
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "transformationRef": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "sourceRecordRefs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/artifactRef"
+          },
+          "maxItems": 64
+        },
+        "deliveryAuthorizationRef": {
+          "$ref": "#/$defs/artifactRef"
+        }
+      }
+    },
+    "validity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notBefore",
+        "expiresAt",
+        "offlineValidUntil",
+        "revocationCheckedAt",
+        "freshnessPolicyRef"
+      ],
+      "properties": {
+        "notBefore": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+        },
+        "expiresAt": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+        },
+        "offlineValidUntil": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+        },
+        "revocationCheckedAt": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+        },
+        "freshnessPolicyRef": {
+          "$ref": "#/$defs/artifactRef"
+        }
+      }
+    },
+    "invalidationDependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authorityEpochRef",
+        "registryRef",
+        "mappingRefs",
+        "transferPolicyRef",
+        "sourceAclRefs"
+      ],
+      "properties": {
+        "authorityEpochRef": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "registryRef": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "mappingRefs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/artifactRef"
+          },
+          "maxItems": 64
+        },
+        "transferPolicyRef": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "sourceAclRefs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/artifactRef"
+          },
+          "maxItems": 64
+        }
+      }
+    },
+    "auditRef": {
+      "$ref": "#/$defs/artifactRef"
+    },
+    "assignmentScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assignmentId",
+        "attempt",
+        "workerPrincipalId",
+        "sessionId"
+      ],
+      "properties": {
+        "assignmentId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "workerPrincipalId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "sessionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:candidate:p1:context-snapshot:1",
+  "title": "PROPOSED P1 context-snapshot",
+  "$comment": "Structural candidate only; no authority, freshness or admission proof. N1 owner disposition and dependent N2/N3/N5 contracts required.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "artifactRef": {
+      "type": "object",
+      "properties": {
+        "artifactId": {
+          "$ref": "#/$defs/id"
+        },
+        "schemaVersion": {
+          "$ref": "#/$defs/id"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "artifactId",
+        "schemaVersion",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "observation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "value"
+          ],
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "reason"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "unknown",
+                "unsupported"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          }
+        }
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenantId",
+        "projectId",
+        "userId",
+        "principalId",
+        "taskId",
+        "role",
+        "purpose",
+        "resourceId",
+        "operation",
+        "grantRef",
+        "accessPolicyRef"
+      ],
+      "properties": {
+        "tenantId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "projectId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "principalId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "taskId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        "role": {
+          "enum": [
+            "product-owner",
+            "technical-architect",
+            "technical-analyst",
+            "developer",
+            "reviewer",
+            "security"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "resourceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "operation": {
+          "const": "source.read"
+        },
+        "grantRef": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "accessPolicyRef": {
+          "$ref": "#/$defs/artifactRef"
+        }
+      }
+    },
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "retrievedAt",
+        "revalidatedAt",
+        "refreshBy",
+        "expiresAt",
+        "offlineValidUntil",
+        "revocationCheckedAt",
+        "policyRef",
+        "verificationRef"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "fresh",
+            "stale",
+            "unknown",
+            "revoked",
+            "missing"
+          ]
+        },
+        "retrievedAt": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+        },
+        "revalidatedAt": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+        },
+        "refreshBy": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+        },
+        "expiresAt": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+        },
+        "offlineValidUntil": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+        },
+        "revocationCheckedAt": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+        },
+        "policyRef": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "verificationRef": {
+          "$ref": "#/$defs/artifactRef"
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest",
+        "mediaType",
+        "byteLength",
+        "attachments"
+      ],
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "attachments": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/artifactRef"
+          },
+          "maxItems": 64
+        }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declaredAuthorityClass",
+        "admittedAuthorityClass",
+        "declaredSensitivity",
+        "admittedSensitivity",
+        "compartments",
+        "restrictions",
+        "classificationDecisionRef",
+        "policyAdoptionRefs",
+        "disclosurePolicyRef"
+      ],
+      "properties": {
+        "declaredAuthorityClass": {
+          "enum": [
+            "mandatory-policy",
+            "approved-standard",
+            "reference-knowledge",
+            "advisory-context"
+          ]
+        },
+        "admittedAuthorityClass": {
+          "enum": [
+            "mandatory-policy",
+            "approved-standard",
+            "reference-knowledge",
+            "advisory-context"
+          ]
+        },
+        "declaredSensitivity": {
+          "enum": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted-secret",
+            "unknown"
+          ]
+        },
+        "admittedSensitivity": {
+          "enum": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted-secret",
+            "unknown"
+          ]
+        },
+        "compartments": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+          },
+          "maxItems": 64
+        },
+        "restrictions": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 64
+        },
+        "classificationDecisionRef": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "policyAdoptionRefs": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/artifactRef"
+          },
+          "maxItems": 64
+        },
+        "disclosurePolicyRef": {
+          "$ref": "#/$defs/artifactRef"
+        }
+      }
+    }
+  }
+}

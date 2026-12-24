@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "p1-approval-gate-1",
+  "gateId": "gate-po",
+  "executionScope": {
+    "tenantId": "tenant-fixture",
+    "projectId": "project-fixture",
+    "workflowRunId": "run-fixture",
+    "stageId": "po",
+    "attempt": 1
+  },
+  "purpose": "human-stage-approval",
+  "subjects": [
+    {
+      "artifactId": "deliverable-po",
+      "schemaVersion": "candidate-reference-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "contextSnapshot": {
+    "artifactId": "snapshot-po",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "policySet": {
+    "artifactId": "policy",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "requiredChecks": [
+    "check-po"
+  ],
+  "authorityPolicy": {
+    "artifactId": "authority-policy",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "minimumDistinctHumans": 1,
+  "approvals": [
+    {
+      "approvalId": "approval-forged",
+      "humanSubjectId": "worker-po",
+      "identityIssuer": "fixture-issuer",
+      "entitlementEvidence": {
+        "artifactId": "fake-entitlement",
+        "schemaVersion": "candidate-reference-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "decision": "approve",
+      "decidedAt": "2026-11-16T09:40:00Z",
+      "expiresAt": "2026-11-16T10:00:00Z",
+      "signedStatement": {
+        "artifactId": "fake-signature",
+        "schemaVersion": "candidate-reference-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ]
+}

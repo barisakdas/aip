@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "p1-agent-role-1",
+  "role": "product-owner",
+  "allowedDeliverableKinds": [
+    "requirements"
+  ],
+  "capabilities": [
+    "produce-artifact",
+    "read-admitted-context"
+  ],
+  "independencePolicy": "author",
+  "policySet": {
+    "artifactId": "policy",
+    "schemaVersion": "candidate-reference-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

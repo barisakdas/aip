@@ -1,0 +1,63 @@
+{
+  "status": "Proposed P1 candidate catalog (revision 2); not the Accepted Core catalog",
+  "uriPrefix": "urn:aip:candidate:p1:",
+  "pathsRelativeTo": "protocol/",
+  "artifacts": [
+    {
+      "artifact": "agent-role",
+      "schemaVersion": "p1-agent-role-1",
+      "schema": "urn:aip:candidate:p1:agent-role:1"
+    },
+    {
+      "artifact": "assignment",
+      "schemaVersion": "p1-assignment-1",
+      "schema": "urn:aip:candidate:p1:assignment:1"
+    },
+    {
+      "artifact": "workflow-definition",
+      "schemaVersion": "p1-workflow-definition-1",
+      "schema": "urn:aip:candidate:p1:workflow-definition:1"
+    },
+    {
+      "artifact": "stage-deliverable",
+      "schemaVersion": "p1-stage-deliverable-1",
+      "schema": "urn:aip:candidate:p1:stage-deliverable:1"
+    },
+    {
+      "artifact": "approval-gate",
+      "schemaVersion": "p1-approval-gate-1",
+      "schema": "urn:aip:candidate:p1:approval-gate:1"
+    },
+    {
+      "artifact": "authorization-request",
+      "schemaVersion": "p1-authorization-request-1",
+      "schema": "urn:aip:candidate:p1:authorization-request:1"
+    },
+    {
+      "artifact": "authorization-receipt",
+      "schemaVersion": "p1-authorization-receipt-1",
+      "schema": "urn:aip:candidate:p1:authorization-receipt:1"
+    },
+    {
+      "artifact": "context-source",
+      "schemaVersion": "p1-context-source-1",
+      "schema": "urn:aip:candidate:p1:context-source:1"
+    },
+    {
+      "artifact": "context-snapshot",
+      "schemaVersion": "p1-context-snapshot-1",
+      "schema": "urn:aip:candidate:p1:context-snapshot:1"
+    }
+  ],
+  "resources": {
+    "urn:aip:candidate:p1:agent-role:1": "governance/p1/schemas/agent-role.schema.json",
+    "urn:aip:candidate:p1:approval-gate:1": "governance/p1/schemas/approval-gate.schema.json",
+    "urn:aip:candidate:p1:assignment:1": "governance/p1/schemas/assignment.schema.json",
+    "urn:aip:candidate:p1:authorization-receipt:1": "governance/p1/authority/schemas/authorization-receipt.schema.json",
+    "urn:aip:candidate:p1:authorization-request:1": "governance/p1/authority/schemas/authorization-request.schema.json",
+    "urn:aip:candidate:p1:context-snapshot:1": "context/p1/schemas/context-snapshot.schema.json",
+    "urn:aip:candidate:p1:context-source:1": "context/p1/schemas/context-source.schema.json",
+    "urn:aip:candidate:p1:stage-deliverable:1": "governance/p1/schemas/stage-deliverable.schema.json",
+    "urn:aip:candidate:p1:workflow-definition:1": "governance/p1/schemas/workflow-definition.schema.json"
+  }
+}

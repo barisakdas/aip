@@ -1,0 +1,6006 @@
+{
+  "suite": "IC-10-proposed",
+  "cases": [
+    {
+      "id": "cap-valid",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 90,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": false,
+        "transcripts": false,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "cap-raw-prompts",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 90,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": true,
+        "transcripts": false,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "cap-transcripts",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 90,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": false,
+        "transcripts": true,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "cap-redact-after-persist",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 90,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "redaction": {
+          "beforePersist": false,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": false,
+        "transcripts": false,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "cap-over-ceiling",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 1048577,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 90,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": false,
+        "transcripts": false,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "maximum"
+    },
+    {
+      "id": "cap-unbounded-retention",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 100000,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": false,
+        "transcripts": false,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "maximum"
+    },
+    {
+      "id": "cap-zero-output",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 0,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 90,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": false,
+        "transcripts": false,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "minimum"
+    },
+    {
+      "id": "cap-all-environment",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 90,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": false,
+        "transcripts": false,
+        "environment": {
+          "capture": "all",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "cap-expiry-keeps-pass",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 90,
+          "onExpiry": "keep-result"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": false,
+        "transcripts": false,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "hnd-valid",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "hnd-valid-absent-revision",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "absent": true,
+          "reason": "Nothing verified yet."
+        },
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "hnd-absent-without-reason",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "absent": true
+        },
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "oneOf"
+    },
+    {
+      "id": "hnd-fewer-resume-checks",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "hnd-claim-check-without-reference",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-capture-policy-unknown-field",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 90,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": false,
+        "transcripts": false,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        },
+        "unexpectedField": 1
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "gen-capture-policy-missing-schemaVersion",
+      "family": "capture-policy",
+      "input": {
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 90,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": false,
+        "transcripts": false,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-capture-policy-missing-output",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "retention": {
+          "days": 90,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": false,
+        "transcripts": false,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-capture-policy-missing-retention",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": false,
+        "transcripts": false,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-capture-policy-missing-redaction",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 90,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "rawPrompts": false,
+        "transcripts": false,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-capture-policy-missing-rawPrompts",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 90,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "transcripts": false,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-capture-policy-missing-transcripts",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 90,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": false,
+        "environment": {
+          "capture": "allowlist-only",
+          "names": [
+            "GOOS"
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-capture-policy-missing-environment",
+      "family": "capture-policy",
+      "input": {
+        "schemaVersion": "aip-capture-policy-1",
+        "output": {
+          "maxBytesPerStream": 262144,
+          "maxBytesPerRun": 1048576,
+          "truncation": "record-and-mark"
+        },
+        "retention": {
+          "days": 90,
+          "onExpiry": "reference-expired-blocks-closure"
+        },
+        "redaction": {
+          "beforePersist": true,
+          "rulesReference": "RED-1",
+          "limitation": "scanning-cannot-prove-secret-absence"
+        },
+        "rawPrompts": false,
+        "transcripts": false
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-handoff-unknown-field",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        },
+        "unexpectedField": 1
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "gen-handoff-missing-schemaVersion",
+      "family": "handoff",
+      "input": {
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-handoff-missing-storyId",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-handoff-missing-createdAt",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-handoff-missing-policyRevision",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-handoff-missing-activeScope",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "verifiedRevision": {
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-handoff-missing-verifiedRevision",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-handoff-missing-blockers",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-handoff-missing-dependencies",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "blockers": [],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-handoff-missing-verificationReferences",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-handoff-missing-nextSafeAction",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "resumeChecks": [
+          "artifacts",
+          "subject-revision",
+          "policy",
+          "claim"
+        ],
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-handoff-missing-resumeChecks",
+      "family": "handoff",
+      "input": {
+        "schemaVersion": "aip-handoff-1",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-03T09:00:00Z",
+        "claimReference": "CLM-0001",
+        "policyRevision": 1,
+        "activeScope": "CLI foundation build checks.",
+        "verifiedRevision": {
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "blockers": [],
+        "dependencies": [
+          "AIP-002"
+        ],
+        "verificationReferences": [
+          "EVD-0001"
+        ],
+        "nextSafeAction": "Run validate on the current revision before continuing.",
+        "narrative": {
+          "completed": [
+            "Vendored modules verified."
+          ],
+          "pending": [],
+          "decisions": [],
+          "unverifiedClaims": [
+            "Linux build not run."
+          ]
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    }
+  ],
+  "semantic": [
+    {
+      "id": "sem-res-fresh",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "sem-res-revision-moved",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-REVISION-CHANGED"
+      ]
+    },
+    {
+      "id": "sem-res-policy-changed",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 2,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-POLICY-CHANGED"
+      ]
+    },
+    {
+      "id": "sem-res-claim-lost",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "released",
+            "releasedAt": "2026-11-02T09:00:00Z"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-NOT-HELD"
+      ]
+    },
+    {
+      "id": "sem-res-invalid-artifacts",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": false,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-ARTIFACTS-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-narrative-ignored",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Story is done."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "sem-res-story-closed",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "done"
+        }
+      },
+      "expected": [
+        "RES-STORY-NOT-ACTIVE"
+      ]
+    },
+    {
+      "id": "sem-res-absent-revision",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "absent": true,
+            "reason": "Nothing verified yet."
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-REVISION-UNVERIFIED"
+      ]
+    },
+    {
+      "id": "sem-res-codex-r07",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-999",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-OTHER",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-MISMATCH",
+        "RES-STORY-MISMATCH"
+      ]
+    },
+    {
+      "id": "sem-res-handoff-other-story",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-004",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-STORY-MISMATCH"
+      ]
+    },
+    {
+      "id": "sem-res-claim-other-story",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-004",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-STORY-MISMATCH"
+      ]
+    },
+    {
+      "id": "sem-res-resumed-story-differs",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-004",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-STORY-MISMATCH"
+      ]
+    },
+    {
+      "id": "sem-res-other-claim",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0009",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-MISMATCH"
+      ]
+    },
+    {
+      "id": "sem-res-claim-unbound",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-UNBOUND"
+      ]
+    },
+    {
+      "id": "sem-res-boolean-with-null-record",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": null,
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active",
+          "claimHeld": true
+        }
+      },
+      "expected": [
+        "RES-CLAIM-NOT-HELD"
+      ]
+    },
+    {
+      "id": "sem-res-boolean-without-record",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active",
+          "claimHeld": true
+        }
+      },
+      "expected": [
+        "RES-CLAIM-NOT-HELD"
+      ]
+    },
+    {
+      "id": "sem-res-claim-acquired-after-handoff",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-03T09:00:00.000000001Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-STALE"
+      ]
+    },
+    {
+      "id": "sem-res-claim-acquired-at-handoff",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-03T09:00:00.000Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "sem-res-handoff-in-future",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-11-03T08:59:59.999999999Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-STALE"
+      ]
+    },
+    {
+      "id": "sem-res-handoff-at-now",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-11-03T09:00:00.0Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "sem-res-impossible-created",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-31T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-TIME-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-impossible-now",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2027-02-29T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-TIME-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-non-owner",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "codex-session-2"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-ACTOR-NOT-OWNER"
+      ]
+    },
+    {
+      "id": "sem-res-owner-kind-differs",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-ACTOR-NOT-OWNER"
+      ]
+    },
+    {
+      "id": "sem-res-no-actor",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": null,
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-ACTOR-NOT-OWNER"
+      ]
+    },
+    {
+      "id": "sem-res-recovered-earlier-handoff",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-04T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0001",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-11-04T09:00:00Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "sem-res-recovered-new-handoff",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-04T09:00:00Z",
+          "claimReference": "CLM-0002",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-04T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0001",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-11-04T09:00:00Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "sem-res-recovered-at-handoff-instant",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-03T09:00:00.000Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0001",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-11-03T09:00:00.000Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "sem-res-recovered-before-handoff",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-03T08:59:59.999999999Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0001",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-11-03T08:59:59.999999999Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-STALE"
+      ]
+    },
+    {
+      "id": "sem-res-recovered-in-future",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-04T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0001",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-12-01T09:00:00.000000001Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-STALE"
+      ]
+    },
+    {
+      "id": "sem-res-recovered-other-predecessor",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-04T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0005",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-11-04T09:00:00Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-MISMATCH"
+      ]
+    },
+    {
+      "id": "sem-res-recovered-previous-owner",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-04T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0001",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-11-04T09:00:00Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-ACTOR-NOT-OWNER"
+      ]
+    },
+    {
+      "id": "sem-res-handoff-predates-recovered-claim",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0002",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-04T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0001",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-11-04T09:00:00Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-STALE"
+      ]
+    },
+    {
+      "id": "sem-res-recovery-self-loop-new-handoff",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-04T09:00:00Z",
+          "claimReference": "CLM-0002",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-04T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0002",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-11-04T09:00:00Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-MISMATCH"
+      ]
+    },
+    {
+      "id": "sem-res-recovery-self-loop-earlier-handoff",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-04T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0002",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-11-04T09:00:00Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-MISMATCH"
+      ]
+    },
+    {
+      "id": "sem-res-held-claim-recovery-self-loop",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held",
+            "recovery": {
+              "previousClaimId": "CLM-0001",
+              "reason": "Self-referential recovery.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-11-02T09:00:00Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-MISMATCH"
+      ]
+    },
+    {
+      "id": "sem-res-direct-recovered-impossible-time",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-04T09:00:00Z",
+          "claimReference": "CLM-0002",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-04T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0001",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-11-31T09:00:00Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-TIME-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-direct-recovered-in-future",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-04T09:00:00Z",
+          "claimReference": "CLM-0002",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-04T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0001",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-12-01T09:00:00.000000001Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-STALE"
+      ]
+    },
+    {
+      "id": "sem-res-direct-recovered-at-now",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-04T09:00:00Z",
+          "claimReference": "CLM-0002",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-04T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0001",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-12-01T09:00:00.000Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "sem-res-held-claim-recovery-in-future",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held",
+            "recovery": {
+              "previousClaimId": "CLM-0000",
+              "reason": "Recorded ahead of time.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-12-01T09:00:00.000000001Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CLAIM-STALE"
+      ]
+    },
+    {
+      "id": "sem-res-context-not-object",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": "AIP-003"
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-context-missing-storyId",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-context-missing-now",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-context-missing-headCommit",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-context-missing-policyRevision",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-context-missing-artifactsValid",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-context-missing-storyState",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-context-actor-not-object",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": "claude-session-7",
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-context-revision-boolean",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": true,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-context-artifacts-text",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": "yes",
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-context-now-number",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": 20261201,
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-context-claim-without-owner",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-context-recovered-without-recovery",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-context-recovery-not-object",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-04T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": "CLM-0001"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-context-actor-extra-field",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7",
+            "host": "another-host"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "sem-res-current-missing-direct",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-current-null-direct",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": null
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-current-empty-direct",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {}
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-current-list-direct",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": [
+          {
+            "storyId": "AIP-003",
+            "now": "2026-12-01T09:00:00Z",
+            "actor": {
+              "kind": "agent-session",
+              "id": "claude-session-7"
+            },
+            "claim": {
+              "schemaVersion": "aip-claim-1",
+              "claimId": "CLM-0001",
+              "storyId": "AIP-003",
+              "owner": {
+                "kind": "agent-session",
+                "id": "claude-session-7",
+                "host": "dev-host-1"
+              },
+              "acquiredAt": "2026-11-01T09:00:00Z",
+              "workspace": {
+                "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+              },
+              "mechanism": "exclusive-create-1",
+              "status": "held"
+            },
+            "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "policyRevision": 1,
+            "artifactsValid": true,
+            "storyState": "active"
+          }
+        ]
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-current-complete-direct",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0001",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "agent-session",
+              "id": "claude-session-7",
+              "host": "dev-host-1"
+            },
+            "acquiredAt": "2026-11-01T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "held"
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "sem-res-current-missing-recovery",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-current-null-recovery",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": null
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-current-empty-recovery",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {}
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-current-list-recovery",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": [
+          {
+            "storyId": "AIP-003",
+            "now": "2026-12-01T09:00:00Z",
+            "actor": {
+              "kind": "human",
+              "id": "maintainer-1"
+            },
+            "claim": {
+              "schemaVersion": "aip-claim-1",
+              "claimId": "CLM-0002",
+              "storyId": "AIP-003",
+              "owner": {
+                "kind": "human",
+                "id": "maintainer-1",
+                "host": "dev-host-2"
+              },
+              "acquiredAt": "2026-11-04T09:00:00Z",
+              "workspace": {
+                "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+              },
+              "mechanism": "exclusive-create-1",
+              "status": "recovered",
+              "recovery": {
+                "previousClaimId": "CLM-0001",
+                "reason": "The previous session ended without releasing.",
+                "approvalReference": "APR-0003",
+                "recoveredAt": "2026-11-04T09:00:00Z"
+              }
+            },
+            "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "policyRevision": 1,
+            "artifactsValid": true,
+            "storyState": "active"
+          }
+        ]
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-current-complete-recovery",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-03T09:00:00Z",
+          "claimReference": "CLM-0001",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-04T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0001",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-11-04T09:00:00Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "sem-res-current-missing-recovered-direct",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-04T09:00:00Z",
+          "claimReference": "CLM-0002",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        }
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-current-null-recovered-direct",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-04T09:00:00Z",
+          "claimReference": "CLM-0002",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": null
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-current-empty-recovered-direct",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-04T09:00:00Z",
+          "claimReference": "CLM-0002",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {}
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-current-list-recovered-direct",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-04T09:00:00Z",
+          "claimReference": "CLM-0002",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": [
+          {
+            "storyId": "AIP-003",
+            "now": "2026-12-01T09:00:00Z",
+            "actor": {
+              "kind": "human",
+              "id": "maintainer-1"
+            },
+            "claim": {
+              "schemaVersion": "aip-claim-1",
+              "claimId": "CLM-0002",
+              "storyId": "AIP-003",
+              "owner": {
+                "kind": "human",
+                "id": "maintainer-1",
+                "host": "dev-host-2"
+              },
+              "acquiredAt": "2026-11-04T09:00:00Z",
+              "workspace": {
+                "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+              },
+              "mechanism": "exclusive-create-1",
+              "status": "recovered",
+              "recovery": {
+                "previousClaimId": "CLM-0001",
+                "reason": "The previous session ended without releasing.",
+                "approvalReference": "APR-0003",
+                "recoveredAt": "2026-11-04T09:00:00Z"
+              }
+            },
+            "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "policyRevision": 1,
+            "artifactsValid": true,
+            "storyState": "active"
+          }
+        ]
+      },
+      "expected": [
+        "RES-CONTEXT-INVALID"
+      ]
+    },
+    {
+      "id": "sem-res-current-complete-recovered-direct",
+      "semantic": "resume",
+      "input": {
+        "handoff": {
+          "schemaVersion": "aip-handoff-1",
+          "storyId": "AIP-003",
+          "createdAt": "2026-11-04T09:00:00Z",
+          "claimReference": "CLM-0002",
+          "policyRevision": 1,
+          "activeScope": "CLI foundation build checks.",
+          "verifiedRevision": {
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "blockers": [],
+          "dependencies": [
+            "AIP-002"
+          ],
+          "verificationReferences": [
+            "EVD-0001"
+          ],
+          "nextSafeAction": "Run validate on the current revision before continuing.",
+          "resumeChecks": [
+            "artifacts",
+            "subject-revision",
+            "policy",
+            "claim"
+          ],
+          "narrative": {
+            "completed": [
+              "Vendored modules verified."
+            ],
+            "pending": [],
+            "decisions": [],
+            "unverifiedClaims": [
+              "Linux build not run."
+            ]
+          }
+        },
+        "current": {
+          "storyId": "AIP-003",
+          "now": "2026-12-01T09:00:00Z",
+          "actor": {
+            "kind": "human",
+            "id": "maintainer-1"
+          },
+          "claim": {
+            "schemaVersion": "aip-claim-1",
+            "claimId": "CLM-0002",
+            "storyId": "AIP-003",
+            "owner": {
+              "kind": "human",
+              "id": "maintainer-1",
+              "host": "dev-host-2"
+            },
+            "acquiredAt": "2026-11-04T09:00:00Z",
+            "workspace": {
+              "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "mechanism": "exclusive-create-1",
+            "status": "recovered",
+            "recovery": {
+              "previousClaimId": "CLM-0001",
+              "reason": "The previous session ended without releasing.",
+              "approvalReference": "APR-0003",
+              "recoveredAt": "2026-11-04T09:00:00Z"
+            }
+          },
+          "headCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1,
+          "artifactsValid": true,
+          "storyState": "active"
+        }
+      },
+      "expected": []
+    }
+  ]
+}

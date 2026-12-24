@@ -1,0 +1,11 @@
+{
+  "artifacts": [
+    {"artifact":"handoff","schemaVersion":"aip-handoff-1","schema":"urn:aip:schema:handoff:1"},
+    {"artifact":"claim","schemaVersion":"aip-claim-1","schema":"urn:aip:schema:claim:1"}
+  ],
+  "resources": {
+    "urn:aip:schema:common:1":"schemas/common.schema.json",
+    "urn:aip:schema:handoff:1":"schemas/handoff.schema.json",
+    "urn:aip:schema:claim:1":"schemas/claim.schema.json"
+  }
+}

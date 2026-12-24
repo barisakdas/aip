@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "g1-checks-1",
+  "headTree": "3333333333333333333333333333333333333333",
+  "results": [
+    {
+      "checkId": "c0",
+      "outcome": "passed"
+    },
+    {
+      "checkId": "c1",
+      "outcome": "failed"
+    },
+    {
+      "checkId": "c2",
+      "outcome": "skipped"
+    },
+    {
+      "checkId": "c3",
+      "outcome": "not_run"
+    },
+    {
+      "checkId": "c4",
+      "outcome": "unknown"
+    }
+  ]
+}

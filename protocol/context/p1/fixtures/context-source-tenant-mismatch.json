@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "p1-context-source-1",
+  "sourceRecordId": "source-record-1",
+  "recordVersion": "fixture-1",
+  "origin": {
+    "system": "synthetic-manual",
+    "locator": "fixture:doc-1",
+    "tenantId": "tenant-a",
+    "projectId": "project-a",
+    "resourceType": "document",
+    "sourceId": "doc-1",
+    "systemOwnerId": "owner-system",
+    "contentOwnerId": "owner-content",
+    "identityEvidenceRef": {
+      "artifactId": "origin-proof",
+      "schemaVersion": "fixture-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "sourceVersion": {
+    "state": "known",
+    "value": "fixture-1"
+  },
+  "sourceRevision": {
+    "state": "unsupported",
+    "reason": "manual export has no native revision"
+  },
+  "modifiedAt": {
+    "state": "unknown",
+    "reason": "not supplied"
+  },
+  "effectiveAt": {
+    "state": "unknown",
+    "reason": "not supplied"
+  },
+  "content": {
+    "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "mediaType": "text/plain",
+    "byteLength": 7,
+    "attachments": []
+  },
+  "query": {
+    "scope": "single document",
+    "completeness": "complete",
+    "coverageEvidenceRef": {
+      "artifactId": "coverage",
+      "schemaVersion": "fixture-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "authorizationScope": {
+    "tenantId": "tenant-b",
+    "projectId": "project-a",
+    "userId": "human-a",
+    "principalId": "gateway-a",
+    "taskId": "task-a",
+    "role": "product-owner",
+    "purpose": "requirements",
+    "resourceId": "doc-1",
+    "operation": "source.read",
+    "grantRef": {
+      "artifactId": "read-grant",
+      "schemaVersion": "fixture-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "accessPolicyRef": {
+      "artifactId": "acl",
+      "schemaVersion": "fixture-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "classification": {
+    "declaredAuthorityClass": "reference-knowledge",
+    "admittedAuthorityClass": "reference-knowledge",
+    "declaredSensitivity": "internal",
+    "admittedSensitivity": "internal",
+    "compartments": [],
+    "restrictions": [],
+    "classificationDecisionRef": {
+      "artifactId": "classification",
+      "schemaVersion": "fixture-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "policyAdoptionRefs": [],
+    "disclosurePolicyRef": {
+      "artifactId": "disclosure",
+      "schemaVersion": "fixture-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "freshness": {
+    "state": "fresh",
+    "retrievedAt": "2026-11-16T10:00:00Z",
+    "revalidatedAt": "2026-11-16T10:00:00Z",
+    "refreshBy": "2026-11-16T10:05:00Z",
+    "expiresAt": "2026-11-16T10:05:00Z",
+    "offlineValidUntil": "2026-11-16T10:05:00Z",
+    "revocationCheckedAt": "2026-11-16T10:00:00Z",
+    "policyRef": {
+      "artifactId": "freshness",
+      "schemaVersion": "fixture-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "verificationRef": {
+      "artifactId": "freshness-check",
+      "schemaVersion": "fixture-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "acquisition": {
+    "transport": "manual",
+    "connectionRef": {
+      "state": "unsupported",
+      "reason": "controlled manual import"
+    },
+    "adapterId": "manual-import",
+    "adapterVersion": "fixture-1",
+    "descriptorDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "mappingDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "requestId": "request-1",
+    "responseStatus": "retrieved",
+    "authenticityEvidenceRefs": []
+  },
+  "derivation": {
+    "parentRefs": [],
+    "transformation": {
+      "state": "unsupported",
+      "reason": "exact imported bytes"
+    },
+    "excerptBoundaries": [],
+    "redactionPolicyRefs": []
+  },
+  "admissionDecisionRef": {
+    "artifactId": "admission",
+    "schemaVersion": "fixture-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

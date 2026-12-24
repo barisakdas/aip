@@ -1,0 +1,519 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:candidate:g1:policy:1",
+  "title": "Proposed G1 policy",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "g1-policy-1"
+    },
+    "policyId": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "personas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "title": {
+            "$ref": "#/$defs/label"
+          },
+          "purpose": {
+            "$ref": "#/$defs/text"
+          },
+          "fills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/actorKind"
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "sources": {
+            "$ref": "#/$defs/idList"
+          },
+          "tools": {
+            "$ref": "#/$defs/idList"
+          },
+          "escalatesTo": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "purpose",
+          "fills",
+          "sources",
+          "tools",
+          "escalatesTo"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "system": {
+            "$ref": "#/$defs/id"
+          },
+          "transport": {
+            "enum": [
+              "mcp",
+              "adapter",
+              "manual"
+            ]
+          },
+          "access": {
+            "const": "read"
+          },
+          "authorityClass": {
+            "enum": [
+              "mandatory-policy",
+              "approved-standard",
+              "reference",
+              "advisory"
+            ]
+          },
+          "mandatoryFor": {
+            "$ref": "#/$defs/idList"
+          }
+        },
+        "required": [
+          "id",
+          "system",
+          "transport",
+          "access",
+          "authorityClass",
+          "mandatoryFor"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "persona": {
+            "$ref": "#/$defs/id"
+          },
+          "dependsOn": {
+            "$ref": "#/$defs/idList"
+          },
+          "subject": {
+            "enum": [
+              "deliverable",
+              "tree"
+            ]
+          },
+          "reviews": {
+            "$ref": "#/$defs/idList"
+          },
+          "requiredChecks": {
+            "$ref": "#/$defs/tierIds"
+          },
+          "gate": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "mode": {
+                "$ref": "#/$defs/tierModes"
+              },
+              "approverRoles": {
+                "$ref": "#/$defs/idList"
+              },
+              "minApprovals": {
+                "$ref": "#/$defs/tierCounts"
+              }
+            },
+            "required": [
+              "id",
+              "mode",
+              "approverRoles",
+              "minApprovals"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "persona",
+          "dependsOn",
+          "subject",
+          "reviews",
+          "requiredChecks",
+          "gate"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 1
+    },
+    "finalGate": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "approverRoles": {
+          "$ref": "#/$defs/idList"
+        },
+        "minApprovals": {
+          "$ref": "#/$defs/tierCounts"
+        }
+      },
+      "required": [
+        "id",
+        "approverRoles",
+        "minApprovals"
+      ],
+      "additionalProperties": false
+    },
+    "risk": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "enum": [
+            "medium",
+            "high"
+          ]
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "tier": {
+                "$ref": "#/$defs/tier"
+              },
+              "paths": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/pathPattern"
+                },
+                "maxItems": 256,
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "id",
+              "tier",
+              "paths"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 256
+        },
+        "overrideRoles": {
+          "$ref": "#/$defs/idList"
+        },
+        "policyOwnerRoles": {
+          "$ref": "#/$defs/idList"
+        }
+      },
+      "required": [
+        "default",
+        "rules",
+        "overrideRoles",
+        "policyOwnerRoles"
+      ],
+      "additionalProperties": false
+    },
+    "protectedPaths": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pathPattern"
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "approvers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "roles": {
+            "$ref": "#/$defs/idList"
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "keyId": {
+                  "$ref": "#/$defs/id"
+                },
+                "algorithm": {
+                  "const": "ed25519"
+                },
+                "publicKey": {
+                  "$ref": "#/$defs/publicKey"
+                }
+              },
+              "required": [
+                "keyId",
+                "algorithm",
+                "publicKey"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 256,
+            "minItems": 1
+          },
+          "platformIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/platformId"
+            },
+            "maxItems": 256,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "roles",
+          "keys",
+          "platformIds"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256
+    },
+    "adapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256
+    },
+    "approvalMaxAgeDays": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 365
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "maxReturns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "claimTtlHours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720
+        },
+        "sequencing": {
+          "enum": [
+            "recorded",
+            "strict"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "policyId",
+    "revision",
+    "personas",
+    "sources",
+    "checks",
+    "stages",
+    "finalGate",
+    "risk",
+    "protectedPaths",
+    "approvers",
+    "adapters"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "actorKind": {
+      "enum": [
+        "human",
+        "agent"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "idList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^(?:(?!\\.{1,2}(?:/|$))[^/\\\\]+)(?:/(?!\\.{1,2}(?:/|$))[^/\\\\]+)*$"
+    },
+    "pathPattern": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[^/\\\\][^\\\\]*$"
+    },
+    "platformId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}$"
+    },
+    "publicKey": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]{43}=$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "tier": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "tierCounts": {
+      "type": "object",
+      "properties": {
+        "low": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "medium": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "high": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        }
+      },
+      "required": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "additionalProperties": false
+    },
+    "tierIds": {
+      "type": "object",
+      "properties": {
+        "low": {
+          "$ref": "#/$defs/idList"
+        },
+        "medium": {
+          "$ref": "#/$defs/idList"
+        },
+        "high": {
+          "$ref": "#/$defs/idList"
+        }
+      },
+      "required": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "additionalProperties": false
+    },
+    "tierModes": {
+      "type": "object",
+      "properties": {
+        "low": {
+          "enum": [
+            "auto",
+            "human"
+          ]
+        },
+        "medium": {
+          "enum": [
+            "auto",
+            "human"
+          ]
+        },
+        "high": {
+          "enum": [
+            "auto",
+            "human"
+          ]
+        }
+      },
+      "required": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

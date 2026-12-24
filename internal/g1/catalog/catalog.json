@@ -1,0 +1,63 @@
+{
+  "status": "Proposed G1 candidate catalog (revision 1); not the Accepted Core catalog",
+  "uriPrefix": "urn:aip:candidate:g1:",
+  "pathsRelativeTo": "protocol/governance/g1/",
+  "artifacts": [
+    {
+      "artifact": "policy",
+      "schemaVersion": "g1-policy-1",
+      "schema": "urn:aip:candidate:g1:policy:1"
+    },
+    {
+      "artifact": "change",
+      "schemaVersion": "g1-change-1",
+      "schema": "urn:aip:candidate:g1:change:1"
+    },
+    {
+      "artifact": "approval",
+      "schemaVersion": "g1-approval-1",
+      "schema": "urn:aip:candidate:g1:approval:1"
+    },
+    {
+      "artifact": "subject",
+      "schemaVersion": "g1-subject-1",
+      "schema": "urn:aip:candidate:g1:subject:1"
+    },
+    {
+      "artifact": "checks",
+      "schemaVersion": "g1-checks-1",
+      "schema": "urn:aip:candidate:g1:checks:1"
+    },
+    {
+      "artifact": "attestations",
+      "schemaVersion": "g1-attestations-1",
+      "schema": "urn:aip:candidate:g1:attestations:1"
+    },
+    {
+      "artifact": "request",
+      "schemaVersion": "g1-request-1",
+      "schema": "urn:aip:candidate:g1:request:1"
+    },
+    {
+      "artifact": "sign-request",
+      "schemaVersion": "g1-sign-request-1",
+      "schema": "urn:aip:candidate:g1:sign-request:1"
+    },
+    {
+      "artifact": "event-request",
+      "schemaVersion": "g1-event-request-1",
+      "schema": "urn:aip:candidate:g1:event-request:1"
+    }
+  ],
+  "resources": {
+    "urn:aip:candidate:g1:approval:1": "schemas/approval.schema.json",
+    "urn:aip:candidate:g1:attestations:1": "schemas/attestations.schema.json",
+    "urn:aip:candidate:g1:change:1": "schemas/change.schema.json",
+    "urn:aip:candidate:g1:checks:1": "schemas/checks.schema.json",
+    "urn:aip:candidate:g1:event-request:1": "schemas/event-request.schema.json",
+    "urn:aip:candidate:g1:policy:1": "schemas/policy.schema.json",
+    "urn:aip:candidate:g1:request:1": "schemas/request.schema.json",
+    "urn:aip:candidate:g1:sign-request:1": "schemas/sign-request.schema.json",
+    "urn:aip:candidate:g1:subject:1": "schemas/subject.schema.json"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "p1-context-snapshot-1",
+  "snapshotId": "snapshot-1",
+  "snapshotVersion": "fixture-1",
+  "createdAt": "2026-11-16T10:00:00Z",
+  "tenantId": "tenant-a",
+  "projectId": "project-a",
+  "taskId": "task-a",
+  "workflowRunId": "workflow-a",
+  "stageId": "po",
+  "recipient": {
+    "userId": "human-a",
+    "principalId": "worker-po",
+    "sessionId": "session-po",
+    "role": "product-owner"
+  },
+  "policySetRef": {
+    "artifactId": "policy-set",
+    "schemaVersion": "fixture-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "contextAdmissionRef": {
+    "artifactId": "admission",
+    "schemaVersion": "fixture-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "sourceDependencies": [
+    {
+      "sourceRecordRef": {
+        "artifactId": "source-record-1",
+        "schemaVersion": "fixture-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "contentDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sourceVersion": {
+        "state": "known",
+        "value": "fixture-1"
+      },
+      "sourceRevision": {
+        "state": "unsupported",
+        "reason": "manual export has no native revision"
+      },
+      "required": true,
+      "readAuthorizationRef": {
+        "artifactId": "read-grant",
+        "schemaVersion": "fixture-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "freshnessPolicyRef": {
+        "artifactId": "freshness",
+        "schemaVersion": "fixture-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ],
+  "projection": {
+    "content": {
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "mediaType": "text/plain",
+      "byteLength": 7,
+      "attachments": []
+    },
+    "classification": {
+      "declaredAuthorityClass": "reference-knowledge",
+      "admittedAuthorityClass": "reference-knowledge",
+      "declaredSensitivity": "internal",
+      "admittedSensitivity": "internal",
+      "compartments": [],
+      "restrictions": [],
+      "classificationDecisionRef": {
+        "artifactId": "classification",
+        "schemaVersion": "fixture-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "policyAdoptionRefs": [],
+      "disclosurePolicyRef": {
+        "artifactId": "disclosure",
+        "schemaVersion": "fixture-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "transformationRef": {
+      "artifactId": "identity-transform",
+      "schemaVersion": "fixture-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "sourceRecordRefs": [
+      {
+        "artifactId": "source-record-1",
+        "schemaVersion": "fixture-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "deliveryAuthorizationRef": {
+      "artifactId": "delivery",
+      "schemaVersion": "fixture-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "validity": {
+    "notBefore": "2026-11-16T10:00:00Z",
+    "expiresAt": "2026-11-16T10:05:00Z",
+    "offlineValidUntil": "2026-11-16T10:05:00Z",
+    "revocationCheckedAt": "2026-11-16T10:00:00Z",
+    "freshnessPolicyRef": {
+      "artifactId": "freshness",
+      "schemaVersion": "fixture-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "invalidationDependencies": {
+    "authorityEpochRef": {
+      "artifactId": "authority-epoch",
+      "schemaVersion": "fixture-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "registryRef": {
+      "artifactId": "registry",
+      "schemaVersion": "fixture-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "mappingRefs": [
+      {
+        "artifactId": "mapping",
+        "schemaVersion": "fixture-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "transferPolicyRef": {
+      "artifactId": "transfer-policy",
+      "schemaVersion": "fixture-1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "sourceAclRefs": [
+      {
+        "artifactId": "acl",
+        "schemaVersion": "fixture-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ]
+  },
+  "auditRef": {
+    "artifactId": "audit",
+    "schemaVersion": "fixture-1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "assignmentScope": {
+    "assignmentId": "assignment-a",
+    "attempt": 1,
+    "workerPrincipalId": "worker-po",
+    "sessionId": "session-po"
+  }
+}

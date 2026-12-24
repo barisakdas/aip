@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "g1-subject-1",
+  "actors": ["github:mehmet"],
+  "baseCommit": "1111111111111111111111111111111111111111",
+  "headCommit": "2222222222222222222222222222222222222222",
+  "headTree": "3333333333333333333333333333333333333333",
+  "contentTree": "4444444444444444444444444444444444444444",
+  "dirty": false,
+  "changedPaths": [
+    {
+      "status": "M",
+      "path": "src/auth/login.go"
+    },
+    {
+      "status": "A",
+      "path": "docs/export.md"
+    }
+  ]
+}

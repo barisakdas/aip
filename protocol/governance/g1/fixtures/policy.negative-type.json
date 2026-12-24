@@ -1,0 +1,410 @@
+{
+  "schemaVersion": "g1-policy-1",
+  "policyId": 7,
+  "revision": 3,
+  "personas": [
+    {
+      "id": "tech-lead",
+      "title": "Tech Lead",
+      "purpose": "Frames the change and owns the final outcome",
+      "fills": [
+        "human"
+      ],
+      "sources": [
+        "jira-delivery"
+      ],
+      "tools": [
+        "repo-read"
+      ],
+      "escalatesTo": "human"
+    },
+    {
+      "id": "architect",
+      "title": "Architect",
+      "purpose": "Impact analysis and design",
+      "fills": [
+        "human",
+        "agent"
+      ],
+      "sources": [
+        "confluence-arch",
+        "jira-delivery"
+      ],
+      "tools": [
+        "repo-read"
+      ],
+      "escalatesTo": "tech-lead"
+    },
+    {
+      "id": "developer",
+      "title": "Developer",
+      "purpose": "Implements the design",
+      "fills": [
+        "human",
+        "agent"
+      ],
+      "sources": [
+        "confluence-arch"
+      ],
+      "tools": [
+        "repo-read",
+        "repo-write"
+      ],
+      "escalatesTo": "tech-lead"
+    },
+    {
+      "id": "qa",
+      "title": "QA Engineer",
+      "purpose": "Verifies behavior against acceptance criteria",
+      "fills": [
+        "human",
+        "agent"
+      ],
+      "sources": [
+        "jira-delivery"
+      ],
+      "tools": [
+        "repo-read",
+        "test-run"
+      ],
+      "escalatesTo": "tech-lead"
+    },
+    {
+      "id": "security",
+      "title": "Security Reviewer",
+      "purpose": "Reviews the change for security impact",
+      "fills": [
+        "human"
+      ],
+      "sources": [
+        "confluence-arch"
+      ],
+      "tools": [
+        "repo-read"
+      ],
+      "escalatesTo": "human"
+    }
+  ],
+  "sources": [
+    {
+      "id": "confluence-arch",
+      "system": "confluence",
+      "transport": "mcp",
+      "access": "read",
+      "authorityClass": "approved-standard",
+      "mandatoryFor": [
+        "architect"
+      ]
+    },
+    {
+      "id": "jira-delivery",
+      "system": "jira",
+      "transport": "mcp",
+      "access": "read",
+      "authorityClass": "reference",
+      "mandatoryFor": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "unit-tests"
+    },
+    {
+      "id": "lint"
+    },
+    {
+      "id": "security-scan"
+    }
+  ],
+  "stages": [
+    {
+      "id": "analysis",
+      "persona": "tech-lead",
+      "dependsOn": [],
+      "subject": "deliverable",
+      "reviews": [],
+      "requiredChecks": {
+        "low": [],
+        "medium": [],
+        "high": []
+      },
+      "gate": {
+        "id": "g-analysis",
+        "mode": {
+          "low": "auto",
+          "medium": "human",
+          "high": "human"
+        },
+        "approverRoles": [
+          "design-authority"
+        ],
+        "minApprovals": {
+          "low": 1,
+          "medium": 1,
+          "high": 2
+        }
+      }
+    },
+    {
+      "id": "design",
+      "persona": "architect",
+      "dependsOn": [
+        "analysis"
+      ],
+      "subject": "deliverable",
+      "reviews": [],
+      "requiredChecks": {
+        "low": [],
+        "medium": [],
+        "high": []
+      },
+      "gate": {
+        "id": "g-design",
+        "mode": {
+          "low": "auto",
+          "medium": "human",
+          "high": "human"
+        },
+        "approverRoles": [
+          "design-authority"
+        ],
+        "minApprovals": {
+          "low": 1,
+          "medium": 1,
+          "high": 2
+        }
+      }
+    },
+    {
+      "id": "develop",
+      "persona": "developer",
+      "dependsOn": [
+        "design"
+      ],
+      "subject": "tree",
+      "reviews": [],
+      "requiredChecks": {
+        "low": [
+          "unit-tests"
+        ],
+        "medium": [
+          "unit-tests",
+          "lint"
+        ],
+        "high": [
+          "unit-tests",
+          "lint"
+        ]
+      },
+      "gate": {
+        "id": "g-develop",
+        "mode": {
+          "low": "auto",
+          "medium": "auto",
+          "high": "human"
+        },
+        "approverRoles": [
+          "change-authority"
+        ],
+        "minApprovals": {
+          "low": 1,
+          "medium": 1,
+          "high": 2
+        }
+      }
+    },
+    {
+      "id": "review",
+      "persona": "architect",
+      "dependsOn": [
+        "develop"
+      ],
+      "subject": "tree",
+      "reviews": [
+        "develop"
+      ],
+      "requiredChecks": {
+        "low": [],
+        "medium": [],
+        "high": []
+      },
+      "gate": {
+        "id": "g-review",
+        "mode": {
+          "low": "auto",
+          "medium": "human",
+          "high": "human"
+        },
+        "approverRoles": [
+          "change-authority"
+        ],
+        "minApprovals": {
+          "low": 1,
+          "medium": 1,
+          "high": 2
+        }
+      }
+    },
+    {
+      "id": "qa",
+      "persona": "qa",
+      "dependsOn": [
+        "review"
+      ],
+      "subject": "tree",
+      "reviews": [
+        "develop"
+      ],
+      "requiredChecks": {
+        "low": [
+          "unit-tests"
+        ],
+        "medium": [
+          "unit-tests"
+        ],
+        "high": [
+          "unit-tests"
+        ]
+      },
+      "gate": {
+        "id": "g-qa",
+        "mode": {
+          "low": "auto",
+          "medium": "human",
+          "high": "human"
+        },
+        "approverRoles": [
+          "change-authority"
+        ],
+        "minApprovals": {
+          "low": 1,
+          "medium": 1,
+          "high": 2
+        }
+      }
+    },
+    {
+      "id": "security",
+      "persona": "security",
+      "dependsOn": [
+        "qa"
+      ],
+      "subject": "tree",
+      "reviews": [
+        "develop"
+      ],
+      "requiredChecks": {
+        "low": [],
+        "medium": [
+          "security-scan"
+        ],
+        "high": [
+          "security-scan"
+        ]
+      },
+      "gate": {
+        "id": "g-security",
+        "mode": {
+          "low": "auto",
+          "medium": "human",
+          "high": "human"
+        },
+        "approverRoles": [
+          "security-authority"
+        ],
+        "minApprovals": {
+          "low": 1,
+          "medium": 1,
+          "high": 2
+        }
+      }
+    }
+  ],
+  "finalGate": {
+    "id": "g-final",
+    "approverRoles": [
+      "change-authority"
+    ],
+    "minApprovals": {
+      "low": 1,
+      "medium": 1,
+      "high": 2
+    }
+  },
+  "risk": {
+    "default": "medium",
+    "rules": [
+      {
+        "id": "auth-code",
+        "tier": "high",
+        "paths": [
+          "src/auth/",
+          "**/migrations/**"
+        ]
+      },
+      {
+        "id": "docs",
+        "tier": "low",
+        "paths": [
+          "docs/"
+        ]
+      }
+    ],
+    "overrideRoles": [
+      "risk-authority"
+    ],
+    "policyOwnerRoles": [
+      "policy-owner"
+    ]
+  },
+  "protectedPaths": [
+    ".ai/standards/",
+    ".github/workflows/"
+  ],
+  "approvers": [
+    {
+      "id": "ayse",
+      "roles": [
+        "design-authority",
+        "change-authority",
+        "risk-authority",
+        "policy-owner"
+      ],
+      "keys": [
+        {
+          "keyId": "k1",
+          "algorithm": "ed25519",
+          "publicKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+        }
+      ],
+      "platformIds": [
+        "github:ayse"
+      ]
+    },
+    {
+      "id": "can",
+      "roles": [
+        "change-authority",
+        "security-authority"
+      ],
+      "keys": [
+        {
+          "keyId": "k1",
+          "algorithm": "ed25519",
+          "publicKey": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB="
+        }
+      ],
+      "platformIds": [
+        "github:can"
+      ]
+    }
+  ],
+  "adapters": [
+    {
+      "path": "AGENTS.md"
+    },
+    {
+      "path": "CLAUDE.md"
+    }
+  ]
+}

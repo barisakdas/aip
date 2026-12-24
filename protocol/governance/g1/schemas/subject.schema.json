@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:candidate:g1:subject:1",
+  "title": "Proposed G1 subject",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "g1-subject-1"
+    },
+    "baseCommit": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "headCommit": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "headTree": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "contentTree": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "dirty": {
+      "type": "boolean"
+    },
+    "changedPaths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "A",
+              "M",
+              "D",
+              "R",
+              "T"
+            ]
+          },
+          "path": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "required": [
+          "status",
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20000
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/platformId"
+      },
+      "minItems": 1,
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "commits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "commit": {
+            "$ref": "#/$defs/gitOid"
+          },
+          "changedPaths": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/changedPath"
+            },
+            "maxItems": 20000
+          }
+        },
+        "required": [
+          "commit",
+          "changedPaths"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "baseCommit",
+    "headCommit",
+    "headTree",
+    "contentTree",
+    "dirty",
+    "changedPaths",
+    "actors",
+    "commits"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "changedPath": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "A",
+            "M",
+            "D",
+            "R",
+            "T"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        }
+      },
+      "required": [
+        "status",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "gitOid": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^(?:(?!\\.{1,2}(?:/|$))[^/\\\\]+)(?:/(?!\\.{1,2}(?:/|$))[^/\\\\]+)*$"
+    },
+    "platformId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}$"
+    }
+  }
+}

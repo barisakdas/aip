@@ -1,0 +1,1172 @@
+{
+  "schemaVersion": "g1-policy-1",
+  "policyId": "acme-governance",
+  "revision": 3,
+  "personas": [
+    {
+      "id": "tech-lead",
+      "title": "Tech Lead",
+      "purpose": "Frames the change and owns the final outcome",
+      "fills": [
+        "human"
+      ],
+      "sources": [
+        "jira-delivery"
+      ],
+      "tools": [
+        "repo-read"
+      ],
+      "escalatesTo": "human"
+    },
+    {
+      "id": "architect",
+      "title": "Architect",
+      "purpose": "Impact analysis and design",
+      "fills": [
+        "human",
+        "agent"
+      ],
+      "sources": [
+        "confluence-arch",
+        "jira-delivery"
+      ],
+      "tools": [
+        "repo-read"
+      ],
+      "escalatesTo": "tech-lead"
+    },
+    {
+      "id": "developer",
+      "title": "Developer",
+      "purpose": "Implements the design",
+      "fills": [
+        "human",
+        "agent"
+      ],
+      "sources": [
+        "confluence-arch"
+      ],
+      "tools": [
+        "repo-read",
+        "repo-write"
+      ],
+      "escalatesTo": "tech-lead"
+    },
+    {
+      "id": "qa",
+      "title": "QA Engineer",
+      "purpose": "Verifies behavior against acceptance criteria",
+      "fills": [
+        "human",
+        "agent"
+      ],
+      "sources": [
+        "jira-delivery"
+      ],
+      "tools": [
+        "repo-read",
+        "test-run"
+      ],
+      "escalatesTo": "tech-lead"
+    },
+    {
+      "id": "security",
+      "title": "Security Reviewer",
+      "purpose": "Reviews the change for security impact",
+      "fills": [
+        "human"
+      ],
+      "sources": [
+        "confluence-arch"
+      ],
+      "tools": [
+        "repo-read"
+      ],
+      "escalatesTo": "human"
+    }
+  ],
+  "sources": [
+    {
+      "id": "confluence-arch",
+      "system": "confluence",
+      "transport": "mcp",
+      "access": "read",
+      "authorityClass": "approved-standard",
+      "mandatoryFor": [
+        "architect"
+      ]
+    },
+    {
+      "id": "jira-delivery",
+      "system": "jira",
+      "transport": "mcp",
+      "access": "read",
+      "authorityClass": "reference",
+      "mandatoryFor": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "c0"
+    },
+    {
+      "id": "c1"
+    },
+    {
+      "id": "c2"
+    },
+    {
+      "id": "c3"
+    },
+    {
+      "id": "c4"
+    },
+    {
+      "id": "c5"
+    },
+    {
+      "id": "c6"
+    },
+    {
+      "id": "c7"
+    },
+    {
+      "id": "c8"
+    },
+    {
+      "id": "c9"
+    },
+    {
+      "id": "c10"
+    },
+    {
+      "id": "c11"
+    },
+    {
+      "id": "c12"
+    },
+    {
+      "id": "c13"
+    },
+    {
+      "id": "c14"
+    },
+    {
+      "id": "c15"
+    },
+    {
+      "id": "c16"
+    },
+    {
+      "id": "c17"
+    },
+    {
+      "id": "c18"
+    },
+    {
+      "id": "c19"
+    },
+    {
+      "id": "c20"
+    },
+    {
+      "id": "c21"
+    },
+    {
+      "id": "c22"
+    },
+    {
+      "id": "c23"
+    },
+    {
+      "id": "c24"
+    },
+    {
+      "id": "c25"
+    },
+    {
+      "id": "c26"
+    },
+    {
+      "id": "c27"
+    },
+    {
+      "id": "c28"
+    },
+    {
+      "id": "c29"
+    },
+    {
+      "id": "c30"
+    },
+    {
+      "id": "c31"
+    },
+    {
+      "id": "c32"
+    },
+    {
+      "id": "c33"
+    },
+    {
+      "id": "c34"
+    },
+    {
+      "id": "c35"
+    },
+    {
+      "id": "c36"
+    },
+    {
+      "id": "c37"
+    },
+    {
+      "id": "c38"
+    },
+    {
+      "id": "c39"
+    },
+    {
+      "id": "c40"
+    },
+    {
+      "id": "c41"
+    },
+    {
+      "id": "c42"
+    },
+    {
+      "id": "c43"
+    },
+    {
+      "id": "c44"
+    },
+    {
+      "id": "c45"
+    },
+    {
+      "id": "c46"
+    },
+    {
+      "id": "c47"
+    },
+    {
+      "id": "c48"
+    },
+    {
+      "id": "c49"
+    },
+    {
+      "id": "c50"
+    },
+    {
+      "id": "c51"
+    },
+    {
+      "id": "c52"
+    },
+    {
+      "id": "c53"
+    },
+    {
+      "id": "c54"
+    },
+    {
+      "id": "c55"
+    },
+    {
+      "id": "c56"
+    },
+    {
+      "id": "c57"
+    },
+    {
+      "id": "c58"
+    },
+    {
+      "id": "c59"
+    },
+    {
+      "id": "c60"
+    },
+    {
+      "id": "c61"
+    },
+    {
+      "id": "c62"
+    },
+    {
+      "id": "c63"
+    },
+    {
+      "id": "c64"
+    },
+    {
+      "id": "c65"
+    },
+    {
+      "id": "c66"
+    },
+    {
+      "id": "c67"
+    },
+    {
+      "id": "c68"
+    },
+    {
+      "id": "c69"
+    },
+    {
+      "id": "c70"
+    },
+    {
+      "id": "c71"
+    },
+    {
+      "id": "c72"
+    },
+    {
+      "id": "c73"
+    },
+    {
+      "id": "c74"
+    },
+    {
+      "id": "c75"
+    },
+    {
+      "id": "c76"
+    },
+    {
+      "id": "c77"
+    },
+    {
+      "id": "c78"
+    },
+    {
+      "id": "c79"
+    },
+    {
+      "id": "c80"
+    },
+    {
+      "id": "c81"
+    },
+    {
+      "id": "c82"
+    },
+    {
+      "id": "c83"
+    },
+    {
+      "id": "c84"
+    },
+    {
+      "id": "c85"
+    },
+    {
+      "id": "c86"
+    },
+    {
+      "id": "c87"
+    },
+    {
+      "id": "c88"
+    },
+    {
+      "id": "c89"
+    },
+    {
+      "id": "c90"
+    },
+    {
+      "id": "c91"
+    },
+    {
+      "id": "c92"
+    },
+    {
+      "id": "c93"
+    },
+    {
+      "id": "c94"
+    },
+    {
+      "id": "c95"
+    },
+    {
+      "id": "c96"
+    },
+    {
+      "id": "c97"
+    },
+    {
+      "id": "c98"
+    },
+    {
+      "id": "c99"
+    },
+    {
+      "id": "c100"
+    },
+    {
+      "id": "c101"
+    },
+    {
+      "id": "c102"
+    },
+    {
+      "id": "c103"
+    },
+    {
+      "id": "c104"
+    },
+    {
+      "id": "c105"
+    },
+    {
+      "id": "c106"
+    },
+    {
+      "id": "c107"
+    },
+    {
+      "id": "c108"
+    },
+    {
+      "id": "c109"
+    },
+    {
+      "id": "c110"
+    },
+    {
+      "id": "c111"
+    },
+    {
+      "id": "c112"
+    },
+    {
+      "id": "c113"
+    },
+    {
+      "id": "c114"
+    },
+    {
+      "id": "c115"
+    },
+    {
+      "id": "c116"
+    },
+    {
+      "id": "c117"
+    },
+    {
+      "id": "c118"
+    },
+    {
+      "id": "c119"
+    },
+    {
+      "id": "c120"
+    },
+    {
+      "id": "c121"
+    },
+    {
+      "id": "c122"
+    },
+    {
+      "id": "c123"
+    },
+    {
+      "id": "c124"
+    },
+    {
+      "id": "c125"
+    },
+    {
+      "id": "c126"
+    },
+    {
+      "id": "c127"
+    },
+    {
+      "id": "c128"
+    },
+    {
+      "id": "c129"
+    },
+    {
+      "id": "c130"
+    },
+    {
+      "id": "c131"
+    },
+    {
+      "id": "c132"
+    },
+    {
+      "id": "c133"
+    },
+    {
+      "id": "c134"
+    },
+    {
+      "id": "c135"
+    },
+    {
+      "id": "c136"
+    },
+    {
+      "id": "c137"
+    },
+    {
+      "id": "c138"
+    },
+    {
+      "id": "c139"
+    },
+    {
+      "id": "c140"
+    },
+    {
+      "id": "c141"
+    },
+    {
+      "id": "c142"
+    },
+    {
+      "id": "c143"
+    },
+    {
+      "id": "c144"
+    },
+    {
+      "id": "c145"
+    },
+    {
+      "id": "c146"
+    },
+    {
+      "id": "c147"
+    },
+    {
+      "id": "c148"
+    },
+    {
+      "id": "c149"
+    },
+    {
+      "id": "c150"
+    },
+    {
+      "id": "c151"
+    },
+    {
+      "id": "c152"
+    },
+    {
+      "id": "c153"
+    },
+    {
+      "id": "c154"
+    },
+    {
+      "id": "c155"
+    },
+    {
+      "id": "c156"
+    },
+    {
+      "id": "c157"
+    },
+    {
+      "id": "c158"
+    },
+    {
+      "id": "c159"
+    },
+    {
+      "id": "c160"
+    },
+    {
+      "id": "c161"
+    },
+    {
+      "id": "c162"
+    },
+    {
+      "id": "c163"
+    },
+    {
+      "id": "c164"
+    },
+    {
+      "id": "c165"
+    },
+    {
+      "id": "c166"
+    },
+    {
+      "id": "c167"
+    },
+    {
+      "id": "c168"
+    },
+    {
+      "id": "c169"
+    },
+    {
+      "id": "c170"
+    },
+    {
+      "id": "c171"
+    },
+    {
+      "id": "c172"
+    },
+    {
+      "id": "c173"
+    },
+    {
+      "id": "c174"
+    },
+    {
+      "id": "c175"
+    },
+    {
+      "id": "c176"
+    },
+    {
+      "id": "c177"
+    },
+    {
+      "id": "c178"
+    },
+    {
+      "id": "c179"
+    },
+    {
+      "id": "c180"
+    },
+    {
+      "id": "c181"
+    },
+    {
+      "id": "c182"
+    },
+    {
+      "id": "c183"
+    },
+    {
+      "id": "c184"
+    },
+    {
+      "id": "c185"
+    },
+    {
+      "id": "c186"
+    },
+    {
+      "id": "c187"
+    },
+    {
+      "id": "c188"
+    },
+    {
+      "id": "c189"
+    },
+    {
+      "id": "c190"
+    },
+    {
+      "id": "c191"
+    },
+    {
+      "id": "c192"
+    },
+    {
+      "id": "c193"
+    },
+    {
+      "id": "c194"
+    },
+    {
+      "id": "c195"
+    },
+    {
+      "id": "c196"
+    },
+    {
+      "id": "c197"
+    },
+    {
+      "id": "c198"
+    },
+    {
+      "id": "c199"
+    },
+    {
+      "id": "c200"
+    },
+    {
+      "id": "c201"
+    },
+    {
+      "id": "c202"
+    },
+    {
+      "id": "c203"
+    },
+    {
+      "id": "c204"
+    },
+    {
+      "id": "c205"
+    },
+    {
+      "id": "c206"
+    },
+    {
+      "id": "c207"
+    },
+    {
+      "id": "c208"
+    },
+    {
+      "id": "c209"
+    },
+    {
+      "id": "c210"
+    },
+    {
+      "id": "c211"
+    },
+    {
+      "id": "c212"
+    },
+    {
+      "id": "c213"
+    },
+    {
+      "id": "c214"
+    },
+    {
+      "id": "c215"
+    },
+    {
+      "id": "c216"
+    },
+    {
+      "id": "c217"
+    },
+    {
+      "id": "c218"
+    },
+    {
+      "id": "c219"
+    },
+    {
+      "id": "c220"
+    },
+    {
+      "id": "c221"
+    },
+    {
+      "id": "c222"
+    },
+    {
+      "id": "c223"
+    },
+    {
+      "id": "c224"
+    },
+    {
+      "id": "c225"
+    },
+    {
+      "id": "c226"
+    },
+    {
+      "id": "c227"
+    },
+    {
+      "id": "c228"
+    },
+    {
+      "id": "c229"
+    },
+    {
+      "id": "c230"
+    },
+    {
+      "id": "c231"
+    },
+    {
+      "id": "c232"
+    },
+    {
+      "id": "c233"
+    },
+    {
+      "id": "c234"
+    },
+    {
+      "id": "c235"
+    },
+    {
+      "id": "c236"
+    },
+    {
+      "id": "c237"
+    },
+    {
+      "id": "c238"
+    },
+    {
+      "id": "c239"
+    },
+    {
+      "id": "c240"
+    },
+    {
+      "id": "c241"
+    },
+    {
+      "id": "c242"
+    },
+    {
+      "id": "c243"
+    },
+    {
+      "id": "c244"
+    },
+    {
+      "id": "c245"
+    },
+    {
+      "id": "c246"
+    },
+    {
+      "id": "c247"
+    },
+    {
+      "id": "c248"
+    },
+    {
+      "id": "c249"
+    },
+    {
+      "id": "c250"
+    },
+    {
+      "id": "c251"
+    },
+    {
+      "id": "c252"
+    },
+    {
+      "id": "c253"
+    },
+    {
+      "id": "c254"
+    },
+    {
+      "id": "c255"
+    },
+    {
+      "id": "c256"
+    }
+  ],
+  "stages": [
+    {
+      "id": "analysis",
+      "persona": "tech-lead",
+      "dependsOn": [],
+      "subject": "deliverable",
+      "reviews": [],
+      "requiredChecks": {
+        "low": [],
+        "medium": [],
+        "high": []
+      },
+      "gate": {
+        "id": "g-analysis",
+        "mode": {
+          "low": "auto",
+          "medium": "human",
+          "high": "human"
+        },
+        "approverRoles": [
+          "design-authority"
+        ],
+        "minApprovals": {
+          "low": 1,
+          "medium": 1,
+          "high": 2
+        }
+      }
+    },
+    {
+      "id": "design",
+      "persona": "architect",
+      "dependsOn": [
+        "analysis"
+      ],
+      "subject": "deliverable",
+      "reviews": [],
+      "requiredChecks": {
+        "low": [],
+        "medium": [],
+        "high": []
+      },
+      "gate": {
+        "id": "g-design",
+        "mode": {
+          "low": "auto",
+          "medium": "human",
+          "high": "human"
+        },
+        "approverRoles": [
+          "design-authority"
+        ],
+        "minApprovals": {
+          "low": 1,
+          "medium": 1,
+          "high": 2
+        }
+      }
+    },
+    {
+      "id": "develop",
+      "persona": "developer",
+      "dependsOn": [
+        "design"
+      ],
+      "subject": "tree",
+      "reviews": [],
+      "requiredChecks": {
+        "low": [
+          "unit-tests"
+        ],
+        "medium": [
+          "unit-tests",
+          "lint"
+        ],
+        "high": [
+          "unit-tests",
+          "lint"
+        ]
+      },
+      "gate": {
+        "id": "g-develop",
+        "mode": {
+          "low": "auto",
+          "medium": "auto",
+          "high": "human"
+        },
+        "approverRoles": [
+          "change-authority"
+        ],
+        "minApprovals": {
+          "low": 1,
+          "medium": 1,
+          "high": 2
+        }
+      }
+    },
+    {
+      "id": "review",
+      "persona": "architect",
+      "dependsOn": [
+        "develop"
+      ],
+      "subject": "tree",
+      "reviews": [
+        "develop"
+      ],
+      "requiredChecks": {
+        "low": [],
+        "medium": [],
+        "high": []
+      },
+      "gate": {
+        "id": "g-review",
+        "mode": {
+          "low": "auto",
+          "medium": "human",
+          "high": "human"
+        },
+        "approverRoles": [
+          "change-authority"
+        ],
+        "minApprovals": {
+          "low": 1,
+          "medium": 1,
+          "high": 2
+        }
+      }
+    },
+    {
+      "id": "qa",
+      "persona": "qa",
+      "dependsOn": [
+        "review"
+      ],
+      "subject": "tree",
+      "reviews": [
+        "develop"
+      ],
+      "requiredChecks": {
+        "low": [
+          "unit-tests"
+        ],
+        "medium": [
+          "unit-tests"
+        ],
+        "high": [
+          "unit-tests"
+        ]
+      },
+      "gate": {
+        "id": "g-qa",
+        "mode": {
+          "low": "auto",
+          "medium": "human",
+          "high": "human"
+        },
+        "approverRoles": [
+          "change-authority"
+        ],
+        "minApprovals": {
+          "low": 1,
+          "medium": 1,
+          "high": 2
+        }
+      }
+    },
+    {
+      "id": "security",
+      "persona": "security",
+      "dependsOn": [
+        "qa"
+      ],
+      "subject": "tree",
+      "reviews": [
+        "develop"
+      ],
+      "requiredChecks": {
+        "low": [],
+        "medium": [
+          "security-scan"
+        ],
+        "high": [
+          "security-scan"
+        ]
+      },
+      "gate": {
+        "id": "g-security",
+        "mode": {
+          "low": "auto",
+          "medium": "human",
+          "high": "human"
+        },
+        "approverRoles": [
+          "security-authority"
+        ],
+        "minApprovals": {
+          "low": 1,
+          "medium": 1,
+          "high": 2
+        }
+      }
+    }
+  ],
+  "finalGate": {
+    "id": "g-final",
+    "approverRoles": [
+      "change-authority"
+    ],
+    "minApprovals": {
+      "low": 1,
+      "medium": 1,
+      "high": 2
+    }
+  },
+  "risk": {
+    "default": "medium",
+    "rules": [
+      {
+        "id": "auth-code",
+        "tier": "high",
+        "paths": [
+          "src/auth/",
+          "**/migrations/**"
+        ]
+      },
+      {
+        "id": "docs",
+        "tier": "low",
+        "paths": [
+          "docs/"
+        ]
+      }
+    ],
+    "overrideRoles": [
+      "risk-authority"
+    ],
+    "policyOwnerRoles": [
+      "policy-owner"
+    ]
+  },
+  "protectedPaths": [
+    ".ai/standards/",
+    ".github/workflows/"
+  ],
+  "approvers": [
+    {
+      "id": "ayse",
+      "roles": [
+        "design-authority",
+        "change-authority",
+        "risk-authority",
+        "policy-owner"
+      ],
+      "keys": [
+        {
+          "keyId": "k1",
+          "algorithm": "ed25519",
+          "publicKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+        }
+      ],
+      "platformIds": [
+        "github:ayse"
+      ]
+    },
+    {
+      "id": "can",
+      "roles": [
+        "change-authority",
+        "security-authority"
+      ],
+      "keys": [
+        {
+          "keyId": "k1",
+          "algorithm": "ed25519",
+          "publicKey": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB="
+        }
+      ],
+      "platformIds": [
+        "github:can"
+      ]
+    }
+  ],
+  "adapters": [
+    {
+      "path": "AGENTS.md"
+    },
+    {
+      "path": "CLAUDE.md"
+    }
+  ]
+}

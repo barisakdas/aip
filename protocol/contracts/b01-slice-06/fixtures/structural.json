@@ -1,0 +1,7447 @@
+{
+  "suite": "B01-S6-structural",
+  "cases": [
+    {
+      "id": "cfg-valid-minimal",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "cfg-valid-canonical-policy",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "canonicalPolicy": [
+          {
+            "kind": "local",
+            "path": ".ai/standards/engineering.md"
+          }
+        ]
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "cfg-valid-scope-zero-width-residual",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "\u200b",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "cfg-missing-schemaVersion",
+      "family": "project-config",
+      "input": {
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "cfg-missing-protocolVersion",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "cfg-missing-profile",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "cfg-missing-scope",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "cfg-missing-requiredChecks",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "cfg-missing-riskPolicy",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "cfg-candidate-schema-token",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "0.1.0-b01.s4",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "cfg-candidate-protocol-token",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "candidate-protocol-b01",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "cfg-rfc-revision-as-protocol",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "1.0.0-draft.6",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "cfg-profile-standard",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "standard",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "enum"
+    },
+    {
+      "id": "cfg-profile-enterprise",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "enterprise",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "enum"
+    },
+    {
+      "id": "cfg-profile-case",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "Lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "enum"
+    },
+    {
+      "id": "cfg-profile-number",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": 1,
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "cfg-required-checks-empty",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "minItems"
+    },
+    {
+      "id": "cfg-required-checks-duplicate",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "a.yaml"
+          },
+          {
+            "kind": "local",
+            "path": "a.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "uniqueItems"
+    },
+    {
+      "id": "cfg-required-checks-issue",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "issue",
+            "url": "https://github.com/org/repo/issues/1"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "cfg-canonical-outside-standards",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "canonicalPolicy": [
+          {
+            "kind": "local",
+            "path": "docs/standards.md"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "cfg-canonical-standards-case",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "canonicalPolicy": [
+          {
+            "kind": "local",
+            "path": ".ai/Standards/engineering.md"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "cfg-canonical-standards-dir-only",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "canonicalPolicy": [
+          {
+            "kind": "local",
+            "path": ".ai/standards"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "cfg-canonical-empty",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "canonicalPolicy": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "minItems"
+    },
+    {
+      "id": "cfg-canonical-null",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "canonicalPolicy": null
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "cfg-risk-policy-outside-standards",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": "policy/risk.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "cfg-risk-policy-issue",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "issue",
+          "url": "https://github.com/org/repo/issues/1"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "cfg-risk-policy-string",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": ".ai/standards/risk-policy.md"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "cfg-declared-risk-removed",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "declaredRisk": "low"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "cfg-scope-number",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": 2026,
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "cfg-scope-bool",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": true,
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "cfg-scope-null",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": null,
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "cfg-scope-empty",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "minLength"
+    },
+    {
+      "id": "cfg-scope-blank",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": " \t\u00a0\u3000 ",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "cfg-key-case",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "SchemaVersion": "aip-project-config-1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "cfg-extensions-empty",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "extensions": {}
+      },
+      "expectedValid": false,
+      "expectedKeyword": "minProperties"
+    },
+    {
+      "id": "cfg-extensions-unregistered",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "extensions": {
+          "com.acme.ci": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "cfg-extensions-test-only-namespace",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "extensions": {
+          "org.example.annotations": {
+            "note": "x"
+          }
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "cfg-extensions-namespace-two-labels",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "extensions": {
+          "acme.ci": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "propertyNames"
+    },
+    {
+      "id": "cfg-extensions-namespace-uppercase",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "extensions": {
+          "Com.acme.ci": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "propertyNames"
+    },
+    {
+      "id": "cfg-extensions-namespace-empty-label",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "extensions": {
+          "com..acme": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "propertyNames"
+    },
+    {
+      "id": "cfg-extensions-null",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "extensions": null
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "cfg-forbidden-effectiveRisk",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "effectiveRisk": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "cfg-forbidden-passed",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "passed": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "cfg-forbidden-status",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "status": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "cfg-forbidden-waiver",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "waiver": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "cfg-forbidden-override",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "override": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "cfg-forbidden-approved",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "approved": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "cfg-forbidden-approvedBy",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "approvedBy": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "cfg-forbidden-trusted",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "trusted": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "cfg-forbidden-verified",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "verified": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "cfg-forbidden-evidence",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "evidence": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "cfg-forbidden-result",
+      "family": "project-config",
+      "input": {
+        "schemaVersion": "aip-project-config-1",
+        "protocolVersion": "aip-core-1",
+        "profile": "lite",
+        "scope": "Payments service and its CLI tooling.",
+        "requiredChecks": [
+          {
+            "kind": "local",
+            "path": "checks/story-acceptance.yaml"
+          }
+        ],
+        "riskPolicy": {
+          "kind": "local",
+          "path": ".ai/standards/risk-policy.md"
+        },
+        "result": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-valid",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-valid-no-dependencies",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-valid-declared-risk",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "declaredRisk": "high"
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-valid-issue-spec-unresolved",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "https://github.com/org/repo/issues/12"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-valid-punycode-host",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "https://xn--bcher-kva.example/issues/1"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-valid-status-done-structural-only",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "done",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-valid-status-cancelled",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "cancelled",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-valid-other-prefix",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "PAY-0042",
+        "status": "new",
+        "dependencies": [
+          "AIP-001",
+          "PAY-001"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-missing-schemaVersion",
+      "family": "story",
+      "input": {
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "story-missing-id",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "story-missing-intent",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "story-missing-scope",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "story-missing-acceptanceCriteria",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "story-missing-requiredVerification",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "story-missing-dependencies",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "story-missing-status",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "story-missing-specifications",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "story-state-instead-of-status",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "state": "new"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "story-state-beside-status",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "state": "new"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-status-unknown",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "closed",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "enum"
+    },
+    {
+      "id": "story-status-case",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "Done",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "enum"
+    },
+    {
+      "id": "story-status-null",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": null,
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "story-candidate-token",
+      "family": "story",
+      "input": {
+        "schemaVersion": "0.1.0-b01.s4",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "story-next-major-token",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-2",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "story-legacy-or-alias-key-title",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "title": "Build the CLI"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-legacy-or-alias-key-risk",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "risk": "low"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-legacy-or-alias-key-verification",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "verification": {
+          "story_acceptance": "required"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-legacy-or-alias-key-depends_on",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "depends_on": [
+          "AIP-001"
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-legacy-or-alias-key-specs",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "specs": [
+          {
+            "kind": "local",
+            "path": "a.md"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-id-lowercase",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "aip-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "story-id-two-digits",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-01",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "story-id-underscore",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP_003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "story-id-suffix",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003-x",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "story-id-newline",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003\n",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "story-id-non-ascii",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "\u00c4IP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "story-id-leading-digit",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "1AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "story-id-space",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": " AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "story-id-too-long",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA-0001",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "maxLength"
+    },
+    {
+      "id": "story-dependency-duplicate",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-001",
+          "AIP-001"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "uniqueItems"
+    },
+    {
+      "id": "story-dependency-bad-id",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "aip-001"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "story-dependency-null",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": null,
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "story-specifications-empty",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "minItems"
+    },
+    {
+      "id": "story-specifications-duplicate",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "a.md"
+          },
+          {
+            "kind": "local",
+            "path": "a.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "uniqueItems"
+    },
+    {
+      "id": "story-path-valid-dot-ai",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": ".ai/specs/login.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-valid-src",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "src/app/README.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-valid-console-stem",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/CONSOLE.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-valid-nested",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "spec/v2/api.yaml"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-valid-max-segment",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-valid-max-total",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-valid-dotfile",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/.keep"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-valid-gitignore",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": ".gitignore"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-parent",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "../secret.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-inner-parent",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/../x.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-absolute",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "/etc/passwd"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-drive",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "C:/x.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-unc",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "//server/share/x.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-backslash",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs\\a.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-percent",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/%2e%2e/x.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-stream",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/a.md:stream"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-trailing-dot",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/a."
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-device",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/CON.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-device-lower",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/con"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-device-com",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "COM1"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-vcs-git",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": ".git/config"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-vcs-git-case",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": ".GIT/config"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-vcs-hg",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "x/.hg/store"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-vcs-svn",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": ".svn"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-empty-segment",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "a//b"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-dot",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "./a.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-trailing-slash",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-fragment",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/a.md#goal"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-non-ascii",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/b\u00fccher.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-space",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/a b.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-segment-too-long",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-newline",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/a.md\n"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-empty",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": ""
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-path-total-too-long",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/a"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "maxLength"
+    },
+    {
+      "id": "story-issue-http",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "http://github.com/org/repo/issues/1"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-issue-userinfo",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "https://user:pw@host/x"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-issue-port",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "https://host:8443/x"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-issue-query",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "https://host/x?a=1"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-issue-fragment",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "https://host/x#c"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-issue-ftp",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "ftp://host/x"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-issue-idn",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "https://b\u00fccher.example/x"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-issue-space",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "https://host/a b"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-issue-scheme-case",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "HTTPS://host/x"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-issue-newline",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "https://host/x\n"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-issue-too-long",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "https://host/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "maxLength"
+    },
+    {
+      "id": "story-reference-snapshot",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/a.md",
+            "snapshot": true
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-issue-reference-snapshot",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "https://github.com/org/repo/issues/1",
+            "snapshot": true
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-reference-trusted",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/a.md",
+            "trusted": true
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-issue-reference-trusted",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "https://github.com/org/repo/issues/1",
+            "trusted": true
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-reference-verified",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/a.md",
+            "verified": true
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-issue-reference-verified",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "https://github.com/org/repo/issues/1",
+            "verified": true
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-reference-approved",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/a.md",
+            "approved": true
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-issue-reference-approved",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "issue",
+            "url": "https://github.com/org/repo/issues/1",
+            "approved": true
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-reference-unknown-kind",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "url",
+            "path": "docs/a.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-reference-string",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          "docs/a.md"
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "story-intent-heading",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Purpose"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "story-intent-heading-case",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "story-criteria-kind",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "story-scope-inline-text",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": "The scope as inline text.",
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "story-verification-candidate-array",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": [
+          {
+            "kind": "local",
+            "path": "v.md"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "story-binding-extra-key",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal",
+          "text": "inline"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-declared-risk-unknown",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "declaredRisk": "critical"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "enum"
+    },
+    {
+      "id": "story-declared-risk-null",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "declaredRisk": null
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "story-extensions-empty",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "extensions": {}
+      },
+      "expectedValid": false,
+      "expectedKeyword": "minProperties"
+    },
+    {
+      "id": "story-extensions-unregistered",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "extensions": {
+          "com.acme.ci": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-extensions-test-only-namespace",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "extensions": {
+          "org.example.annotations": {
+            "note": "x"
+          }
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-extensions-namespace-two-labels",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "extensions": {
+          "acme.ci": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "propertyNames"
+    },
+    {
+      "id": "story-extensions-namespace-uppercase",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "extensions": {
+          "Com.acme.ci": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "propertyNames"
+    },
+    {
+      "id": "story-extensions-namespace-empty-label",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "extensions": {
+          "com..acme": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "propertyNames"
+    },
+    {
+      "id": "story-extensions-null",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "extensions": null
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "story-forbidden-effectiveRisk",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "effectiveRisk": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-forbidden-passed",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "passed": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-forbidden-waiver",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "waiver": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-forbidden-override",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "override": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-forbidden-approved",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "approved": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-forbidden-approvedBy",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "approvedBy": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-forbidden-trusted",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "trusted": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-forbidden-verified",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "verified": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-forbidden-evidence",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "evidence": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-forbidden-result",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "result": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "story-forbidden-closureReceipt",
+      "family": "story",
+      "input": {
+        "schemaVersion": "aip-story-1",
+        "id": "AIP-003",
+        "status": "new",
+        "dependencies": [
+          "AIP-002"
+        ],
+        "specifications": [
+          {
+            "kind": "local",
+            "path": "docs/rfcs/AIP_RFC_v1.0.md"
+          }
+        ],
+        "intent": {
+          "kind": "section",
+          "heading": "Goal"
+        },
+        "scope": {
+          "kind": "section",
+          "heading": "Scope"
+        },
+        "acceptanceCriteria": {
+          "kind": "section-list",
+          "heading": "Acceptance criteria"
+        },
+        "requiredVerification": {
+          "kind": "section",
+          "heading": "Verification requirements"
+        },
+        "closureReceipt": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-valid-local",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "spec-valid-issue-unresolved",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "issue",
+          "url": "https://gitlab.example.com/g/p/-/issues/7"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "spec-missing-schema-version",
+      "family": "specification-reference",
+      "input": {
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "spec-missing-binding",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "spec-binding-array",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": [
+          {
+            "kind": "local",
+            "path": "a.md"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "spec-binding-null",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": null
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "spec-binding-bad-path",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "../a.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "spec-binding-snapshot",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "a.md",
+          "snapshot": true
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "spec-binding-trusted",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "a.md",
+          "trusted": true
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "spec-binding-verified",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "a.md",
+          "verified": true
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "spec-binding-approved",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "a.md",
+          "approved": true
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "spec-id-not-allowed",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "id": "SPEC-001"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-chained-binding",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "bindings": [
+          {
+            "kind": "local",
+            "path": "a.md"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-candidate-token",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "0.1.0-b01.s4",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "spec-extensions-empty",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "extensions": {}
+      },
+      "expectedValid": false,
+      "expectedKeyword": "minProperties"
+    },
+    {
+      "id": "spec-extensions-unregistered",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "extensions": {
+          "com.acme.ci": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-extensions-test-only-namespace",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "extensions": {
+          "org.example.annotations": {
+            "note": "x"
+          }
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-extensions-namespace-two-labels",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "extensions": {
+          "acme.ci": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "propertyNames"
+    },
+    {
+      "id": "spec-extensions-namespace-uppercase",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "extensions": {
+          "Com.acme.ci": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "propertyNames"
+    },
+    {
+      "id": "spec-extensions-namespace-empty-label",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "extensions": {
+          "com..acme": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "propertyNames"
+    },
+    {
+      "id": "spec-extensions-null",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "extensions": null
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "spec-forbidden-effectiveRisk",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "effectiveRisk": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-forbidden-passed",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "passed": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-forbidden-status",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "status": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-forbidden-waiver",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "waiver": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-forbidden-override",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "override": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-forbidden-approved",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "approved": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-forbidden-approvedBy",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "approvedBy": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-forbidden-trusted",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "trusted": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-forbidden-verified",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "verified": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-forbidden-evidence",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "evidence": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "spec-forbidden-result",
+      "family": "specification-reference",
+      "input": {
+        "schemaVersion": "aip-specification-reference-1",
+        "binding": {
+          "kind": "local",
+          "path": "docs/spec/api.md"
+        },
+        "result": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-valid",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "check-valid-not-applicable-gate-inert",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "not-applicable",
+          "rationale": "Docs-only project."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "check-valid-unresolved",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "unresolved",
+          "rationale": "Pending policy."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "check-valid-ci-request-only",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local",
+          "ci"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "check-missing-schemaVersion",
+      "family": "required-check",
+      "input": {
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "check-missing-id",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "check-missing-applicabilityDeclaration",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "check-missing-requestedSources",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "check-missing-policyReference",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "check-missing-policyVersion",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "check-outcome-waived",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "waived",
+          "rationale": "x"
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "enum"
+    },
+    {
+      "id": "check-outcome-passed",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "passed",
+          "rationale": "x"
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "enum"
+    },
+    {
+      "id": "check-rationale-blank",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "   "
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "check-rationale-missing",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable"
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "check-applicability-string",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": "applicable",
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "check-applicability-approvedBy",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance.",
+          "approvedBy": "x"
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-applicability-evidence",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance.",
+          "evidence": "x"
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-applicability-result",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance.",
+          "result": "x"
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-id-cyrillic-lookalike",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "structur\u0435",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "check-id-uppercase",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "Story-Acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "check-id-underscore",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story_acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "check-id-leading-digit",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "1check",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "check-id-trailing-hyphen",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "check-",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "check-id-double-hyphen",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "a--b",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "check-id-newline",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "check\n",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "check-id-too-long",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "maxLength"
+    },
+    {
+      "id": "check-sources-empty",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "minItems"
+    },
+    {
+      "id": "check-sources-unknown",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "github"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "enum"
+    },
+    {
+      "id": "check-sources-case",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "CI"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "enum"
+    },
+    {
+      "id": "check-sources-duplicate",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local",
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "uniqueItems"
+    },
+    {
+      "id": "check-sources-string",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": "local",
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "check-policy-issue",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "issue",
+          "url": "https://github.com/org/repo/issues/1"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "check-policy-bad-path",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": "/etc/policy"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "check-policy-version-number",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": 2
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "check-policy-version-null",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": null
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "check-policy-version-blank",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": " "
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "check-candidate-token",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "0.1.0-b01.s4",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "check-extensions-empty",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "extensions": {}
+      },
+      "expectedValid": false,
+      "expectedKeyword": "minProperties"
+    },
+    {
+      "id": "check-extensions-unregistered",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "extensions": {
+          "com.acme.ci": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-extensions-test-only-namespace",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "extensions": {
+          "org.example.annotations": {
+            "note": "x"
+          }
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-extensions-namespace-two-labels",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "extensions": {
+          "acme.ci": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "propertyNames"
+    },
+    {
+      "id": "check-extensions-namespace-uppercase",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "extensions": {
+          "Com.acme.ci": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "propertyNames"
+    },
+    {
+      "id": "check-extensions-namespace-empty-label",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "extensions": {
+          "com..acme": {}
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "propertyNames"
+    },
+    {
+      "id": "check-extensions-null",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "extensions": null
+      },
+      "expectedValid": false,
+      "expectedKeyword": "type"
+    },
+    {
+      "id": "check-forbidden-effectiveRisk",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "effectiveRisk": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-forbidden-passed",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "passed": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-forbidden-status",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "status": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-forbidden-waiver",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "waiver": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-forbidden-override",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "override": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-forbidden-approved",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "approved": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-forbidden-approvedBy",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "approvedBy": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-forbidden-trusted",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "trusted": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-forbidden-verified",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "verified": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-forbidden-evidence",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "evidence": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "check-forbidden-result",
+      "family": "required-check",
+      "input": {
+        "schemaVersion": "aip-required-check-1",
+        "id": "story-acceptance",
+        "applicabilityDeclaration": {
+          "outcome": "applicable",
+          "rationale": "Every story requires acceptance."
+        },
+        "requestedSources": [
+          "local"
+        ],
+        "policyReference": {
+          "kind": "local",
+          "path": ".ai/standards/checks.md"
+        },
+        "policyVersion": "1",
+        "result": "x"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    }
+  ],
+  "dispatch": [
+    {
+      "id": "dispatch-project-config",
+      "schemaVersion": "aip-project-config-1",
+      "expected": "project-config"
+    },
+    {
+      "id": "dispatch-story",
+      "schemaVersion": "aip-story-1",
+      "expected": "story"
+    },
+    {
+      "id": "dispatch-specification-reference",
+      "schemaVersion": "aip-specification-reference-1",
+      "expected": "specification-reference"
+    },
+    {
+      "id": "dispatch-required-check",
+      "schemaVersion": "aip-required-check-1",
+      "expected": "required-check"
+    },
+    {
+      "id": "dispatch-unsupported-candidate-s4",
+      "schemaVersion": "0.1.0-b01.s4",
+      "expected": "unsupported"
+    },
+    {
+      "id": "dispatch-unsupported-candidate-protocol",
+      "schemaVersion": "candidate-protocol-b01",
+      "expected": "unsupported"
+    },
+    {
+      "id": "dispatch-unsupported-candidate-slice",
+      "schemaVersion": "B01-S4.1",
+      "expected": "unsupported"
+    },
+    {
+      "id": "dispatch-unsupported-candidate-urn",
+      "schemaVersion": "urn:aip:candidate:b01-s4:story",
+      "expected": "unsupported"
+    },
+    {
+      "id": "dispatch-unsupported-schema-urn",
+      "schemaVersion": "urn:aip:schema:story:1",
+      "expected": "unsupported"
+    },
+    {
+      "id": "dispatch-unsupported-protocol-token",
+      "schemaVersion": "aip-core-1",
+      "expected": "unsupported"
+    },
+    {
+      "id": "dispatch-unsupported-next-major",
+      "schemaVersion": "aip-story-2",
+      "expected": "unsupported"
+    },
+    {
+      "id": "dispatch-unsupported-semver",
+      "schemaVersion": "1.0.0",
+      "expected": "unsupported"
+    },
+    {
+      "id": "dispatch-unsupported-case",
+      "schemaVersion": "AIP-STORY-1",
+      "expected": "unsupported"
+    },
+    {
+      "id": "dispatch-unsupported-whitespace",
+      "schemaVersion": "aip-story-1 ",
+      "expected": "unsupported"
+    },
+    {
+      "id": "dispatch-unsupported-cli-contract",
+      "schemaVersion": "ic02-scaffold-1",
+      "expected": "unsupported"
+    },
+    {
+      "id": "dispatch-unsupported-binary",
+      "schemaVersion": "dev-scaffold",
+      "expected": "unsupported"
+    },
+    {
+      "id": "dispatch-unsupported-rfc",
+      "schemaVersion": "1.0.0-draft.6",
+      "expected": "unsupported"
+    },
+    {
+      "id": "dispatch-unsupported-missing",
+      "schemaVersion": null,
+      "expected": "unsupported"
+    },
+    {
+      "id": "dispatch-unsupported-non-string",
+      "schemaVersion": 1,
+      "expected": "unsupported"
+    }
+  ],
+  "note": "Structural expectations only; never authorization, evidence, transition or closure."
+}

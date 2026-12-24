@@ -1,0 +1,27 @@
+--- a/scannerc.go	2026-10-25 23:05:02.126590600 +0300
++++ b/scannerc.go	2026-10-25 23:05:27.719406100 +0300
+@@ -2402,8 +2402,22 @@
+ 
+ 		// Check for a tab character messing the indentation.
+ 		if (*indent == 0 || parser.mark.column < *indent) && is_tab(parser.buffer, parser.buffer_pos) {
+-			return yaml_parser_set_scanner_error(parser, "while scanning a block scalar",
+-				start_mark, "found a tab character where an indentation space is expected")
++			// [AIP patch, cf. yaml/go-yaml#383] While the indentation is still being
++			// detected, a tab that sits exactly at the column this line would set as
++			// the indentation is the first content character of the first non-empty
++			// line, not indentation (YAML 1.2 8.1.1.1). Every other case still fails.
++			auto_indent := max_indent
++			if auto_indent < parser.indent+1 {
++				auto_indent = parser.indent + 1
++			}
++			if auto_indent < 1 {
++				auto_indent = 1
++			}
++			if *indent != 0 || parser.mark.column != auto_indent {
++				return yaml_parser_set_scanner_error(parser, "while scanning a block scalar",
++					start_mark, "found a tab character where an indentation space is expected")
++			}
++			break
+ 		}
+ 
+ 		// Have we found a non-empty line?

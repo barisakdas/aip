@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:schema:handoff:1",
+  "$comment": "IC-10 Proposed: handoff record. Resume revalidates; the narrative never overrides repository state (ADR-022).",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "aip-handoff-1"
+    },
+    "storyId": {
+      "$ref": "urn:aip:schema:common:1#/$defs/storyId"
+    },
+    "createdAt": {
+      "type": "string",
+      "maxLength": 30,
+      "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$(?![\\s\\S])"
+    },
+    "claimReference": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$(?![\\s\\S])"
+    },
+    "policyRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "activeScope": {
+      "$ref": "urn:aip:schema:common:1#/$defs/text"
+    },
+    "verifiedRevision": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "commit": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "commit"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "absent": {
+              "type": "boolean",
+              "const": true
+            },
+            "reason": {
+              "$ref": "urn:aip:schema:common:1#/$defs/text"
+            }
+          },
+          "required": [
+            "absent",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "$ref": "urn:aip:schema:common:1#/$defs/text"
+          },
+          "responsibleParty": {
+            "$ref": "urn:aip:schema:common:1#/$defs/text"
+          }
+        },
+        "required": [
+          "description",
+          "responsibleParty"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 32
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:aip:schema:common:1#/$defs/storyId"
+      },
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "verificationReferences": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$(?![\\s\\S])"
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "nextSafeAction": {
+      "$ref": "urn:aip:schema:common:1#/$defs/text"
+    },
+    "resumeChecks": {
+      "type": "array",
+      "const": [
+        "artifacts",
+        "subject-revision",
+        "policy",
+        "claim"
+      ]
+    },
+    "narrative": {
+      "type": "object",
+      "properties": {
+        "completed": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:aip:schema:common:1#/$defs/text"
+          },
+          "maxItems": 32
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:aip:schema:common:1#/$defs/text"
+          },
+          "maxItems": 32
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:aip:schema:common:1#/$defs/text"
+          },
+          "maxItems": 32
+        },
+        "unverifiedClaims": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:aip:schema:common:1#/$defs/text"
+          },
+          "maxItems": 32
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "storyId",
+    "createdAt",
+    "policyRevision",
+    "activeScope",
+    "verifiedRevision",
+    "blockers",
+    "dependencies",
+    "verificationReferences",
+    "nextSafeAction",
+    "resumeChecks"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "resumeChecks": {
+            "contains": {
+              "const": "claim"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "claimReference"
+        ]
+      }
+    }
+  ]
+}

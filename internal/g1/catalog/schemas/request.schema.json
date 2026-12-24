@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:candidate:g1:request:1",
+  "title": "Proposed G1 request",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "g1-request-1"
+    },
+    "phase": {
+      "enum": [
+        "design",
+        "merge"
+      ]
+    },
+    "now": {
+      "$ref": "#/$defs/time"
+    },
+    "policy": {
+      "$ref": "#/$defs/fsPath"
+    },
+    "policyPath": {
+      "$ref": "#/$defs/path"
+    },
+    "repoRoot": {
+      "$ref": "#/$defs/fsPath"
+    },
+    "change": {
+      "$ref": "#/$defs/fsPath"
+    },
+    "subject": {
+      "$ref": "#/$defs/fsPath"
+    },
+    "checks": {
+      "$ref": "#/$defs/fsPath"
+    },
+    "attestations": {
+      "$ref": "#/$defs/fsPath"
+    },
+    "parentPolicies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fsPath"
+      },
+      "maxItems": 8,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "phase",
+    "now",
+    "policy",
+    "repoRoot",
+    "change"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "merge"
+          }
+        },
+        "required": [
+          "phase"
+        ]
+      },
+      "then": {
+        "required": [
+          "subject",
+          "checks",
+          "policyPath"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "design"
+          }
+        },
+        "required": [
+          "phase"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subject": false,
+          "checks": false
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "fsPath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^[^\\u0000]+$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^(?:(?!\\.{1,2}(?:/|$))[^/\\\\]+)(?:/(?!\\.{1,2}(?:/|$))[^/\\\\]+)*$"
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{4}-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|[0-9]{4}-02-(?:0[1-9]|1[0-9]|2[0-8])|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?Z$"
+    }
+  }
+}

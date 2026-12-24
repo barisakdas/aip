@@ -1,0 +1,2643 @@
+{
+  "base": {
+    "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/base/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+    "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/base/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+    "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/base/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+    "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/base/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+    "head/.ai/changes/chg-0042/change.json": "fixtures/base/.ai__changes__chg-0042__change.json",
+    "head/.ai/changes/chg-0042/change.yaml": null,
+    "head/.github/copilot-instructions.md": "fixtures/base/.github__copilot-instructions.md",
+    "request.json": "fixtures/base/request.json",
+    "subject.json": "fixtures/base/subject.json",
+    "trusted/policy.json": "fixtures/base/trusted__policy.json"
+  },
+  "cases": [
+    {
+      "exit": 0,
+      "files": null,
+      "name": "agent-contribution",
+      "result": "pass",
+      "subjects": {
+        "g-analysis": "5cffcaea60070d4625085dd3bbd124a0334910ec1a76597c19f5e56581b4aa4d",
+        "g-design": "ab6935383898a8f34d61b1d89af6d452ca324d22e97d9b653a8677b3c637ef02",
+        "g-final": "3c64f5d6f7c2dcbcf9652a38c8ed455363b80e931220f5384107e72cf12972e2",
+        "g-review": "4be9c1513a4ab1ae05101290a145d25613bcfae136cd336eb56fc060c6f0b4ec"
+      }
+    },
+    {
+      "exit": 0,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/human-contribution/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/human-contribution/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/human-contribution/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/human-contribution/.ai__changes__chg-0042__change.json"
+      },
+      "name": "human-contribution",
+      "result": "pass",
+      "subjects": {
+        "g-analysis": "ce8d632c16e56dbe7483d80898dd4b8a7d10a484b47cb7eaac7f0cbbf11492a7",
+        "g-design": "816af9f98b42a50b5fef1f48b30b63a06d33e9b7efac58ad98974ef258f65f41",
+        "g-final": "3c64f5d6f7c2dcbcf9652a38c8ed455363b80e931220f5384107e72cf12972e2",
+        "g-review": "0198eae0cde05979bf94ce77ea7acc3510db51a1d6302a1495d9df1b5091a62c"
+      }
+    },
+    {
+      "exit": 4,
+      "files": {
+        "request.json": "fixtures/unknown-version/request.json"
+      },
+      "findings": [
+        {
+          "code": "SCHEMA-VERSION-UNSUPPORTED"
+        }
+      ],
+      "name": "unknown-version",
+      "result": "blocked"
+    },
+    {
+      "exit": 4,
+      "files": {
+        "request.json": "fixtures/invalid-schema/request.json"
+      },
+      "findings": [
+        {
+          "code": "SCHEMA-INVALID"
+        }
+      ],
+      "name": "invalid-schema",
+      "result": "blocked"
+    },
+    {
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": null
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "missing-approval",
+      "result": "blocked"
+    },
+    {
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/invalid-signature/.ai__changes__chg-0042__approvals__g-final-approver-one.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "invalid-signature",
+      "notices": [
+        {
+          "code": "AUTH-BAD-SIGNATURE",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/different-change-approval/.ai__changes__chg-0042__approvals__g-final-approver-one.json"
+      },
+      "findings": [
+        {
+          "code": "APR-ENTRY-INVALID"
+        }
+      ],
+      "name": "different-change-approval",
+      "result": "blocked"
+    },
+    {
+      "exit": 4,
+      "files": {
+        "subject.json": "fixtures/contributor-self-approval/subject.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "contributor-self-approval",
+      "notices": [
+        {
+          "code": "SOD-APPROVER-IS-AUTHOR",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "exit": 4,
+      "files": {
+        "subject.json": "fixtures/stale-approval/subject.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "stale-approval",
+      "notices": [
+        {
+          "code": "AUTH-STALE-SUBJECT",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "exit": 4,
+      "files": {
+        "checks.json": "fixtures/failed-required-check/checks.json"
+      },
+      "findings": [
+        {
+          "code": "CHK-NOT-PASSED"
+        }
+      ],
+      "name": "failed-required-check",
+      "result": "blocked"
+    },
+    {
+      "exit": 4,
+      "files": {
+        "checks.json": "fixtures/missing-required-check/checks.json"
+      },
+      "findings": [
+        {
+          "code": "CHK-MISSING"
+        }
+      ],
+      "name": "missing-required-check",
+      "result": "blocked"
+    },
+    {
+      "exit": 4,
+      "files": {
+        "checks.json": "fixtures/stale-required-check/checks.json"
+      },
+      "findings": [
+        {
+          "code": "CHK-STALE"
+        }
+      ],
+      "name": "stale-required-check",
+      "result": "blocked"
+    },
+    {
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/invalid-transition-history/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-EVENT-INVALID",
+          "detail": "prev"
+        }
+      ],
+      "name": "invalid-transition-history",
+      "result": "blocked"
+    },
+    {
+      "exit": 4,
+      "files": {
+        "request.json": "fixtures/weakened-parent-policy/request.json",
+        "trusted/parent.json": "fixtures/weakened-parent-policy/trusted__parent.json"
+      },
+      "findings": [
+        {
+          "code": "POL-LAYER-WEAKENED"
+        }
+      ],
+      "name": "weakened-parent-policy",
+      "result": "blocked"
+    },
+    {
+      "exit": 0,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-two.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__approvals__g-design-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/strict-quorum-early/.github__copilot-instructions.md",
+        "subject.json": "fixtures/strict-quorum-early/subject.json",
+        "trusted/policy.json": "fixtures/strict-quorum-early/trusted__policy.json"
+      },
+      "name": "strict-quorum-early",
+      "result": "pass",
+      "subjects": {
+        "g-analysis": "5cffcaea60070d4625085dd3bbd124a0334910ec1a76597c19f5e56581b4aa4d",
+        "g-design": "ab6935383898a8f34d61b1d89af6d452ca324d22e97d9b653a8677b3c637ef02",
+        "g-final": "3c513f138e4bdb5de97847edf57c2fa91cb6274fb87bc92208f33ee9119520c7",
+        "g-review": "4be9c1513a4ab1ae05101290a145d25613bcfae136cd336eb56fc060c6f0b4ec"
+      }
+    },
+    {
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-two.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__approvals__g-design-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/strict-quorum-early/.github__copilot-instructions.md",
+        "subject.json": "fixtures/strict-quorum-late/subject.json",
+        "trusted/policy.json": "fixtures/strict-quorum-early/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-ORDER-CODE-BEFORE-DESIGN",
+          "stage": "design"
+        }
+      ],
+      "name": "strict-quorum-late",
+      "result": "blocked"
+    },
+    {
+      "exit": 4,
+      "files": {
+        "attestations.json": "fixtures/strict-attested-order-unproven/attestations.json",
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/strict-quorum-early/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/strict-quorum-early/.github__copilot-instructions.md",
+        "request.json": "fixtures/strict-attested-order-unproven/request.json",
+        "subject.json": "fixtures/strict-attested-order-unproven/subject.json",
+        "trusted/policy.json": "fixtures/strict-quorum-early/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-ORDER-CODE-BEFORE-DESIGN",
+          "stage": "design"
+        }
+      ],
+      "name": "strict-attested-order-unproven",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.1, §5 step 7: the change record has no entry for the qa stage.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/stage-entry-missing/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "STG-MISSING",
+          "stage": "qa"
+        }
+      ],
+      "name": "stage-entry-missing",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.1, §5 step 7: the qa deliverable file is absent from the change directory.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/qa.md": null
+      },
+      "findings": [
+        {
+          "code": "STG-DELIVERABLE-MISSING",
+          "stage": "qa"
+        }
+      ],
+      "name": "deliverable-file-missing",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.3, §6: the final approval is signed by a key k9 that only the head copy of the policy lists.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/approval-unknown-key/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/standards/aip-governance.yaml": "fixtures/approval-unknown-key/.ai__standards__aip-governance.yaml"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "approval-unknown-key",
+      "notices": [
+        {
+          "code": "AUTH-UNKNOWN-KEY",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "description": "§6 (small-order key refusal, proposal): the trusted policy lists the identity encoding as approver-three's key and the only final approval is forged under it (R = identity, S = 0).",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/approval-small-order-key/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/approval-small-order-key/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-three.json": "fixtures/approval-small-order-key/.ai__changes__chg-0042__approvals__g-final-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/approval-small-order-key/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/approval-small-order-key/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/approval-small-order-key/.github__copilot-instructions.md",
+        "subject.json": "fixtures/approval-small-order-key/subject.json",
+        "trusted/policy.json": "fixtures/approval-small-order-key/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "approval-small-order-key",
+      "notices": [
+        {
+          "code": "AUTH-MALFORMED-KEY",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "description": "§10.5, §3, §5 step 7: design.md is edited after the approvals; the record keeps the old digest.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/design.md": "fixtures/deliverable-edited-after-approval/.ai__changes__chg-0042__design.md"
+      },
+      "findings": [
+        {
+          "code": "STG-DIGEST-MISMATCH",
+          "stage": "design"
+        },
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-design"
+        },
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-review"
+        },
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "deliverable-edited-after-approval",
+      "notices": [
+        {
+          "code": "AUTH-STALE-SUBJECT",
+          "gateId": "g-design"
+        },
+        {
+          "code": "AUTH-STALE-SUBJECT",
+          "gateId": "g-review"
+        },
+        {
+          "code": "AUTH-STALE-SUBJECT",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "GATE-APPROVALS-MISSING",
+        "STG-DEPENDENCY-BLOCKED"
+      ],
+      "description": "§10.5, §3: design.md is edited after the approvals and the record and submit event carry the new digest.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/deliverable-edited-record-updated/.ai__changes__chg-0042__change.json",
+        "head/.ai/changes/chg-0042/design.md": "fixtures/deliverable-edited-record-updated/.ai__changes__chg-0042__design.md"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-design"
+        },
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-review"
+        },
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "deliverable-edited-record-updated",
+      "notices": [
+        {
+          "code": "AUTH-STALE-SUBJECT",
+          "gateId": "g-design"
+        },
+        {
+          "code": "AUTH-STALE-SUBJECT",
+          "gateId": "g-review"
+        },
+        {
+          "code": "AUTH-STALE-SUBJECT",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "description": "§10.6, §6: the only final approval is an attestation for change chg-0099.",
+      "exit": 4,
+      "files": {
+        "attestations.json": "fixtures/attested-approval-other-change/attestations.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": null,
+        "request.json": "fixtures/attested-approval-other-change/request.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "attested-approval-other-change",
+      "notices": [
+        {
+          "code": "AUTH-WRONG-CHANGE",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "description": "§10.6, §2.3: the signed design approval is copied to the analysis gate by editing gateId.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/signed-approval-moved-gate/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-analysis"
+        }
+      ],
+      "name": "signed-approval-moved-gate",
+      "notices": [
+        {
+          "code": "AUTH-BAD-SIGNATURE",
+          "gateId": "g-analysis"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "codes": [],
+      "description": "§6 (attested source): positive control: the final approval comes only from a CI attestation.",
+      "exit": 0,
+      "files": {
+        "attestations.json": "fixtures/attested-final-approval/attestations.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": null,
+        "request.json": "fixtures/attested-final-approval/request.json"
+      },
+      "name": "attested-final-approval",
+      "result": "pass"
+    },
+    {
+      "codes": [],
+      "description": "§2.4, §6: positive control: the attestation platform id differs from the policy only in case.",
+      "exit": 0,
+      "files": {
+        "attestations.json": "fixtures/attested-platform-id-case/attestations.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": null,
+        "request.json": "fixtures/attested-platform-id-case/request.json"
+      },
+      "name": "attested-platform-id-case",
+      "result": "pass"
+    },
+    {
+      "description": "§10.7, §6: the security stage was produced by approver-one, who approves the final gate.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/approver-is-producer/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "approver-is-producer",
+      "notices": [
+        {
+          "code": "SOD-APPROVER-IS-PRODUCER",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "description": "§10.7, §2.7, §5 step 7: the develop author also produces the review stage that reviews develop.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/reviewer-is-author/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "SOD-REVIEWER-IS-AUTHOR",
+          "stage": "review"
+        }
+      ],
+      "name": "reviewer-is-author",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.8, §4 steps 1-4: declaredRisk low on a change that touches src/auth/.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/declared-low-on-high-path/.ai__changes__chg-0042__change.json",
+        "subject.json": "fixtures/declared-low-on-high-path/subject.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-develop"
+        },
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "gates": [
+        {
+          "gateId": "g-develop",
+          "mode": "human"
+        }
+      ],
+      "name": "declared-low-on-high-path",
+      "result": "blocked",
+      "tier": "high"
+    },
+    {
+      "description": "§10.9, §4 step 5: a low override on a change with a path that a high rule matches.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/override-against-rule/.ai__changes__chg-0042__change.json",
+        "subject.json": "fixtures/override-against-rule/subject.json"
+      },
+      "findings": [
+        {
+          "code": "RISK-OVERRIDE-REFUSED"
+        }
+      ],
+      "name": "override-against-rule",
+      "result": "blocked",
+      "tier": "high"
+    },
+    {
+      "description": "§10.9, §4 step 5: a low override with no risk-override approval.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/override-without-approval/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "RISK-OVERRIDE-UNAUTHORIZED"
+        }
+      ],
+      "name": "override-without-approval",
+      "result": "blocked",
+      "tier": "medium"
+    },
+    {
+      "description": "§10.25, §4 step 0: a code file under the change directory matches the high auth rule.",
+      "exit": 4,
+      "files": {
+        "subject.json": "fixtures/code-file-in-change-directory/subject.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-develop"
+        }
+      ],
+      "gates": [
+        {
+          "gateId": "g-develop",
+          "mode": "human"
+        }
+      ],
+      "name": "code-file-in-change-directory",
+      "result": "blocked",
+      "tier": "high"
+    },
+    {
+      "description": "§10.26, §4 step 0: the pull request also adds a file under another change directory.",
+      "exit": 4,
+      "files": {
+        "subject.json": "fixtures/foreign-change-record/subject.json"
+      },
+      "findings": [
+        {
+          "code": "CHG-FOREIGN-RECORD"
+        }
+      ],
+      "name": "foreign-change-record",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.10, §2.4, §5 step 7: the required unit-tests check is skipped while every approval is present.",
+      "exit": 4,
+      "files": {
+        "checks.json": "fixtures/required-check-skipped/checks.json"
+      },
+      "findings": [
+        {
+          "code": "CHK-NOT-PASSED",
+          "stage": "develop"
+        }
+      ],
+      "name": "required-check-skipped",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.10, §2.4, §5 step 7: the required unit-tests check is not_run while every approval is present.",
+      "exit": 4,
+      "files": {
+        "checks.json": "fixtures/required-check-not-run/checks.json"
+      },
+      "findings": [
+        {
+          "code": "CHK-NOT-PASSED",
+          "stage": "develop"
+        }
+      ],
+      "name": "required-check-not-run",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.10, §2.4, §5 step 7: the required unit-tests check is unknown while every approval is present.",
+      "exit": 4,
+      "files": {
+        "checks.json": "fixtures/required-check-unknown/checks.json"
+      },
+      "findings": [
+        {
+          "code": "CHK-NOT-PASSED",
+          "stage": "develop"
+        }
+      ],
+      "name": "required-check-unknown",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.13, §5 step 3: the change record pins the digest of an older policy.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/policy-pin-digest-stale/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "CHG-POLICY-STALE"
+        }
+      ],
+      "name": "policy-pin-digest-stale",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.13, §5 step 3: the change record pins another policy revision.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/policy-pin-revision-stale/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "CHG-POLICY-STALE"
+        }
+      ],
+      "name": "policy-pin-revision-stale",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.14, §5 step 6: decision d1 is an open blocking question.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/blocking-question-open/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "DEC-BLOCKING-OPEN"
+        }
+      ],
+      "name": "blocking-question-open",
+      "result": "blocked"
+    },
+    {
+      "description": "§5 step 6: assumption d2 is rejected.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/assumption-rejected/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "DEC-ASSUMPTION-REJECTED"
+        }
+      ],
+      "name": "assumption-rejected",
+      "result": "blocked"
+    },
+    {
+      "description": "§5 step 6: assumption d2 is still open in merge phase.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/assumption-open-at-merge/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "DEC-ASSUMPTION-OPEN"
+        }
+      ],
+      "name": "assumption-open-at-merge",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.16, §5 step 7: the develop stage cites jira-work-items, outside the developer persona sources.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/source-not-allowed/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "SRC-NOT-ALLOWED",
+          "stage": "develop"
+        }
+      ],
+      "name": "source-not-allowed",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.16, §5 step 7: the design stage does not cite the source mandatory for the architect persona.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/mandatory-source-missing/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "SRC-MANDATORY-MISSING",
+          "stage": "design"
+        }
+      ],
+      "name": "mandatory-source-missing",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.17, §6 (now < expiresAt): now equals the approvals expiresAt.",
+      "exit": 4,
+      "files": {
+        "request.json": "fixtures/approval-expired/request.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "approval-expired",
+      "notices": [
+        {
+          "code": "AUTH-EXPIRED",
+          "gateId": "g-analysis"
+        },
+        {
+          "code": "AUTH-EXPIRED",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "description": "§10.17, §6 (issuedAt <= now): now is one second before the approvals issuedAt.",
+      "exit": 4,
+      "files": {
+        "request.json": "fixtures/approval-not-yet-valid/request.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "approval-not-yet-valid",
+      "notices": [
+        {
+          "code": "AUTH-NOT-YET-VALID",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "codes": [],
+      "description": "§6 (now < expiresAt): positive boundary: now is one second before expiresAt.",
+      "exit": 0,
+      "files": {
+        "request.json": "fixtures/approval-valid-last-second/request.json"
+      },
+      "name": "approval-valid-last-second",
+      "result": "pass"
+    },
+    {
+      "codes": [],
+      "description": "§6 (issuedAt <= now): positive boundary: now equals issuedAt.",
+      "exit": 0,
+      "files": {
+        "request.json": "fixtures/approval-valid-at-issue/request.json"
+      },
+      "name": "approval-valid-at-issue",
+      "result": "pass"
+    },
+    {
+      "description": "§10.18, §2.1 floor 2: the final gate needs zero approvals at low risk.",
+      "exit": 4,
+      "files": {
+        "trusted/policy.json": "fixtures/floor-final-gate-optional/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "POL-FLOOR-*"
+        }
+      ],
+      "gates": [],
+      "name": "floor-final-gate-optional",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.18, §2.1 floor 7: the design gate needs fewer approvals at high than at medium.",
+      "exit": 4,
+      "files": {
+        "trusted/policy.json": "fixtures/floor-approvals-decrease/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "POL-FLOOR-*"
+        }
+      ],
+      "name": "floor-approvals-decrease",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.18, §2.1 floor 7: the design gate is human at medium and auto at high.",
+      "exit": 4,
+      "files": {
+        "trusted/policy.json": "fixtures/floor-human-to-auto/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "POL-FLOOR-*"
+        }
+      ],
+      "name": "floor-human-to-auto",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.29, §2.1 floor 8: approver-two carries the public key of approver-one.",
+      "exit": 4,
+      "files": {
+        "trusted/policy.json": "fixtures/floor-duplicate-key/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "POL-FLOOR-DUPLICATE-KEY"
+        }
+      ],
+      "name": "floor-duplicate-key",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.29, §2.1 floor 8: approver-two has an empty platformIds list.",
+      "exit": 4,
+      "files": {
+        "trusted/policy.json": "fixtures/floor-no-platform-id/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "POL-FLOOR-NO-PLATFORM-ID"
+        }
+      ],
+      "name": "floor-no-platform-id",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.19, §5 step 4: the subject reports a dirty checkout.",
+      "exit": 4,
+      "files": {
+        "subject.json": "fixtures/subject-dirty/subject.json"
+      },
+      "findings": [
+        {
+          "code": "SUBJ-DIRTY"
+        }
+      ],
+      "name": "subject-dirty",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.20, §5 step 9: the Copilot adapter names a digest other than the trusted policy digest.",
+      "exit": 4,
+      "files": {
+        "head/.github/copilot-instructions.md": "fixtures/adapter-digest-stale/.github__copilot-instructions.md"
+      },
+      "findings": [
+        {
+          "code": "ADP-STALE"
+        }
+      ],
+      "name": "adapter-digest-stale",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "SCHEMA-INVALID"
+      ],
+      "description": "§10.21, §5 step 1: the change record has an unknown field and the subject is dirty.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/schema-invalid-stops-evaluation/.ai__changes__chg-0042__change.json",
+        "subject.json": "fixtures/schema-invalid-stops-evaluation/subject.json"
+      },
+      "findings": [
+        {
+          "code": "SCHEMA-INVALID"
+        }
+      ],
+      "name": "schema-invalid-stops-evaluation",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "APR-ENTRY-INVALID"
+      ],
+      "description": "§10.23, §2.3: approvals/ holds payload.sh.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/payload.sh": "fixtures/approvals-script-entry/.ai__changes__chg-0042__approvals__payload.sh"
+      },
+      "findings": [
+        {
+          "code": "APR-ENTRY-INVALID",
+          "ref": "approvals/payload.sh"
+        }
+      ],
+      "name": "approvals-script-entry",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "APR-ENTRY-INVALID"
+      ],
+      "description": "§10.24, §2.3: approvals/ holds a subdirectory with an approval in it.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/nested/g-final-approver-one.json": "fixtures/approvals-subdirectory/.ai__changes__chg-0042__approvals__nested__g-final-approver-one.json"
+      },
+      "findings": [
+        {
+          "code": "APR-ENTRY-INVALID",
+          "ref": "approvals/nested"
+        }
+      ],
+      "name": "approvals-subdirectory",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "APR-ENTRY-INVALID"
+      ],
+      "description": "§10.24, §2.3 (at most 4,096 bytes): the final approval is padded with JSON whitespace to 4,097 bytes.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/approvals-oversized/.ai__changes__chg-0042__approvals__g-final-approver-one.json"
+      },
+      "findings": [
+        {
+          "code": "APR-ENTRY-INVALID",
+          "ref": "approvals/g-final-approver-one.json"
+        }
+      ],
+      "name": "approvals-oversized",
+      "result": "blocked"
+    },
+    {
+      "codes": [],
+      "description": "§2.3 (at most 4,096 bytes): positive boundary: the final approval is padded to exactly 4,096 bytes.",
+      "exit": 0,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/approvals-size-limit-exact/.ai__changes__chg-0042__approvals__g-final-approver-one.json"
+      },
+      "name": "approvals-size-limit-exact",
+      "result": "pass"
+    },
+    {
+      "codes": [
+        "APR-ENTRY-INVALID"
+      ],
+      "description": "§10.24, §2.3: approvals/broken.json is not JSON.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/broken.json": "fixtures/approvals-malformed-json/.ai__changes__chg-0042__approvals__broken.json"
+      },
+      "findings": [
+        {
+          "code": "APR-ENTRY-INVALID",
+          "ref": "approvals/broken.json"
+        }
+      ],
+      "name": "approvals-malformed-json",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "APR-ENTRY-INVALID"
+      ],
+      "description": "§10.24, §2: the final approval carries an unknown field.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/approvals-schema-invalid/.ai__changes__chg-0042__approvals__g-final-approver-one.json"
+      },
+      "findings": [
+        {
+          "code": "APR-ENTRY-INVALID",
+          "ref": "approvals/g-final-approver-one.json"
+        }
+      ],
+      "name": "approvals-schema-invalid",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "APR-ENTRY-INVALID"
+      ],
+      "description": "§10.24, §2 (duplicate keys rejected): the final approval repeats the decision key.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/approvals-duplicate-key/.ai__changes__chg-0042__approvals__g-final-approver-one.json"
+      },
+      "findings": [
+        {
+          "code": "APR-ENTRY-INVALID",
+          "ref": "approvals/g-final-approver-one.json"
+        }
+      ],
+      "name": "approvals-duplicate-key",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "APR-ENTRY-INVALID"
+      ],
+      "description": "§2.3 (name pattern, percent-encoded ref): an approval file named bad+name.json.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/bad+name.json": "fixtures/approvals-name-percent-encoded/.ai__changes__chg-0042__approvals__bad+name.json"
+      },
+      "findings": [
+        {
+          "code": "APR-ENTRY-INVALID",
+          "ref": "approvals/bad%2Bname.json"
+        }
+      ],
+      "name": "approvals-name-percent-encoded",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "SCHEMA-INVALID"
+      ],
+      "description": "§10.27, §2.2: blocking question d1 has status accepted.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/blocking-question-accepted/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "SCHEMA-INVALID"
+        }
+      ],
+      "name": "blocking-question-accepted",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "SCHEMA-INVALID"
+      ],
+      "description": "§10.27, §2.2: blocking question d1 has status rejected.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/blocking-question-rejected/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "SCHEMA-INVALID"
+        }
+      ],
+      "name": "blocking-question-rejected",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.28, §6: an attested reject on the final gate while its signed approval is valid.",
+      "exit": 4,
+      "files": {
+        "attestations.json": "fixtures/attested-reject/attestations.json",
+        "request.json": "fixtures/attested-reject/request.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-REJECTED",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "attested-reject",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.30, §6 (now <= issuedAt + 30 days): the only final approval is an attestation 30 days and 1 second old.",
+      "exit": 4,
+      "files": {
+        "attestations.json": "fixtures/attestation-older-than-max-age/attestations.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": null,
+        "request.json": "fixtures/attestation-older-than-max-age/request.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "attestation-older-than-max-age",
+      "notices": [
+        {
+          "code": "AUTH-EXPIRED",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "codes": [],
+      "description": "§6 (now <= issuedAt + 30 days): positive boundary: the attestation is exactly 30 days old.",
+      "exit": 0,
+      "files": {
+        "attestations.json": "fixtures/attestation-at-max-age/attestations.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": null,
+        "request.json": "fixtures/attestation-at-max-age/request.json"
+      },
+      "name": "attestation-at-max-age",
+      "result": "pass"
+    },
+    {
+      "codes": [
+        "IN-POLICY-UNTRUSTED"
+      ],
+      "description": "§10.30, §2.5: merge phase reads the policy from the head checkout.",
+      "exit": 4,
+      "files": {
+        "request.json": "fixtures/policy-inside-repo/request.json"
+      },
+      "findings": [
+        {
+          "code": "IN-POLICY-UNTRUSTED"
+        }
+      ],
+      "name": "policy-inside-repo",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.31, §5 step 4: the subject lists the change file as modified, not added.",
+      "exit": 4,
+      "files": {
+        "subject.json": "fixtures/change-record-not-new/subject.json"
+      },
+      "findings": [
+        {
+          "code": "CHG-RECORD-NOT-NEW"
+        }
+      ],
+      "name": "change-record-not-new",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "APR-ENTRY-INVALID"
+      ],
+      "description": "§10.32, §2.3: the committed final approval has a missing reason.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/approval-reason-missing/.ai__changes__chg-0042__approvals__g-final-approver-one.json"
+      },
+      "findings": [
+        {
+          "code": "APR-ENTRY-INVALID",
+          "ref": "approvals/g-final-approver-one.json"
+        }
+      ],
+      "name": "approval-reason-missing",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "APR-ENTRY-INVALID"
+      ],
+      "description": "§10.32, §2.3: the committed final approval has a empty reason.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/approval-reason-empty/.ai__changes__chg-0042__approvals__g-final-approver-one.json"
+      },
+      "findings": [
+        {
+          "code": "APR-ENTRY-INVALID",
+          "ref": "approvals/g-final-approver-one.json"
+        }
+      ],
+      "name": "approval-reason-empty",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "APR-ENTRY-INVALID"
+      ],
+      "description": "§10.32, §2.3: the committed final approval has a too long reason.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/approval-reason-too-long/.ai__changes__chg-0042__approvals__g-final-approver-one.json"
+      },
+      "findings": [
+        {
+          "code": "APR-ENTRY-INVALID",
+          "ref": "approvals/g-final-approver-one.json"
+        }
+      ],
+      "name": "approval-reason-too-long",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "APR-ENTRY-INVALID"
+      ],
+      "description": "§10.32, §2.3: the committed final approval has a control character reason.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/approval-reason-control-character/.ai__changes__chg-0042__approvals__g-final-approver-one.json"
+      },
+      "findings": [
+        {
+          "code": "APR-ENTRY-INVALID",
+          "ref": "approvals/g-final-approver-one.json"
+        }
+      ],
+      "name": "approval-reason-control-character",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.32, §2.3: the final approval reason is edited after signing.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/approval-reason-edited/.ai__changes__chg-0042__approvals__g-final-approver-one.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "approval-reason-edited",
+      "notices": [
+        {
+          "code": "AUTH-BAD-SIGNATURE",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "GATE-APPROVALS-MISSING"
+      ],
+      "description": "§2.3 (1 to 500 code points): the reason is edited to 500 non-BMP code points (2,000 bytes, 1,000 UTF-16 units): schema-valid, so only the signature fails.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/approval-reason-500-code-points/.ai__changes__chg-0042__approvals__g-final-approver-one.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "approval-reason-500-code-points",
+      "notices": [
+        {
+          "code": "AUTH-BAD-SIGNATURE",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "SCHEMA-INVALID"
+      ],
+      "description": "§10.32, §2.4: an attestation entry with a missing reason.",
+      "exit": 4,
+      "files": {
+        "attestations.json": "fixtures/attestation-reason-missing/attestations.json",
+        "request.json": "fixtures/attestation-reason-missing/request.json"
+      },
+      "findings": [
+        {
+          "code": "SCHEMA-INVALID",
+          "ref": "attestations"
+        }
+      ],
+      "name": "attestation-reason-missing",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "SCHEMA-INVALID"
+      ],
+      "description": "§10.32, §2.4: an attestation entry with a empty reason.",
+      "exit": 4,
+      "files": {
+        "attestations.json": "fixtures/attestation-reason-empty/attestations.json",
+        "request.json": "fixtures/attestation-reason-empty/request.json"
+      },
+      "findings": [
+        {
+          "code": "SCHEMA-INVALID",
+          "ref": "attestations"
+        }
+      ],
+      "name": "attestation-reason-empty",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "SCHEMA-INVALID"
+      ],
+      "description": "§10.32, §2.4: an attestation entry with a too long reason.",
+      "exit": 4,
+      "files": {
+        "attestations.json": "fixtures/attestation-reason-too-long/attestations.json",
+        "request.json": "fixtures/attestation-reason-too-long/request.json"
+      },
+      "findings": [
+        {
+          "code": "SCHEMA-INVALID",
+          "ref": "attestations"
+        }
+      ],
+      "name": "attestation-reason-too-long",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "SCHEMA-INVALID"
+      ],
+      "description": "§10.32, §2.4: an attestation entry with a control character reason.",
+      "exit": 4,
+      "files": {
+        "attestations.json": "fixtures/attestation-reason-control-character/attestations.json",
+        "request.json": "fixtures/attestation-reason-control-character/request.json"
+      },
+      "findings": [
+        {
+          "code": "SCHEMA-INVALID",
+          "ref": "attestations"
+        }
+      ],
+      "name": "attestation-reason-control-character",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "POL-LAYER-WEAKENED"
+      ],
+      "description": "§10.33, §2.6: the parent requires two final approvals at medium.",
+      "exit": 4,
+      "files": {
+        "request.json": "fixtures/layer-min-approvals-lowered/request.json",
+        "trusted/parent-0.json": "fixtures/layer-min-approvals-lowered/trusted__parent-0.json"
+      },
+      "findings": [
+        {
+          "code": "POL-LAYER-WEAKENED",
+          "ref": "layer:0/finalGate.minApprovals.medium"
+        }
+      ],
+      "name": "layer-min-approvals-lowered",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "POL-LAYER-WEAKENED"
+      ],
+      "description": "§10.34, §2.6: the parent has a compliance stage the repository policy lacks.",
+      "exit": 4,
+      "files": {
+        "request.json": "fixtures/layer-stage-removed/request.json",
+        "trusted/parent-0.json": "fixtures/layer-stage-removed/trusted__parent-0.json"
+      },
+      "findings": [
+        {
+          "code": "POL-LAYER-WEAKENED",
+          "ref": "layer:0/stage:compliance"
+        }
+      ],
+      "name": "layer-stage-removed",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "POL-LAYER-WEAKENED"
+      ],
+      "description": "§10.35, §2.6: the parent develop gate is human at medium.",
+      "exit": 4,
+      "files": {
+        "request.json": "fixtures/layer-human-mode-relaxed/request.json",
+        "trusted/parent-0.json": "fixtures/layer-human-mode-relaxed/trusted__parent-0.json"
+      },
+      "findings": [
+        {
+          "code": "POL-LAYER-WEAKENED",
+          "ref": "layer:0/stage:develop.gate.mode.medium"
+        }
+      ],
+      "name": "layer-human-mode-relaxed",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "POL-LAYER-WEAKENED"
+      ],
+      "description": "§10.37, §2.6: the parent docs rule is medium.",
+      "exit": 4,
+      "files": {
+        "request.json": "fixtures/layer-rule-tier-lowered/request.json",
+        "trusted/parent-0.json": "fixtures/layer-rule-tier-lowered/trusted__parent-0.json"
+      },
+      "findings": [
+        {
+          "code": "POL-LAYER-WEAKENED",
+          "ref": "layer:0/rule:docs.tier"
+        }
+      ],
+      "name": "layer-rule-tier-lowered",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "POL-LAYER-WEAKENED"
+      ],
+      "description": "§10.49, §2.6: the parent allows at most two returns.",
+      "exit": 4,
+      "files": {
+        "request.json": "fixtures/layer-lifecycle-relaxed/request.json",
+        "trusted/parent-0.json": "fixtures/layer-lifecycle-relaxed/trusted__parent-0.json"
+      },
+      "findings": [
+        {
+          "code": "POL-LAYER-WEAKENED",
+          "ref": "layer:0/lifecycle.maxReturns"
+        }
+      ],
+      "name": "layer-lifecycle-relaxed",
+      "result": "blocked"
+    },
+    {
+      "codes": [
+        "IN-POLICY-UNTRUSTED"
+      ],
+      "description": "§10.38, §2.5: a parent layer is read from the head checkout.",
+      "exit": 4,
+      "files": {
+        "request.json": "fixtures/parent-policy-inside-repo/request.json"
+      },
+      "findings": [
+        {
+          "code": "IN-POLICY-UNTRUSTED",
+          "path": "/parentPolicies/0"
+        }
+      ],
+      "name": "parent-policy-inside-repo",
+      "result": "blocked"
+    },
+    {
+      "codes": [],
+      "description": "§2.6, §3 (layer:<n>): positive control: a parent the repository policy does not weaken; the final gate binds its digest.",
+      "exit": 0,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/layer-neutral-parent/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/layer-neutral-parent/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/layer-neutral-parent/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/layer-neutral-parent/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/layer-neutral-parent/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/layer-neutral-parent/.github__copilot-instructions.md",
+        "request.json": "fixtures/layer-neutral-parent/request.json",
+        "subject.json": "fixtures/layer-neutral-parent/subject.json",
+        "trusted/parent-0.json": "fixtures/layer-neutral-parent/trusted__parent-0.json",
+        "trusted/policy.json": "fixtures/layer-neutral-parent/trusted__policy.json"
+      },
+      "name": "layer-neutral-parent",
+      "result": "pass",
+      "subjects": {
+        "g-final": "9b9823ebfeadecef26e4f3647099bdc08adddfba52efda6e6400184b6bddadf8"
+      }
+    },
+    {
+      "codes": [
+        "SCHEMA-INVALID"
+      ],
+      "description": "§10.49, §2.1, §5 step 1: lifecycle.maxReturns is 21; the published schema bounds it to 1..20, so loading stops.",
+      "exit": 4,
+      "files": {
+        "trusted/policy.json": "fixtures/lifecycle-setting-out-of-range/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "SCHEMA-INVALID",
+          "ref": "policy"
+        }
+      ],
+      "name": "lifecycle-setting-out-of-range",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.39, §2.7, §8 (gate status): event 3 is removed from the log.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/event-removed/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-EVENT-INVALID",
+          "detail": "seq",
+          "ref": "3"
+        }
+      ],
+      "name": "event-removed",
+      "result": "blocked",
+      "status": {
+        "exit": 4,
+        "valid": false
+      }
+    },
+    {
+      "description": "§10.39, §2.7, §8 (gate status): events 3 and 4 swap places and are renumbered.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/events-reordered/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-EVENT-INVALID",
+          "detail": "prev",
+          "ref": "3"
+        }
+      ],
+      "name": "events-reordered",
+      "result": "blocked",
+      "status": {
+        "exit": 4,
+        "valid": false
+      }
+    },
+    {
+      "description": "§10.39, §2.7, §8 (gate status): event 5 carries seq 7 inside an otherwise consistent chain.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/event-seq-mismatch/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-EVENT-INVALID",
+          "detail": "seq",
+          "ref": "5"
+        }
+      ],
+      "name": "event-seq-mismatch",
+      "result": "blocked",
+      "status": {
+        "exit": 4,
+        "valid": false
+      }
+    },
+    {
+      "description": "§10.40, §2.7: a claim of design before analysis is submitted.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/claim-before-dependency/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-EVENT-INVALID",
+          "detail": "dependency:analysis",
+          "ref": "2"
+        }
+      ],
+      "name": "claim-before-dependency",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.40, §2.7: another actor claims analysis while it is held.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/second-holder-claim/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-EVENT-INVALID",
+          "detail": "claim-not-stale",
+          "ref": "2"
+        }
+      ],
+      "name": "second-holder-claim",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.40, §2.7: the holder claims analysis a second time.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/holder-claims-again/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-EVENT-INVALID",
+          "detail": "state:claimed",
+          "ref": "2"
+        }
+      ],
+      "name": "holder-claims-again",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.40, §2.7: an actor who does not hold analysis submits it.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/submit-by-non-holder/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-EVENT-INVALID",
+          "detail": "not-holder",
+          "ref": "2"
+        }
+      ],
+      "name": "submit-by-non-holder",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.40, §2.7: an actor who does not hold analysis hands it over.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/handoff-by-non-holder/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-EVENT-INVALID",
+          "detail": "not-holder",
+          "ref": "2"
+        }
+      ],
+      "name": "handoff-by-non-holder",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.40, §2.7: an actor who does not hold analysis releases it.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/release-by-non-holder/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-EVENT-INVALID",
+          "detail": "not-holder",
+          "ref": "2"
+        }
+      ],
+      "name": "release-by-non-holder",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.40, §2.7: the former holder submits after handing analysis over.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/submit-after-handoff/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-EVENT-INVALID",
+          "detail": "not-holder",
+          "ref": "3"
+        }
+      ],
+      "name": "submit-after-handoff",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.40, §2.7: a takeover exactly 72 hours after the claim (§10.46).",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/takeover-at-ttl/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-EVENT-INVALID",
+          "detail": "claim-not-stale",
+          "ref": "2"
+        }
+      ],
+      "name": "takeover-at-ttl",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.40, §2.7 (no later than now plus 5 minutes): the last event is 5 minutes and 1 second after now.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/event-too-late/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-EVENT-INVALID",
+          "detail": "time-future",
+          "ref": "12"
+        }
+      ],
+      "name": "event-too-late",
+      "result": "blocked"
+    },
+    {
+      "codes": [],
+      "description": "§2.7 (no later than now plus 5 minutes): positive boundary: the last event is exactly 5 minutes after now.",
+      "exit": 0,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/event-at-future-bound/.ai__changes__chg-0042__change.json"
+      },
+      "name": "event-at-future-bound",
+      "result": "pass",
+      "status": {
+        "exit": 0,
+        "valid": true
+      }
+    },
+    {
+      "description": "§10.40, §2.7: the last event is earlier than the one before it.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/event-earlier-than-previous/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-EVENT-INVALID",
+          "detail": "time-order",
+          "ref": "12"
+        }
+      ],
+      "name": "event-earlier-than-previous",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.41, §2.7: the security stage has no events.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/stage-never-submitted/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-STAGE-NOT-SUBMITTED",
+          "stage": "security"
+        }
+      ],
+      "name": "stage-never-submitted",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.41, §2.7: the security stage is claimed, not submitted.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/stage-claimed-at-merge/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-STAGE-NOT-SUBMITTED",
+          "stage": "security"
+        }
+      ],
+      "name": "stage-claimed-at-merge",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.41, §2.7: the security stage is claimed and released.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/stage-released-at-merge/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-STAGE-NOT-SUBMITTED",
+          "stage": "security"
+        }
+      ],
+      "name": "stage-released-at-merge",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.41, §2.7: security returns qa and neither is submitted again.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/stage-returned-at-merge/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-STAGE-NOT-SUBMITTED",
+          "stage": "qa"
+        },
+        {
+          "code": "LIF-STAGE-NOT-SUBMITTED",
+          "stage": "security"
+        }
+      ],
+      "name": "stage-returned-at-merge",
+      "result": "blocked",
+      "status": {
+        "exit": 0,
+        "stages": [
+          {
+            "stage": "qa",
+            "state": "returned"
+          },
+          {
+            "stage": "security",
+            "state": "returned"
+          }
+        ],
+        "valid": true
+      }
+    },
+    {
+      "codes": [
+        "GATE-APPROVALS-MISSING",
+        "STG-DEPENDENCY-BLOCKED"
+      ],
+      "description": "§10.42, §2.7, §3: review returns develop; develop and later stages are redone with identical bytes after the published approvals.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/return-rework-identical-bytes/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-review"
+        }
+      ],
+      "gates": [
+        {
+          "gateId": "g-analysis",
+          "status": "passed"
+        },
+        {
+          "gateId": "g-design",
+          "status": "passed"
+        },
+        {
+          "gateId": "g-develop",
+          "returns": 1
+        },
+        {
+          "gateId": "g-final",
+          "status": "passed"
+        }
+      ],
+      "name": "return-rework-identical-bytes",
+      "notices": [
+        {
+          "code": "AUTH-STALE-SUBJECT",
+          "gateId": "g-review"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "description": "§10.43, §2.7, §8 (gate status): the qa entry names a producer other than its submitter.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/submit-entry-mismatch/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-SUBMIT-MISMATCH",
+          "stage": "qa"
+        }
+      ],
+      "name": "submit-entry-mismatch",
+      "result": "blocked",
+      "status": {
+        "exit": 4,
+        "valid": false
+      }
+    },
+    {
+      "description": "§10.43, §2.7: the qa entry claims a deliverable digest other than its latest submit.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/submit-entry-digest-mismatch/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-SUBMIT-MISMATCH",
+          "stage": "qa"
+        }
+      ],
+      "name": "submit-entry-digest-mismatch",
+      "result": "blocked",
+      "status": {
+        "exit": 4,
+        "valid": false
+      }
+    },
+    {
+      "description": "§10.44, §2.7: the develop submitter reopens develop, hands it over, then reviews it.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/reviewer-after-reopen-handover/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "SOD-REVIEWER-IS-AUTHOR",
+          "stage": "review"
+        }
+      ],
+      "name": "reviewer-after-reopen-handover",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.15, §10.44, §5 step 7: the security persona is human-only and an agent claims and submits it.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/agent-fills-human-persona/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/agent-fills-human-persona/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/agent-fills-human-persona/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/agent-fills-human-persona/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/agent-fills-human-persona/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/agent-fills-human-persona/.github__copilot-instructions.md",
+        "subject.json": "fixtures/agent-fills-human-persona/subject.json",
+        "trusted/policy.json": "fixtures/agent-fills-human-persona/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "PER-FILL-NOT-ALLOWED",
+          "stage": "security"
+        }
+      ],
+      "name": "agent-fills-human-persona",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.44, §8 (gate event): gate event refuses an agent claim of the human-only security stage.",
+      "event": {
+        "exit": 4,
+        "findings": [
+          {
+            "code": "PER-FILL-NOT-ALLOWED",
+            "stage": "security"
+          }
+        ],
+        "legal": false,
+        "request": "event-request.json"
+      },
+      "exit": 4,
+      "files": {
+        "event-request.json": "fixtures/event-agent-claims-human-persona/event-request.json",
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/event-agent-claims-human-persona/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/event-agent-claims-human-persona/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/event-agent-claims-human-persona/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/event-agent-claims-human-persona/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/event-agent-claims-human-persona/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/event-agent-claims-human-persona/.github__copilot-instructions.md",
+        "subject.json": "fixtures/event-agent-claims-human-persona/subject.json",
+        "trusted/policy.json": "fixtures/event-agent-claims-human-persona/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-STAGE-NOT-SUBMITTED",
+          "stage": "security"
+        }
+      ],
+      "name": "event-agent-claims-human-persona",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.44, §8 (gate event): positive control: gate event accepts a human claim of the human-only security stage.",
+      "event": {
+        "exit": 0,
+        "findings": [],
+        "legal": true,
+        "request": "event-request.json"
+      },
+      "exit": 4,
+      "files": {
+        "event-request.json": "fixtures/event-human-claims-human-persona/event-request.json",
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/event-human-claims-human-persona/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/event-human-claims-human-persona/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/event-human-claims-human-persona/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/event-human-claims-human-persona/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/event-human-claims-human-persona/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/event-human-claims-human-persona/.github__copilot-instructions.md",
+        "subject.json": "fixtures/event-human-claims-human-persona/subject.json",
+        "trusted/policy.json": "fixtures/event-human-claims-human-persona/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-STAGE-NOT-SUBMITTED",
+          "stage": "security"
+        }
+      ],
+      "name": "event-human-claims-human-persona",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.45, §2.7: review returns develop four times (maxReturns 3).",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/returned-more-than-max/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-develop"
+        }
+      ],
+      "gates": [
+        {
+          "gateId": "g-develop",
+          "mode": "human",
+          "returns": 4
+        }
+      ],
+      "name": "returned-more-than-max",
+      "result": "blocked"
+    },
+    {
+      "codes": [],
+      "description": "§2.7 (more than maxReturns): positive boundary: review returns develop three times; the develop gate stays auto.",
+      "exit": 0,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/returned-at-max/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/returned-at-max/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/returned-at-max/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/returned-at-max/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/returned-at-max/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/returned-at-max/.github__copilot-instructions.md",
+        "subject.json": "fixtures/returned-at-max/subject.json",
+        "trusted/policy.json": "fixtures/returned-at-max/trusted__policy.json"
+      },
+      "gates": [
+        {
+          "gateId": "g-develop",
+          "mode": "auto",
+          "returns": 3
+        }
+      ],
+      "name": "returned-at-max",
+      "result": "pass"
+    },
+    {
+      "codes": [],
+      "description": "§10.46, §2.7: positive control: another actor takes over analysis 72 hours and 1 second after the claim.",
+      "exit": 0,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/takeover-after-ttl/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/takeover-after-ttl/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/takeover-after-ttl/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/takeover-after-ttl/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/takeover-after-ttl/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/takeover-after-ttl/.github__copilot-instructions.md",
+        "subject.json": "fixtures/takeover-after-ttl/subject.json",
+        "trusted/policy.json": "fixtures/takeover-after-ttl/trusted__policy.json"
+      },
+      "name": "takeover-after-ttl",
+      "result": "pass"
+    },
+    {
+      "codes": [
+        "LIF-ORDER-CODE-BEFORE-DESIGN"
+      ],
+      "description": "§10.47, §2.7 (proof of order): strict sequencing; the first commit adds code before any deliverable.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/strict-code-before-deliverable/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/strict-code-before-deliverable/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/strict-code-before-deliverable/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/strict-code-before-deliverable/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/strict-code-before-deliverable/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/strict-code-before-deliverable/.github__copilot-instructions.md",
+        "subject.json": "fixtures/strict-code-before-deliverable/subject.json",
+        "trusted/policy.json": "fixtures/strict-code-before-deliverable/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "LIF-ORDER-CODE-BEFORE-DESIGN",
+          "stage": "analysis"
+        },
+        {
+          "code": "LIF-ORDER-CODE-BEFORE-DESIGN",
+          "stage": "design"
+        }
+      ],
+      "name": "strict-code-before-deliverable",
+      "result": "blocked",
+      "status": {
+        "exit": 0,
+        "stages": [
+          {
+            "order": "violated",
+            "stage": "analysis"
+          },
+          {
+            "order": "violated",
+            "stage": "design"
+          },
+          {
+            "order": "not-applicable",
+            "stage": "develop"
+          }
+        ],
+        "valid": true
+      }
+    },
+    {
+      "codes": [],
+      "description": "§10.47, §2.7 (recorded), §8 (gate status): the same history under recorded sequencing is shown in gate status, not blocking.",
+      "exit": 0,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/recorded-code-before-deliverable/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/recorded-code-before-deliverable/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/recorded-code-before-deliverable/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/recorded-code-before-deliverable/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/recorded-code-before-deliverable/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/recorded-code-before-deliverable/.github__copilot-instructions.md",
+        "subject.json": "fixtures/recorded-code-before-deliverable/subject.json",
+        "trusted/policy.json": "fixtures/recorded-code-before-deliverable/trusted__policy.json"
+      },
+      "name": "recorded-code-before-deliverable",
+      "result": "pass",
+      "status": {
+        "exit": 0,
+        "stages": [
+          {
+            "order": "violated",
+            "stage": "analysis"
+          },
+          {
+            "order": "violated",
+            "stage": "design"
+          },
+          {
+            "order": "not-applicable",
+            "stage": "develop"
+          }
+        ],
+        "valid": true
+      }
+    },
+    {
+      "codes": [
+        "IN-SUBJECT-INVALID"
+      ],
+      "description": "§10.48, §2.4: the last listed commit is not headCommit.",
+      "exit": 4,
+      "files": {
+        "subject.json": "fixtures/subject-last-commit-mismatch/subject.json"
+      },
+      "findings": [
+        {
+          "code": "IN-SUBJECT-INVALID",
+          "ref": "commits"
+        }
+      ],
+      "name": "subject-last-commit-mismatch",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.50, §5 step 9: the pull request changes the policy and leaves the adapter at the trusted digest.",
+      "exit": 4,
+      "files": {
+        "subject.json": "fixtures/policy-pr-adapter-trusted-digest/subject.json"
+      },
+      "findings": [
+        {
+          "code": "ADP-STALE",
+          "detail": "head-policy"
+        }
+      ],
+      "name": "policy-pr-adapter-trusted-digest",
+      "result": "blocked",
+      "tier": "high"
+    },
+    {
+      "description": "§10.50, §5 step 9: the pull request changes the policy and the adapter names neither digest.",
+      "exit": 4,
+      "files": {
+        "head/.github/copilot-instructions.md": "fixtures/policy-pr-adapter-other-digest/.github__copilot-instructions.md",
+        "subject.json": "fixtures/policy-pr-adapter-other-digest/subject.json"
+      },
+      "findings": [
+        {
+          "code": "ADP-STALE",
+          "detail": "head-policy"
+        }
+      ],
+      "name": "policy-pr-adapter-other-digest",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.50, §5 step 9: the adapter names the head policy digest in a pull request that does not change the policy.",
+      "exit": 4,
+      "files": {
+        "head/.github/copilot-instructions.md": "fixtures/adapter-head-digest-without-policy-pr/.github__copilot-instructions.md"
+      },
+      "findings": [
+        {
+          "code": "ADP-STALE"
+        }
+      ],
+      "name": "adapter-head-digest-without-policy-pr",
+      "result": "blocked"
+    },
+    {
+      "description": "§10.50, §5 step 3: the change record pins the head policy instead of the trusted one.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/change.json": "fixtures/record-pins-head-policy/.ai__changes__chg-0042__change.json"
+      },
+      "findings": [
+        {
+          "code": "CHG-POLICY-STALE"
+        }
+      ],
+      "name": "record-pins-head-policy",
+      "result": "blocked"
+    },
+    {
+      "codes": [],
+      "description": "§10.50, §5 steps 8-9: positive control: a policy pull request with adapters at the head digest and a policy owner.",
+      "exit": 0,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-three.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__approvals__g-analysis-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-two.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__approvals__g-analysis-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-three.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__approvals__g-design-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-two.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__approvals__g-design-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-develop-approver-three.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__approvals__g-develop-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-develop-approver-two.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__approvals__g-develop-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-two.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__approvals__g-final-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-qa-approver-three.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__approvals__g-qa-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-qa-approver-two.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__approvals__g-qa-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-three.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__approvals__g-review-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-two.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__approvals__g-review-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-security-approver-three.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__approvals__g-security-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-security-approver-two.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__approvals__g-security-approver-two.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/policy-pr-adapter-head-digest/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/policy-pr-adapter-head-digest/.github__copilot-instructions.md",
+        "subject.json": "fixtures/policy-pr-adapter-head-digest/subject.json",
+        "trusted/policy.json": "fixtures/policy-pr-adapter-head-digest/trusted__policy.json"
+      },
+      "name": "policy-pr-adapter-head-digest",
+      "result": "pass",
+      "tier": "high"
+    },
+    {
+      "codes": [],
+      "description": "§10.50, §5 step 9: positive control: the pull request deletes the policy; adapters at the trusted digest.",
+      "exit": 0,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-three.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__approvals__g-analysis-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-two.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__approvals__g-analysis-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-three.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__approvals__g-design-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-two.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__approvals__g-design-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-develop-approver-three.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__approvals__g-develop-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-develop-approver-two.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__approvals__g-develop-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-two.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__approvals__g-final-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-qa-approver-three.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__approvals__g-qa-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-qa-approver-two.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__approvals__g-qa-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-three.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__approvals__g-review-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-two.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__approvals__g-review-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-security-approver-three.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__approvals__g-security-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-security-approver-two.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__approvals__g-security-approver-two.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/policy-deleted-trusted-digest/.ai__changes__chg-0042__change.json",
+        "head/.ai/standards/aip-governance.yaml": null,
+        "head/.github/copilot-instructions.md": "fixtures/policy-deleted-trusted-digest/.github__copilot-instructions.md",
+        "subject.json": "fixtures/policy-deleted-trusted-digest/subject.json",
+        "trusted/policy.json": "fixtures/policy-deleted-trusted-digest/trusted__policy.json"
+      },
+      "name": "policy-deleted-trusted-digest",
+      "result": "pass",
+      "tier": "high"
+    },
+    {
+      "codes": [],
+      "description": "§10.50, §5 step 9: positive control: the policy path is listed as modified but the head has no file there.",
+      "exit": 0,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-three.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__approvals__g-analysis-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-two.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__approvals__g-analysis-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-three.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__approvals__g-design-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-two.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__approvals__g-design-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-develop-approver-three.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__approvals__g-develop-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-develop-approver-two.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__approvals__g-develop-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-two.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__approvals__g-final-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-qa-approver-three.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__approvals__g-qa-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-qa-approver-two.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__approvals__g-qa-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-three.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__approvals__g-review-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-two.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__approvals__g-review-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-security-approver-three.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__approvals__g-security-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-security-approver-two.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__approvals__g-security-approver-two.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/policy-path-absent-trusted-digest/.ai__changes__chg-0042__change.json",
+        "head/.ai/standards/aip-governance.yaml": null,
+        "head/.github/copilot-instructions.md": "fixtures/policy-path-absent-trusted-digest/.github__copilot-instructions.md",
+        "subject.json": "fixtures/policy-path-absent-trusted-digest/subject.json",
+        "trusted/policy.json": "fixtures/policy-path-absent-trusted-digest/trusted__policy.json"
+      },
+      "name": "policy-path-absent-trusted-digest",
+      "result": "pass",
+      "tier": "high"
+    },
+    {
+      "codes": [
+        "GATE-POLICY-OWNER-MISSING"
+      ],
+      "description": "§10.12, §4 step 3, §5 step 8: a workflow file changes and no final approver is a policy owner.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-three.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__approvals__g-analysis-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-two.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__approvals__g-analysis-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-three.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__approvals__g-design-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-two.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__approvals__g-design-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-develop-approver-three.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__approvals__g-develop-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-develop-approver-two.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__approvals__g-develop-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-three.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__approvals__g-final-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-two.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__approvals__g-final-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-qa-approver-three.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__approvals__g-qa-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-qa-approver-two.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__approvals__g-qa-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-three.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__approvals__g-review-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-two.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__approvals__g-review-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-security-approver-three.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__approvals__g-security-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-security-approver-two.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__approvals__g-security-approver-two.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/policy-owner-missing/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/policy-owner-missing/.github__copilot-instructions.md",
+        "subject.json": "fixtures/policy-owner-missing/subject.json",
+        "trusted/policy.json": "fixtures/policy-owner-missing/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-POLICY-OWNER-MISSING"
+        }
+      ],
+      "name": "policy-owner-missing",
+      "result": "blocked",
+      "tier": "high"
+    },
+    {
+      "codes": [
+        "GATE-POLICY-OWNER-MISSING"
+      ],
+      "description": "§10.12, §4 step 3, §5 steps 8-9: the pull request edits the policy file (adapters at the head digest) and no final approver is a policy owner.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-three.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__approvals__g-analysis-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-two.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__approvals__g-analysis-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-three.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__approvals__g-design-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-two.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__approvals__g-design-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-develop-approver-three.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__approvals__g-develop-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-develop-approver-two.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__approvals__g-develop-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-three.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__approvals__g-final-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-two.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__approvals__g-final-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-qa-approver-three.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__approvals__g-qa-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-qa-approver-two.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__approvals__g-qa-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-three.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__approvals__g-review-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-two.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__approvals__g-review-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-security-approver-three.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__approvals__g-security-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-security-approver-two.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__approvals__g-security-approver-two.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/policy-file-edit-owner-missing/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/policy-file-edit-owner-missing/.github__copilot-instructions.md",
+        "subject.json": "fixtures/policy-file-edit-owner-missing/subject.json",
+        "trusted/policy.json": "fixtures/policy-file-edit-owner-missing/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-POLICY-OWNER-MISSING"
+        }
+      ],
+      "name": "policy-file-edit-owner-missing",
+      "result": "blocked",
+      "tier": "high"
+    },
+    {
+      "codes": [],
+      "description": "§10.12, §5 step 8: positive control: the same change with a policy owner among the final approvers.",
+      "exit": 0,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-three.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__approvals__g-analysis-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-two.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__approvals__g-analysis-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-three.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__approvals__g-design-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-two.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__approvals__g-design-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-develop-approver-three.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__approvals__g-develop-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-develop-approver-two.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__approvals__g-develop-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-two.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__approvals__g-final-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-qa-approver-three.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__approvals__g-qa-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-qa-approver-two.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__approvals__g-qa-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-three.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__approvals__g-review-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-two.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__approvals__g-review-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-security-approver-three.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__approvals__g-security-approver-three.json",
+        "head/.ai/changes/chg-0042/approvals/g-security-approver-two.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__approvals__g-security-approver-two.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/policy-owner-present/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/policy-owner-present/.github__copilot-instructions.md",
+        "subject.json": "fixtures/policy-owner-present/subject.json",
+        "trusted/policy.json": "fixtures/policy-owner-present/trusted__policy.json"
+      },
+      "name": "policy-owner-present",
+      "result": "pass",
+      "subjects": {
+        "g-final": "e02d048e4a882ebc5d8b559021b741480cd727618f59a7037be7dc419e5b7557"
+      },
+      "tier": "high"
+    },
+    {
+      "codes": [],
+      "description": "§4 step 5: positive control: a low override approved by a risk-authority approver.",
+      "exit": 0,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-two.json": "fixtures/override-authorized/.ai__changes__chg-0042__approvals__g-analysis-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-two.json": "fixtures/override-authorized/.ai__changes__chg-0042__approvals__g-final-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-two.json": "fixtures/override-authorized/.ai__changes__chg-0042__approvals__g-review-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/override-approver-one.json": "fixtures/override-authorized/.ai__changes__chg-0042__approvals__override-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/override-authorized/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/override-authorized/.github__copilot-instructions.md",
+        "subject.json": "fixtures/override-authorized/subject.json",
+        "trusted/policy.json": "fixtures/override-authorized/trusted__policy.json"
+      },
+      "name": "override-authorized",
+      "result": "pass",
+      "subjects": {
+        "g-final": "ba57aab6e248d2d0abc969fd038877c06fa54b95d5f8d52b0504974951fa89b5",
+        "risk-override": "98355544407b9e551eb4c1918b54fa363c14cf1c58dcee26c02f43bc83462008"
+      },
+      "tier": "low"
+    },
+    {
+      "description": "§10.9, §4 step 5, §6: the override is approved by an approver without an overrideRoles role.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-two.json": "fixtures/override-role-missing/.ai__changes__chg-0042__approvals__g-analysis-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-two.json": "fixtures/override-role-missing/.ai__changes__chg-0042__approvals__g-final-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-two.json": "fixtures/override-role-missing/.ai__changes__chg-0042__approvals__g-review-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/override-approver-two.json": "fixtures/override-role-missing/.ai__changes__chg-0042__approvals__override-approver-two.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/override-role-missing/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/override-role-missing/.github__copilot-instructions.md",
+        "subject.json": "fixtures/override-role-missing/subject.json",
+        "trusted/policy.json": "fixtures/override-role-missing/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "RISK-OVERRIDE-UNAUTHORIZED"
+        }
+      ],
+      "name": "override-role-missing",
+      "notices": [
+        {
+          "code": "AUTH-ROLE-MISSING",
+          "gateId": "risk-override"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "description": "§10.22, §6: the override approver is in subject.actors.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-two.json": "fixtures/override-approver-is-author/.ai__changes__chg-0042__approvals__g-analysis-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-two.json": "fixtures/override-approver-is-author/.ai__changes__chg-0042__approvals__g-final-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": null,
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-two.json": "fixtures/override-approver-is-author/.ai__changes__chg-0042__approvals__g-review-approver-two.json",
+        "head/.ai/changes/chg-0042/approvals/override-approver-one.json": "fixtures/override-approver-is-author/.ai__changes__chg-0042__approvals__override-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/override-approver-is-author/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/override-approver-is-author/.github__copilot-instructions.md",
+        "subject.json": "fixtures/override-approver-is-author/subject.json",
+        "trusted/policy.json": "fixtures/override-approver-is-author/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "RISK-OVERRIDE-UNAUTHORIZED"
+        }
+      ],
+      "name": "override-approver-is-author",
+      "notices": [
+        {
+          "code": "SOD-APPROVER-IS-AUTHOR",
+          "gateId": "risk-override"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "description": "§10.30, §6: a signed final approval valid for 30 days and 1 second.",
+      "exit": 4,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/approval-window-too-long/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/approval-window-too-long/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/approval-window-too-long/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/approval-window-too-long/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/approval-window-too-long/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/approval-window-too-long/.github__copilot-instructions.md",
+        "subject.json": "fixtures/approval-window-too-long/subject.json",
+        "trusted/policy.json": "fixtures/approval-window-too-long/trusted__policy.json"
+      },
+      "findings": [
+        {
+          "code": "GATE-APPROVALS-MISSING",
+          "gateId": "g-final"
+        }
+      ],
+      "name": "approval-window-too-long",
+      "notices": [
+        {
+          "code": "AUTH-WINDOW-TOO-LONG",
+          "gateId": "g-final"
+        }
+      ],
+      "result": "blocked"
+    },
+    {
+      "codes": [],
+      "description": "§6 (at most approvalMaxAgeDays): positive boundary: a signed final approval valid for exactly 30 days.",
+      "exit": 0,
+      "files": {
+        "head/.ai/changes/chg-0042/approvals/g-analysis-approver-one.json": "fixtures/approval-window-at-max/.ai__changes__chg-0042__approvals__g-analysis-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-design-approver-one.json": "fixtures/approval-window-at-max/.ai__changes__chg-0042__approvals__g-design-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-final-approver-one.json": "fixtures/approval-window-at-max/.ai__changes__chg-0042__approvals__g-final-approver-one.json",
+        "head/.ai/changes/chg-0042/approvals/g-review-approver-one.json": "fixtures/approval-window-at-max/.ai__changes__chg-0042__approvals__g-review-approver-one.json",
+        "head/.ai/changes/chg-0042/change.json": "fixtures/approval-window-at-max/.ai__changes__chg-0042__change.json",
+        "head/.github/copilot-instructions.md": "fixtures/approval-window-at-max/.github__copilot-instructions.md",
+        "subject.json": "fixtures/approval-window-at-max/subject.json",
+        "trusted/policy.json": "fixtures/approval-window-at-max/trusted__policy.json"
+      },
+      "name": "approval-window-at-max",
+      "result": "pass",
+      "subjects": {
+        "g-analysis": "5cffcaea60070d4625085dd3bbd124a0334910ec1a76597c19f5e56581b4aa4d",
+        "g-design": "ab6935383898a8f34d61b1d89af6d452ca324d22e97d9b653a8677b3c637ef02",
+        "g-final": "3042b9510ba9626876cf743cc1056827b466124531a8a88233d016ae62f919ff",
+        "g-review": "4be9c1513a4ab1ae05101290a145d25613bcfae136cd336eb56fc060c6f0b4ec"
+      }
+    }
+  ],
+  "cliContract": "ic02-cli-4"
+}

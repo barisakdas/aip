@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aip:schema:common:1",
+  "$comment": "B01-S6 materialization of Accepted D1-D7, D7a, G1, FA-FE. Draft contract; not published (ADR-024).",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "[^\\t\\n\\u000b\\f\\r \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+    },
+    "storyId": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Z][A-Z0-9]*-[0-9]{3,}$(?![\\s\\S])"
+    },
+    "checkId": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$(?![\\s\\S])"
+    },
+    "risk": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "local": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "local"
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 240,
+          "pattern": "^(?!\\.(?:[Gg][Ii][Tt]|[Hh][Gg]|[Ss][Vv][Nn])(?:/|$))(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.[^/]*)?(?:/|$))(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]{0,63}[A-Za-z0-9_-](?:/(?!\\.(?:[Gg][Ii][Tt]|[Hh][Gg]|[Ss][Vv][Nn])(?:/|$))(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.[^/]*)?(?:/|$))(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]{0,63}[A-Za-z0-9_-])*$(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "kind",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "standardsLocal": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "local"
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 240,
+          "pattern": "^\\.ai/standards/(?!\\.(?:[Gg][Ii][Tt]|[Hh][Gg]|[Ss][Vv][Nn])(?:/|$))(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.[^/]*)?(?:/|$))(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]{0,63}[A-Za-z0-9_-](?:/(?!\\.(?:[Gg][Ii][Tt]|[Hh][Gg]|[Ss][Vv][Nn])(?:/|$))(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.[^/]*)?(?:/|$))(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]{0,63}[A-Za-z0-9_-])*$(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "kind",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "issue": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "issue"
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "^https://[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*(?:/[\\x21\\x22\\x24-\\x3e\\x40-\\x7e]*)?$(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "kind",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "reference": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/local"
+        },
+        {
+          "$ref": "#/$defs/issue"
+        }
+      ]
+    },
+    "extensions": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 253,
+        "pattern": "^(?=[^.]{1,63}(?:\\.|$(?![\\s\\S])))[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:\\.(?=[^.]{1,63}(?:\\.|$(?![\\s\\S])))[a-z][a-z0-9]*(?:-[a-z0-9]+)*){2,}$(?![\\s\\S])"
+      },
+      "additionalProperties": false
+    }
+  }
+}

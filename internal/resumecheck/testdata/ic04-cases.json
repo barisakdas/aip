@@ -1,0 +1,2221 @@
+{
+  "suite": "IC-04-proposed",
+  "cases": [
+    {
+      "id": "clm-valid-held",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "claimId": "CLM-0001",
+        "storyId": "AIP-003",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mechanism": "exclusive-create-1",
+        "status": "held"
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "clm-valid-recovered",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "claimId": "CLM-0001",
+        "storyId": "AIP-003",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mechanism": "exclusive-create-1",
+        "status": "recovered",
+        "recovery": {
+          "previousClaimId": "CLM-0000",
+          "reason": "Owner confirmed the old session ended.",
+          "approvalReference": "APR-0009",
+          "recoveredAt": "2026-11-02T09:00:00Z"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "clm-recovered-without-audit",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "claimId": "CLM-0001",
+        "storyId": "AIP-003",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mechanism": "exclusive-create-1",
+        "status": "recovered"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "clm-recovery-without-approval-reference",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "claimId": "CLM-0001",
+        "storyId": "AIP-003",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mechanism": "exclusive-create-1",
+        "status": "recovered",
+        "recovery": {
+          "previousClaimId": "CLM-0000",
+          "reason": "Owner confirmed the old session ended.",
+          "recoveredAt": "2026-11-02T09:00:00Z"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "clm-released-without-time",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "claimId": "CLM-0001",
+        "storyId": "AIP-003",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mechanism": "exclusive-create-1",
+        "status": "released"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "clm-held-with-release-time",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "claimId": "CLM-0001",
+        "storyId": "AIP-003",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mechanism": "exclusive-create-1",
+        "status": "held",
+        "releasedAt": "2026-11-02T09:00:00Z"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "not"
+    },
+    {
+      "id": "clm-timeout-mechanism",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "claimId": "CLM-0001",
+        "storyId": "AIP-003",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mechanism": "lease-timeout",
+        "status": "held"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "rcp-valid-activate",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "rcp-valid-done",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "active",
+          "to": "done"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [
+          "EVD-0001"
+        ],
+        "approvals": [],
+        "closure": {
+          "subjectCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evidenceManifest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "rcp-valid-cancel-active",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "active",
+          "to": "cancelled"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": [],
+        "reason": "Superseded.",
+        "partialChanges": "reverted"
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "rcp-valid-block",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "active",
+          "to": "blocked"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": [],
+        "blocker": {
+          "description": "Waiting for IC-08.",
+          "responsibleParty": "Policy owner"
+        }
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "rcp-valid-rejected",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "rejected",
+        "evidence": [],
+        "approvals": [],
+        "reason": "Dependency open."
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "rcp-reopen-done",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "done",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "oneOf"
+    },
+    {
+      "id": "rcp-new-to-done",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "done"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [
+          "EVD-0001"
+        ],
+        "approvals": [],
+        "closure": {
+          "subjectCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evidenceManifest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "oneOf"
+    },
+    {
+      "id": "rcp-cancelled-to-active",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "cancelled",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "oneOf"
+    },
+    {
+      "id": "rcp-done-without-closure",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "active",
+          "to": "done"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [
+          "EVD-0001"
+        ],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "rcp-done-without-evidence",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "active",
+          "to": "done"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": [],
+        "closure": {
+          "subjectCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evidenceManifest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      },
+      "expectedValid": false,
+      "expectedKeyword": "minItems"
+    },
+    {
+      "id": "rcp-cancel-without-reason",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "cancelled"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "rcp-cancel-active-without-disposition",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "active",
+          "to": "cancelled"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": [],
+        "reason": "Superseded."
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "rcp-blocked-without-blocker",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "active",
+          "to": "blocked"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "rcp-rejected-without-reason",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "rejected",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "jrn-valid",
+      "family": "transition-journal",
+      "input": {
+        "schemaVersion": "aip-transition-journal-1",
+        "journalId": "JRN-0001",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "createdAt": "2026-11-02T09:00:00Z",
+        "phase": "committed",
+        "steps": [
+          {
+            "seq": 1,
+            "action": "write",
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          },
+          {
+            "seq": 2,
+            "action": "move",
+            "source": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "absent",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          }
+        ]
+      },
+      "expectedValid": true,
+      "expectedKeyword": null
+    },
+    {
+      "id": "jrn-move-without-source",
+      "family": "transition-journal",
+      "input": {
+        "schemaVersion": "aip-transition-journal-1",
+        "journalId": "JRN-0001",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "createdAt": "2026-11-02T09:00:00Z",
+        "phase": "committed",
+        "steps": [
+          {
+            "seq": 1,
+            "action": "write",
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          },
+          {
+            "seq": 2,
+            "action": "move",
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "absent",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "jrn-delete-leaves-content",
+      "family": "transition-journal",
+      "input": {
+        "schemaVersion": "aip-transition-journal-1",
+        "journalId": "JRN-0001",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "createdAt": "2026-11-02T09:00:00Z",
+        "phase": "committed",
+        "steps": [
+          {
+            "seq": 1,
+            "action": "delete",
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/new/x.md"
+            },
+            "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "pending"
+          },
+          {
+            "seq": 2,
+            "action": "move",
+            "source": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "absent",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "const"
+    },
+    {
+      "id": "jrn-write-absent",
+      "family": "transition-journal",
+      "input": {
+        "schemaVersion": "aip-transition-journal-1",
+        "journalId": "JRN-0001",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "createdAt": "2026-11-02T09:00:00Z",
+        "phase": "committed",
+        "steps": [
+          {
+            "seq": 1,
+            "action": "write",
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "intendedAfter": "absent",
+            "state": "verified"
+          },
+          {
+            "seq": 2,
+            "action": "move",
+            "source": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "absent",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "pattern"
+    },
+    {
+      "id": "jrn-path-escape",
+      "family": "transition-journal",
+      "input": {
+        "schemaVersion": "aip-transition-journal-1",
+        "journalId": "JRN-0001",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "createdAt": "2026-11-02T09:00:00Z",
+        "phase": "committed",
+        "steps": [
+          {
+            "seq": 1,
+            "action": "write",
+            "target": {
+              "kind": "local",
+              "path": "../outside.md"
+            },
+            "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          },
+          {
+            "seq": 2,
+            "action": "move",
+            "source": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "absent",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": null
+    },
+    {
+      "id": "gen-claim-unknown-field",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "claimId": "CLM-0001",
+        "storyId": "AIP-003",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mechanism": "exclusive-create-1",
+        "status": "held",
+        "unexpectedField": 1
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "gen-claim-missing-schemaVersion",
+      "family": "claim",
+      "input": {
+        "claimId": "CLM-0001",
+        "storyId": "AIP-003",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mechanism": "exclusive-create-1",
+        "status": "held"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-claim-missing-claimId",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "storyId": "AIP-003",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mechanism": "exclusive-create-1",
+        "status": "held"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-claim-missing-storyId",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "claimId": "CLM-0001",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mechanism": "exclusive-create-1",
+        "status": "held"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-claim-missing-owner",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "claimId": "CLM-0001",
+        "storyId": "AIP-003",
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mechanism": "exclusive-create-1",
+        "status": "held"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-claim-missing-acquiredAt",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "claimId": "CLM-0001",
+        "storyId": "AIP-003",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mechanism": "exclusive-create-1",
+        "status": "held"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-claim-missing-workspace",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "claimId": "CLM-0001",
+        "storyId": "AIP-003",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "mechanism": "exclusive-create-1",
+        "status": "held"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-claim-missing-mechanism",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "claimId": "CLM-0001",
+        "storyId": "AIP-003",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "status": "held"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-claim-missing-status",
+      "family": "claim",
+      "input": {
+        "schemaVersion": "aip-claim-1",
+        "claimId": "CLM-0001",
+        "storyId": "AIP-003",
+        "owner": {
+          "kind": "agent-session",
+          "id": "claude-session-7",
+          "host": "dev-host-1"
+        },
+        "acquiredAt": "2026-11-01T09:00:00Z",
+        "workspace": {
+          "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mechanism": "exclusive-create-1"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-receipt-unknown-field",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": [],
+        "unexpectedField": 1
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "gen-transition-receipt-missing-schemaVersion",
+      "family": "transition-receipt",
+      "input": {
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-receipt-missing-receiptId",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-receipt-missing-storyId",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-receipt-missing-claimId",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-receipt-missing-actor",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-receipt-missing-transition",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-receipt-missing-priorContent",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-receipt-missing-resultContent",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-receipt-missing-journalId",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-receipt-missing-recordedAt",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "outcome": "applied",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-receipt-missing-outcome",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "evidence": [],
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-receipt-missing-evidence",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "approvals": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-receipt-missing-approvals",
+      "family": "transition-receipt",
+      "input": {
+        "schemaVersion": "aip-transition-receipt-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "actor": {
+          "kind": "agent-session",
+          "id": "claude-session-7"
+        },
+        "transition": {
+          "from": "new",
+          "to": "active"
+        },
+        "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "journalId": "JRN-0001",
+        "recordedAt": "2026-11-02T09:00:00Z",
+        "outcome": "applied",
+        "evidence": []
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-journal-unknown-field",
+      "family": "transition-journal",
+      "input": {
+        "schemaVersion": "aip-transition-journal-1",
+        "journalId": "JRN-0001",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "createdAt": "2026-11-02T09:00:00Z",
+        "phase": "committed",
+        "steps": [
+          {
+            "seq": 1,
+            "action": "write",
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          },
+          {
+            "seq": 2,
+            "action": "move",
+            "source": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "absent",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          }
+        ],
+        "unexpectedField": 1
+      },
+      "expectedValid": false,
+      "expectedKeyword": "additionalProperties"
+    },
+    {
+      "id": "gen-transition-journal-missing-schemaVersion",
+      "family": "transition-journal",
+      "input": {
+        "journalId": "JRN-0001",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "createdAt": "2026-11-02T09:00:00Z",
+        "phase": "committed",
+        "steps": [
+          {
+            "seq": 1,
+            "action": "write",
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          },
+          {
+            "seq": 2,
+            "action": "move",
+            "source": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "absent",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-journal-missing-journalId",
+      "family": "transition-journal",
+      "input": {
+        "schemaVersion": "aip-transition-journal-1",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "createdAt": "2026-11-02T09:00:00Z",
+        "phase": "committed",
+        "steps": [
+          {
+            "seq": 1,
+            "action": "write",
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          },
+          {
+            "seq": 2,
+            "action": "move",
+            "source": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "absent",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-journal-missing-receiptId",
+      "family": "transition-journal",
+      "input": {
+        "schemaVersion": "aip-transition-journal-1",
+        "journalId": "JRN-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "createdAt": "2026-11-02T09:00:00Z",
+        "phase": "committed",
+        "steps": [
+          {
+            "seq": 1,
+            "action": "write",
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          },
+          {
+            "seq": 2,
+            "action": "move",
+            "source": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "absent",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-journal-missing-storyId",
+      "family": "transition-journal",
+      "input": {
+        "schemaVersion": "aip-transition-journal-1",
+        "journalId": "JRN-0001",
+        "receiptId": "RCP-0001",
+        "claimId": "CLM-0001",
+        "createdAt": "2026-11-02T09:00:00Z",
+        "phase": "committed",
+        "steps": [
+          {
+            "seq": 1,
+            "action": "write",
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          },
+          {
+            "seq": 2,
+            "action": "move",
+            "source": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "absent",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-journal-missing-claimId",
+      "family": "transition-journal",
+      "input": {
+        "schemaVersion": "aip-transition-journal-1",
+        "journalId": "JRN-0001",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "createdAt": "2026-11-02T09:00:00Z",
+        "phase": "committed",
+        "steps": [
+          {
+            "seq": 1,
+            "action": "write",
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          },
+          {
+            "seq": 2,
+            "action": "move",
+            "source": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "absent",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-journal-missing-createdAt",
+      "family": "transition-journal",
+      "input": {
+        "schemaVersion": "aip-transition-journal-1",
+        "journalId": "JRN-0001",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "phase": "committed",
+        "steps": [
+          {
+            "seq": 1,
+            "action": "write",
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          },
+          {
+            "seq": 2,
+            "action": "move",
+            "source": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "absent",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-journal-missing-phase",
+      "family": "transition-journal",
+      "input": {
+        "schemaVersion": "aip-transition-journal-1",
+        "journalId": "JRN-0001",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "createdAt": "2026-11-02T09:00:00Z",
+        "steps": [
+          {
+            "seq": 1,
+            "action": "write",
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          },
+          {
+            "seq": 2,
+            "action": "move",
+            "source": {
+              "kind": "local",
+              "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+            },
+            "target": {
+              "kind": "local",
+              "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+            },
+            "expectedBefore": "absent",
+            "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "state": "verified"
+          }
+        ]
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    },
+    {
+      "id": "gen-transition-journal-missing-steps",
+      "family": "transition-journal",
+      "input": {
+        "schemaVersion": "aip-transition-journal-1",
+        "journalId": "JRN-0001",
+        "receiptId": "RCP-0001",
+        "storyId": "AIP-003",
+        "claimId": "CLM-0001",
+        "createdAt": "2026-11-02T09:00:00Z",
+        "phase": "committed"
+      },
+      "expectedValid": false,
+      "expectedKeyword": "required"
+    }
+  ],
+  "semantic": [
+    {
+      "id": "sem-jrn-consistent",
+      "semantic": "journal-consistency",
+      "input": {
+        "journal": {
+          "schemaVersion": "aip-transition-journal-1",
+          "journalId": "JRN-0001",
+          "receiptId": "RCP-0001",
+          "storyId": "AIP-003",
+          "claimId": "CLM-0001",
+          "createdAt": "2026-11-02T09:00:00Z",
+          "phase": "committed",
+          "steps": [
+            {
+              "seq": 1,
+              "action": "write",
+              "target": {
+                "kind": "local",
+                "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+              },
+              "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+              "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "state": "verified"
+            },
+            {
+              "seq": 2,
+              "action": "move",
+              "source": {
+                "kind": "local",
+                "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+              },
+              "target": {
+                "kind": "local",
+                "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+              },
+              "expectedBefore": "absent",
+              "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "state": "verified"
+            }
+          ]
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "sem-jrn-seq-gap",
+      "semantic": "journal-consistency",
+      "input": {
+        "journal": {
+          "schemaVersion": "aip-transition-journal-1",
+          "journalId": "JRN-0001",
+          "receiptId": "RCP-0001",
+          "storyId": "AIP-003",
+          "claimId": "CLM-0001",
+          "createdAt": "2026-11-02T09:00:00Z",
+          "phase": "committed",
+          "steps": [
+            {
+              "seq": 1,
+              "action": "write",
+              "target": {
+                "kind": "local",
+                "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+              },
+              "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+              "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "state": "verified"
+            },
+            {
+              "seq": 3,
+              "action": "move",
+              "source": {
+                "kind": "local",
+                "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+              },
+              "target": {
+                "kind": "local",
+                "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+              },
+              "expectedBefore": "absent",
+              "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "state": "verified"
+            }
+          ]
+        }
+      },
+      "expected": [
+        "JRN-SEQUENCE"
+      ]
+    },
+    {
+      "id": "sem-jrn-committed-unverified",
+      "semantic": "journal-consistency",
+      "input": {
+        "journal": {
+          "schemaVersion": "aip-transition-journal-1",
+          "journalId": "JRN-0001",
+          "receiptId": "RCP-0001",
+          "storyId": "AIP-003",
+          "claimId": "CLM-0001",
+          "createdAt": "2026-11-02T09:00:00Z",
+          "phase": "committed",
+          "steps": [
+            {
+              "seq": 1,
+              "action": "write",
+              "target": {
+                "kind": "local",
+                "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+              },
+              "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+              "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "state": "verified"
+            },
+            {
+              "seq": 2,
+              "action": "move",
+              "source": {
+                "kind": "local",
+                "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+              },
+              "target": {
+                "kind": "local",
+                "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+              },
+              "expectedBefore": "absent",
+              "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "state": "applied"
+            }
+          ]
+        }
+      },
+      "expected": [
+        "JRN-COMMITTED-UNVERIFIED"
+      ]
+    },
+    {
+      "id": "sem-jrn-two-authoritative",
+      "semantic": "journal-consistency",
+      "input": {
+        "journal": {
+          "schemaVersion": "aip-transition-journal-1",
+          "journalId": "JRN-0001",
+          "receiptId": "RCP-0001",
+          "storyId": "AIP-003",
+          "claimId": "CLM-0001",
+          "createdAt": "2026-11-02T09:00:00Z",
+          "phase": "committed",
+          "steps": [
+            {
+              "seq": 1,
+              "action": "write",
+              "target": {
+                "kind": "local",
+                "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+              },
+              "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+              "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "state": "verified"
+            },
+            {
+              "seq": 2,
+              "action": "write",
+              "source": {
+                "kind": "local",
+                "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+              },
+              "target": {
+                "kind": "local",
+                "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+              },
+              "expectedBefore": "absent",
+              "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "state": "verified"
+            }
+          ]
+        }
+      },
+      "expected": [
+        "JRN-DUPLICATE-AUTHORITATIVE"
+      ]
+    },
+    {
+      "id": "sem-rcp-bound",
+      "semantic": "receipt-binding",
+      "input": {
+        "receipt": {
+          "schemaVersion": "aip-transition-receipt-1",
+          "receiptId": "RCP-0001",
+          "storyId": "AIP-003",
+          "claimId": "CLM-0001",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "transition": {
+            "from": "new",
+            "to": "active"
+          },
+          "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "journalId": "JRN-0001",
+          "recordedAt": "2026-11-02T09:00:00Z",
+          "outcome": "applied",
+          "evidence": [],
+          "approvals": []
+        },
+        "claim": {
+          "schemaVersion": "aip-claim-1",
+          "claimId": "CLM-0001",
+          "storyId": "AIP-003",
+          "owner": {
+            "kind": "agent-session",
+            "id": "claude-session-7",
+            "host": "dev-host-1"
+          },
+          "acquiredAt": "2026-11-01T09:00:00Z",
+          "workspace": {
+            "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          "mechanism": "exclusive-create-1",
+          "status": "held"
+        },
+        "journal": {
+          "schemaVersion": "aip-transition-journal-1",
+          "journalId": "JRN-0001",
+          "receiptId": "RCP-0001",
+          "storyId": "AIP-003",
+          "claimId": "CLM-0001",
+          "createdAt": "2026-11-02T09:00:00Z",
+          "phase": "committed",
+          "steps": [
+            {
+              "seq": 1,
+              "action": "write",
+              "target": {
+                "kind": "local",
+                "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+              },
+              "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+              "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "state": "verified"
+            },
+            {
+              "seq": 2,
+              "action": "move",
+              "source": {
+                "kind": "local",
+                "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+              },
+              "target": {
+                "kind": "local",
+                "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+              },
+              "expectedBefore": "absent",
+              "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "state": "verified"
+            }
+          ]
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "sem-rcp-claim-mismatch",
+      "semantic": "receipt-binding",
+      "input": {
+        "receipt": {
+          "schemaVersion": "aip-transition-receipt-1",
+          "receiptId": "RCP-0001",
+          "storyId": "AIP-003",
+          "claimId": "CLM-0001",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "transition": {
+            "from": "new",
+            "to": "active"
+          },
+          "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "journalId": "JRN-0001",
+          "recordedAt": "2026-11-02T09:00:00Z",
+          "outcome": "applied",
+          "evidence": [],
+          "approvals": []
+        },
+        "claim": {
+          "schemaVersion": "aip-claim-1",
+          "claimId": "CLM-0002",
+          "storyId": "AIP-003",
+          "owner": {
+            "kind": "agent-session",
+            "id": "claude-session-7",
+            "host": "dev-host-1"
+          },
+          "acquiredAt": "2026-11-01T09:00:00Z",
+          "workspace": {
+            "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          "mechanism": "exclusive-create-1",
+          "status": "held"
+        }
+      },
+      "expected": [
+        "RCP-CLAIM-MISMATCH"
+      ]
+    },
+    {
+      "id": "sem-rcp-claim-released",
+      "semantic": "receipt-binding",
+      "input": {
+        "receipt": {
+          "schemaVersion": "aip-transition-receipt-1",
+          "receiptId": "RCP-0001",
+          "storyId": "AIP-003",
+          "claimId": "CLM-0001",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "transition": {
+            "from": "new",
+            "to": "active"
+          },
+          "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "journalId": "JRN-0001",
+          "recordedAt": "2026-11-02T09:00:00Z",
+          "outcome": "applied",
+          "evidence": [],
+          "approvals": []
+        },
+        "claim": {
+          "schemaVersion": "aip-claim-1",
+          "claimId": "CLM-0001",
+          "storyId": "AIP-003",
+          "owner": {
+            "kind": "agent-session",
+            "id": "claude-session-7",
+            "host": "dev-host-1"
+          },
+          "acquiredAt": "2026-11-01T09:00:00Z",
+          "workspace": {
+            "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          "mechanism": "exclusive-create-1",
+          "status": "released",
+          "releasedAt": "2026-11-01T09:00:00Z"
+        }
+      },
+      "expected": [
+        "RCP-CLAIM-NOT-HELD"
+      ]
+    },
+    {
+      "id": "sem-rcp-recovered-claim",
+      "semantic": "receipt-binding",
+      "input": {
+        "receipt": {
+          "schemaVersion": "aip-transition-receipt-1",
+          "receiptId": "RCP-0001",
+          "storyId": "AIP-003",
+          "claimId": "CLM-0001",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "transition": {
+            "from": "new",
+            "to": "active"
+          },
+          "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "journalId": "JRN-0001",
+          "recordedAt": "2026-11-02T09:00:00Z",
+          "outcome": "applied",
+          "evidence": [],
+          "approvals": []
+        },
+        "claim": {
+          "schemaVersion": "aip-claim-1",
+          "claimId": "CLM-0001",
+          "storyId": "AIP-003",
+          "owner": {
+            "kind": "agent-session",
+            "id": "claude-session-7",
+            "host": "dev-host-1"
+          },
+          "acquiredAt": "2026-11-01T09:00:00Z",
+          "workspace": {
+            "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          "mechanism": "exclusive-create-1",
+          "status": "recovered",
+          "recovery": {
+            "previousClaimId": "CLM-0000",
+            "reason": "Owner confirmed the old session ended.",
+            "approvalReference": "APR-0009",
+            "recoveredAt": "2026-11-02T09:00:00Z"
+          }
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "sem-rcp-story-mismatch",
+      "semantic": "receipt-binding",
+      "input": {
+        "receipt": {
+          "schemaVersion": "aip-transition-receipt-1",
+          "receiptId": "RCP-0001",
+          "storyId": "AIP-004",
+          "claimId": "CLM-0001",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "transition": {
+            "from": "new",
+            "to": "active"
+          },
+          "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "journalId": "JRN-0001",
+          "recordedAt": "2026-11-02T09:00:00Z",
+          "outcome": "applied",
+          "evidence": [],
+          "approvals": []
+        },
+        "claim": {
+          "schemaVersion": "aip-claim-1",
+          "claimId": "CLM-0001",
+          "storyId": "AIP-003",
+          "owner": {
+            "kind": "agent-session",
+            "id": "claude-session-7",
+            "host": "dev-host-1"
+          },
+          "acquiredAt": "2026-11-01T09:00:00Z",
+          "workspace": {
+            "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          "mechanism": "exclusive-create-1",
+          "status": "held"
+        }
+      },
+      "expected": [
+        "RCP-STORY-MISMATCH"
+      ]
+    },
+    {
+      "id": "sem-rcp-journal-mismatch",
+      "semantic": "receipt-binding",
+      "input": {
+        "receipt": {
+          "schemaVersion": "aip-transition-receipt-1",
+          "receiptId": "RCP-0001",
+          "storyId": "AIP-003",
+          "claimId": "CLM-0001",
+          "actor": {
+            "kind": "agent-session",
+            "id": "claude-session-7"
+          },
+          "transition": {
+            "from": "new",
+            "to": "active"
+          },
+          "priorContent": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "resultContent": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "journalId": "JRN-0001",
+          "recordedAt": "2026-11-02T09:00:00Z",
+          "outcome": "applied",
+          "evidence": [],
+          "approvals": []
+        },
+        "claim": {
+          "schemaVersion": "aip-claim-1",
+          "claimId": "CLM-0001",
+          "storyId": "AIP-003",
+          "owner": {
+            "kind": "agent-session",
+            "id": "claude-session-7",
+            "host": "dev-host-1"
+          },
+          "acquiredAt": "2026-11-01T09:00:00Z",
+          "workspace": {
+            "rootFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          "mechanism": "exclusive-create-1",
+          "status": "held"
+        },
+        "journal": {
+          "schemaVersion": "aip-transition-journal-1",
+          "journalId": "JRN-0001",
+          "receiptId": "RCP-0009",
+          "storyId": "AIP-003",
+          "claimId": "CLM-0001",
+          "createdAt": "2026-11-02T09:00:00Z",
+          "phase": "committed",
+          "steps": [
+            {
+              "seq": 1,
+              "action": "write",
+              "target": {
+                "kind": "local",
+                "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+              },
+              "expectedBefore": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+              "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "state": "verified"
+            },
+            {
+              "seq": 2,
+              "action": "move",
+              "source": {
+                "kind": "local",
+                "path": ".ai/plans/new/AIP-003-cli-foundation.md"
+              },
+              "target": {
+                "kind": "local",
+                "path": ".ai/plans/active/AIP-003-cli-foundation.md"
+              },
+              "expectedBefore": "absent",
+              "intendedAfter": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "state": "verified"
+            }
+          ]
+        }
+      },
+      "expected": [
+        "RCP-JOURNAL-MISMATCH"
+      ]
+    }
+  ]
+}
