@@ -192,7 +192,7 @@ In `merge` phase every entry of the change's `approvals/` directory must be a re
 
 The verifier compares the supplied set with approver IDs (§6). It cannot establish completeness or human authorship. Commit metadata can be forged, `Co-authored-by` trailers are outside the required mappings, and collusion can conceal authorship.
 
-`checks.headTree` must still equal `headTree` (`CHK-STALE`). Check outcomes are `passed|failed|skipped|not_run|unknown`; only `passed` satisfies a required check ([ADR-020](https://github.com/barisakdas/aip/blob/ff78b04f2e2ad9de29549f66255af7e438c7f9b4/docs/adrs/AIP-ADR-020.md): no waiver). Check claims written inside the repository are never read ([ADR-018](https://github.com/barisakdas/aip/blob/ff78b04f2e2ad9de29549f66255af7e438c7f9b4/docs/adrs/AIP-ADR-018.md) §1). Every attestation entry carries a `reason` with the same rules as the approval's (§2.3); the platform review supplies it. GitHub platform IDs are compared without case.
+`checks.headTree` must still equal `headTree` (`CHK-STALE`). Check outcomes are `passed|failed|skipped|not_run|unknown`; only `passed` satisfies a required check ([ADR-020](../../../docs/adrs/AIP-ADR-020.md): no waiver). Check claims written inside the repository are never read ([ADR-018](../../../docs/adrs/AIP-ADR-018.md) §1). Every attestation entry carries a `reason` with the same rules as the approval's (§2.3); the platform review supplies it. GitHub platform IDs are compared without case.
 
 ### 2.5 Request — `g1-request-1`
 
@@ -365,7 +365,7 @@ Order is fixed. Every finding is a reason code; codes are reported sorted and un
 
 ## 6. Authority
 
-One verifier (the IC-07 verifier interface of [ADR-019](https://github.com/barisakdas/aip/blob/ff78b04f2e2ad9de29549f66255af7e438c7f9b4/docs/adrs/AIP-ADR-019.md) §5). It accepts two sources and nothing else:
+One verifier (the IC-07 verifier interface of [ADR-019](../../../docs/adrs/AIP-ADR-019.md) §5). It accepts two sources and nothing else:
 
 - **signed**: `approvals/*.json` whose Ed25519 signature verifies against a key of that approver in the trusted policy;
 - **attested**: entries of the supplied attestations file whose `platformId` maps to an approver in the trusted policy.
@@ -374,7 +374,7 @@ An approval counts for a gate only when all hold: known approver (`AUTH-UNKNOWN-
 
 Separation of duties has two layers. The binding exclusion set is `subject.actors` as supplied under §2.4. Floor 8 ensures each approver can be compared against that set. Producer IDs are declarations. Membership in the exclusion set does not prove authorship. The producer-id checks (`SOD-APPROVER-IS-PRODUCER`, `SOD-REVIEWER-IS-AUTHOR`) remain as an additional, weaker layer that catches honest mistakes but not a false declaration. A `design`-phase request has no subject and so no `actors`: its result is early feedback only, and every approval of a deliverable gate is checked against `actors` again at merge.
 
-A rejected approval is reported with its code and does not count; it blocks only through `GATE-APPROVALS-MISSING`. Approvers are humans by definition: no agent identity can be registered, and an approval file without a valid signature never counts, whoever wrote it ([ADR-019](https://github.com/barisakdas/aip/blob/ff78b04f2e2ad9de29549f66255af7e438c7f9b4/docs/adrs/AIP-ADR-019.md) §1, [ADR-023](https://github.com/barisakdas/aip/blob/ff78b04f2e2ad9de29549f66255af7e438c7f9b4/docs/adrs/AIP-ADR-023.md)).
+A rejected approval is reported with its code and does not count; it blocks only through `GATE-APPROVALS-MISSING`. Approvers are humans by definition: no agent identity can be registered, and an approval file without a valid signature never counts, whoever wrote it ([ADR-019](../../../docs/adrs/AIP-ADR-019.md) §1, [ADR-023](../../../docs/adrs/AIP-ADR-023.md)).
 
 A signed `reject` in the head is advisory: it blocks (`GATE-REJECTED`) only while its file stays in the head, and the author can delete it. A durable rejection must come through the CI-supplied attestations, which the author does not control and which the engine honours the same way (an attested `reject` gives `GATE-REJECTED` even when enough approvals are present).
 

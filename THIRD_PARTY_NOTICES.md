@@ -1,6 +1,6 @@
 # Third-party notices
 
-Draft for the AIP v1.0 release (IC-13), 2026-11-07. Not legal advice. The owner's statement of rights for project-owned material is recorded in [IC-13](scripts/release/snapshot-scope.md#scope-10); this file covers third-party material only. The full provenance record is [.ai/release/dependency-inventory.md](scripts/release/snapshot-scope.md#scope-14).
+Notices for the third-party material in the AIP public preview, as released by the project owner on 2026-12-25. This file is not legal advice. The owner's statement of rights for project-owned material is recorded in [IC-13](scripts/release/snapshot-scope.md#scope-10); this file covers third-party material only. The full provenance record is [.ai/release/dependency-inventory.md](scripts/release/snapshot-scope.md#scope-14).
 
 Texts are copied unchanged from the verified module cache (`go mod verify`) and the Go 1.27.5 installation, except that CR bytes are removed.
 

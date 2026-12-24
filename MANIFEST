@@ -1,5 +1,5 @@
 {
-  "commit": "f8d6af43c2b6af82cde89a992c3a748202c3a193",
+  "commit": "3581cf5db75bd90c21ba043f1f8d1c401941e9da",
   "files": [
     {
       "path": ".ai/verification/bootstrap/b01-slice-09/run-6/regression-s10/results.jsonl",
@@ -70,8 +70,8 @@
     {
       "path": "THIRD_PARTY_NOTICES.md",
       "mode": "100644",
-      "sha256": "484eab9882af8fc4789a03a5629760bf96437264afec1117d12d87f4247aaea0",
-      "sourceBlob": "2de56521e057db38489f262c96872810cf39334d"
+      "sha256": "953bb4e25325ac4861ef96e78ef74753c7d9a1b1019e727a08aec89ce6d9eff2",
+      "sourceBlob": "24a4d49661651e74e05d759652eb2ffdd90d6507"
     },
     {
       "path": "cmd/aip/main.go",
@@ -84,6 +84,30 @@
       "mode": "100644",
       "sha256": "450c515cac3f1275b8ece0e169300c675804e50105117d9a89bcfdae112334e6",
       "sourceBlob": "95e73c4138a6ed89d0d7e4709e79fc91c3a6783f"
+    },
+    {
+      "path": "docs/adrs/AIP-ADR-018.md",
+      "mode": "100644",
+      "sha256": "19a6ec73a5f1f4fb4d344c5075b890f0ea1526a5f39b87cb02c00a1da08eac62",
+      "sourceBlob": "865456154a8ac24e7a21d8fbe5c0ec02ad94367d"
+    },
+    {
+      "path": "docs/adrs/AIP-ADR-019.md",
+      "mode": "100644",
+      "sha256": "588c988630f33511c400e5258a23e3f27f76e646a94b2bd54ac17262363289a3",
+      "sourceBlob": "c9294e888afb709c9de571187e33e6dfbc90fef7"
+    },
+    {
+      "path": "docs/adrs/AIP-ADR-020.md",
+      "mode": "100644",
+      "sha256": "998464b91100bc33bf14aae653c7c0bc8453a0a5d02e773b564410b606923f32",
+      "sourceBlob": "c178777b580085feb865be0eec5389844de5a04a"
+    },
+    {
+      "path": "docs/adrs/AIP-ADR-023.md",
+      "mode": "100644",
+      "sha256": "b6433d10059b34346af2bd959986de02fcb532d7dd4668c674e44bd86eb110b1",
+      "sourceBlob": "debbcc7fd660bd3773232f3a4645e1a7b9574885"
     },
     {
       "path": "docs/adrs/AIP-ADR-024.md",
@@ -1636,8 +1660,8 @@
     {
       "path": "protocol/governance/g1/README.md",
       "mode": "100644",
-      "sha256": "67f967e524328ace779fcc57ddf8c0c9ba67892b65e0677618c413ec382bebae",
-      "sourceBlob": "103b0c59eda2c55fb97e10c9b0cbbe464ef53cca"
+      "sha256": "95124b694d1215bd122af6e99343dc07109b73565625a54c3fb3b093e17c8daa",
+      "sourceBlob": "ea380e59957d6f054c7eb7f3c72bd219b6e32b43"
     },
     {
       "path": "protocol/governance/g1/catalog.json",
